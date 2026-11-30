@@ -191,9 +191,16 @@ const videoCardsXml = async (
 ) => {
   let output = sectionHeading(module.heading);
   output += await richText.render(module.introductionPortableText);
-  for (const post of module.posts) {
-    output += paragraph(post.title, { style: "Heading4", keepNext: true });
-    output += paragraph(post.summary);
+  if (module.posts) {
+    for (const post of module.posts) {
+      output += paragraph(post.title, { style: "Heading4", keepNext: true });
+      output += paragraph(post.summary);
+    }
+  } else {
+    for (const card of module.cards ?? []) {
+      output += paragraph(card.heading, { style: "Heading4", keepNext: true });
+      output += paragraph(card.description);
+    }
   }
   return output;
 };

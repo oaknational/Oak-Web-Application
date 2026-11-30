@@ -5,7 +5,10 @@ import userEvent from "@testing-library/user-event";
 import { NationalCurriculumInsightsVideoCards } from "./VideoCards";
 
 import renderWithTheme from "@/__tests__/__helpers__/renderWithInsightsAnalytics";
-import type { NationalCurriculumInsightsModule } from "@/common-lib/cms-types/nationalCurriculumInsights";
+import {
+  nationalCurriculumInsightsModuleSchema,
+  type NationalCurriculumInsightsModule,
+} from "@/common-lib/cms-types/nationalCurriculumInsights";
 import VideoPlayer from "@/components/SharedComponents/VideoPlayer";
 import getProxiedSanityAssetUrl from "@/common-lib/urls/getProxiedSanityAssetUrl";
 
@@ -214,4 +217,34 @@ it("omits the section when no published blog posts resolve", () => {
     />,
   );
   expect(screen.queryByRole("heading")).not.toBeInTheDocument();
+});
+
+it("renders older guidance cards when Sanity returns no blog posts field", () => {
+  const videoUrl = "https://example.com/curriculum-conversations";
+  const legacySection = nationalCurriculumInsightsModuleSchema.parse({
+    ...section,
+    posts: null,
+    cards: [
+      {
+        heading: post.title,
+        description: post.summary,
+        image: post.image,
+        videoUrl,
+      },
+    ],
+  });
+  if (
+    legacySection.__typename !== "NationalCurriculumInsightsVideoCardsSection"
+  ) {
+    throw new Error("Expected a video cards section");
+  }
+
+  renderWithTheme(
+    <NationalCurriculumInsightsVideoCards section={legacySection} />,
+  );
+
+  expect(screen.getByRole("link", { name: /Watch episode 1/ })).toHaveAttribute(
+    "href",
+    videoUrl,
+  );
 });

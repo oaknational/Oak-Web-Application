@@ -206,7 +206,9 @@ describe("NationalCurriculumInsightsDownload", () => {
     expect(
       screen.getByRole("textbox", { name: "Name (required)" }),
     ).toBeVisible();
-    expect(screen.getByRole("radio", { name: "Headteacher" })).toBeVisible();
+    expect(
+      screen.getByRole("radio", { name: "Headteacher or principal" }),
+    ).toBeVisible();
     expect(
       screen.getByRole("button", { name: "Download 1 document (.DOCX)" }),
     ).toBeDisabled();
@@ -435,7 +437,9 @@ describe("Insights download submission", () => {
       screen.getByRole("checkbox", { name: "My school isn't listed" }),
     );
     expect(screen.getByRole("combobox", { name: /^School/ })).toBeDisabled();
-    await user.click(screen.getByRole("radio", { name: "Headteacher" }));
+    await user.click(
+      screen.getByRole("radio", { name: "Headteacher or principal" }),
+    );
     await user.click(
       screen.getByRole("checkbox", {
         name: "I accept the terms and conditions (required)",
@@ -514,7 +518,9 @@ describe("Insights download submission", () => {
         name: "I accept the terms and conditions (required)",
       }),
     ).toBeChecked();
-    expect(screen.getByRole("radio", { name: "Headteacher" })).toBeChecked();
+    expect(
+      screen.getByRole("radio", { name: "Headteacher or principal" }),
+    ).toBeChecked();
     expect(
       screen.getByRole("button", { name: "Download 1 document (.DOCX)" }),
     ).toBeEnabled();

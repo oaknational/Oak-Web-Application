@@ -42,33 +42,36 @@ export const NationalCurriculumInsightsSelect = ({
     aria-labelledby={`${id}-label`}
     aria-describedby={error ? `${id}-error` : undefined}
   >
-    <NationalCurriculumInsightsFieldLabel
-      htmlFor={id}
-      id={`${id}-label`}
-      label={label}
-      invalid={Boolean(error)}
-    />
-    <OakSelect
-      id={id}
-      name={name}
-      $display="block"
-      value={value}
-      validity={error ? "invalid" : undefined}
-      onChange={(event) => onChange(event.target.value)}
-    >
-      <OakOption asDefault value="" disabled>
-        {placeholder}
-      </OakOption>
-      {options.map((option) => (
-        <OakOption key={option.value} value={option.value}>
-          {option.label}
-        </OakOption>
-      ))}
-    </OakSelect>
-    {error ? (
-      <OakBox id={`${id}-error`} role="alert" $mt="spacing-8">
+    {error && (
+      <OakBox id={`${id}-error`} role="alert" $mb="spacing-20">
         <OakFieldError>{error}</OakFieldError>
       </OakBox>
-    ) : null}
+    )}
+    <OakBox $position="relative">
+      <NationalCurriculumInsightsFieldLabel
+        htmlFor={id}
+        id={`${id}-label`}
+        label={label}
+        invalid={Boolean(error)}
+      />
+      <OakSelect
+        id={id}
+        name={name}
+        $display="block"
+        value={value}
+        aria-describedby={error ? `${id}-error` : undefined}
+        validity={error ? "invalid" : undefined}
+        onChange={(event) => onChange(event.target.value)}
+      >
+        <OakOption asDefault value="" disabled>
+          {placeholder}
+        </OakOption>
+        {options.map((option) => (
+          <OakOption key={option.value} value={option.value}>
+            {option.label}
+          </OakOption>
+        ))}
+      </OakSelect>
+    </OakBox>
   </OakBox>
 );

@@ -174,6 +174,12 @@ const moduleProjection = `
     keyStage,
     heading,
     linkLabel,
+    ^._type == "nationalCurriculumInsightsVideoCardsSection" => {
+      description,
+      videoUrl,
+      duration,
+      image ${imageProjection}
+    }
   },
   "posts": posts[defined(@->_id)]->{
     "id": _id,
