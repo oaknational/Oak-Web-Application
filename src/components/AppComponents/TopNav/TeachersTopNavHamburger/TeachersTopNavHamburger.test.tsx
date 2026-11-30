@@ -6,6 +6,10 @@ import { TeachersTopNavHamburger } from "./TeachersTopNavHamburger";
 
 import renderWithProviders from "@/__tests__/__helpers__/renderWithProviders";
 import { topNavFixture } from "@/node-lib/curriculum-api-2023/fixtures/topNav.fixture";
+import type {
+  Ks4OptionsMenu,
+  SubjectsMenu,
+} from "@/node-lib/curriculum-api-2023/queries/topNav/topNav.schema";
 
 const mockTopNavProps = topNavFixture.teachers!;
 
@@ -455,5 +459,76 @@ describe("TeachersTopNavHamburger", () => {
       queryByRole("heading", { name: "Choose exam board for KS4 Geography" }),
     ).not.toBeInTheDocument();
     expect(getByRole("button", { name: "Geography" })).toBeInTheDocument();
+  });
+
+  it("uses the Maths option destination for the selected navigation route", async () => {
+    const higherOption: Ks4OptionsMenu = {
+      title: "Higher",
+      slug: "maths-secondary-ks4-higher",
+      href: "/teachers/programmes/maths-secondary/units?tiers=higher",
+      programmeFactors: {
+        examboard: null,
+        tier: { slug: "higher", description: "Higher" },
+      },
+    };
+    const maths: SubjectsMenu = {
+      title: "Maths",
+      slug: "maths",
+      subjectSlug: "maths",
+      programmeSlug: null,
+      programmeCount: 2,
+      nonCurriculum: false,
+      href: "/teachers/programmes/maths-secondary/units",
+      children: [higherOption],
+    };
+    const ks4Maths: SubjectsMenu = {
+      ...maths,
+      children: [
+        {
+          ...higherOption,
+          href: "/teachers/programmes/maths-secondary/units?keystages=ks4&tiers=higher",
+        },
+      ],
+    };
+    const props = {
+      ...mockTopNavProps,
+      secondary: {
+        ...mockTopNavProps.secondary,
+        phases: {
+          ...mockTopNavProps.secondary.phases,
+          children: [maths],
+        },
+        keystages: {
+          ...mockTopNavProps.secondary.keystages,
+          children: mockTopNavProps.secondary.keystages.children.map((ks) =>
+            ks.slug === "ks4" ? { ...ks, children: [ks4Maths] } : ks,
+          ),
+        },
+      },
+    };
+    const { getByTestId, getByText, getByRole } = render(
+      <TeachersTopNavHamburger {...props} />,
+    );
+    const user = userEvent.setup();
+
+    await user.click(getByTestId("top-nav-hamburger-button"));
+    await user.click(getByRole("button", { name: "Secondary subjects" }));
+    await user.click(getByRole("button", { name: "Maths" }));
+    expect(getByRole("link", { name: "Higher" })).toHaveAttribute(
+      "href",
+      "/teachers/programmes/maths-secondary/units?tiers=higher",
+    );
+
+    await user.click(getByRole("button", { name: "Secondary, Maths" }));
+    await user.click(getByRole("button", { name: "Secondary subjects" }));
+    await openKeystageSubjects(user, getByRole, getByText, {
+      phaseKeyStagesLabel: "Secondary key stages",
+      keystageLabel: "Key stage 4",
+    });
+    await user.click(getByRole("button", { name: "Maths" }));
+    expect(getByRole("link", { name: "Higher" })).toHaveAttribute(
+      "href",
+      "/teachers/programmes/maths-secondary/units?keystages=ks4&tiers=higher",
+    );
   });
 });
