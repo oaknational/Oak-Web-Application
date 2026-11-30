@@ -1,3 +1,26 @@
+# [1.1291.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1290.0...v1.1291.0) (2026-11-30)
+
+
+### Bug Fixes
+
+* check length to discard empty media clip arrays ([df2119b](https://github.com/oaknational/Oak-Web-Application/commit/df2119b1139e0882a9fcc9728b67b0fd02a8bbea))
+* incorrect casing for cycle 4 ([a8547de](https://github.com/oaknational/Oak-Web-Application/commit/a8547dece58a106588591274ca9760af4768a091))
+* only return MFL audio clips on lesson overview page ([e43514f](https://github.com/oaknational/Oak-Web-Application/commit/e43514f19878c60aa1ecfd988df5da856bb4f41b))
+* update initial resources when they change due to feature flag ([1df9823](https://github.com/oaknational/Oak-Web-Application/commit/1df982393adca0b46af80ae5b7cf99cdfc49cfa0))
+* use correct key for cycle title map ([762411d](https://github.com/oaknational/Oak-Web-Application/commit/762411d5ae08a74b8454500fcf896423aba1c22b))
+* use names that the downloads api expects for cycles ([1768793](https://github.com/oaknational/Oak-Web-Application/commit/1768793a3950a1d52cd38038dc6d6ed1789e5652))
+
+
+### Features
+
+* add cycles to preselected download types ([1478c71](https://github.com/oaknational/Oak-Web-Application/commit/1478c713fe72b4e7d684b5e2937c39f39d11e179))
+* add cycles with titles from lesson outline data ([0cb3fc5](https://github.com/oaknational/Oak-Web-Application/commit/0cb3fc50e91e1e5e3a2412f4fd4f9e3625666baf))
+* add media clip intro cycle to downloads data ([a7f9e7a](https://github.com/oaknational/Oak-Web-Application/commit/a7f9e7a57a34b6437f601a2f67f118afbce96c7b))
+* add new tag to audio clips section ([be93a1e](https://github.com/oaknational/Oak-Web-Application/commit/be93a1e1a6ef913b457c015fc6a3c33a8bdb1598))
+* exclude media clips with restricted download feature ([7ef5f86](https://github.com/oaknational/Oak-Web-Application/commit/7ef5f86e754846edbcabb1ccaab151c8d22b0f63))
+* put audio clips rendering behind a feature flag ([fe5354d](https://github.com/oaknational/Oak-Web-Application/commit/fe5354d65b62ba23f7a0e58669237130e8510e30))
+* use media clips icon on cards ([37f5d24](https://github.com/oaknational/Oak-Web-Application/commit/37f5d24fb2db7d6e588d496c56b709905ecf10b3))
+
 # [1.1290.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1289.1...v1.1290.0) (2026-11-30)
 
 
