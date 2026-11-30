@@ -448,7 +448,7 @@ describe("TeachersTopNavHamburger", () => {
       getByRole("heading", { name: "Choose exam board for KS4 Geography" }),
     ).toBeInTheDocument();
 
-    const backButton = getByRole("button", { name: "Secondary, Geography" });
+    const backButton = getByRole("button", { name: "KS4, Geography" });
     await user.click(backButton);
 
     expect(
