@@ -1,3 +1,12 @@
+# [1.1290.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1289.1...v1.1290.0) (2026-11-30)
+
+
+### Features
+
+* changes to guidance page ([5ceab7f](https://github.com/oaknational/Oak-Web-Application/commit/5ceab7ff8793d1a140df6bc46eec73c97c2fd8e6))
+* changes to guidance page ([2aa72c7](https://github.com/oaknational/Oak-Web-Application/commit/2aa72c798d90c2ec99f97551b794b44929c0041b))
+* fix test ([eed2974](https://github.com/oaknational/Oak-Web-Application/commit/eed2974a4dd5b1e1633ab1d0232cb6657e098218))
+
 ## [1.1289.1](https://github.com/oaknational/Oak-Web-Application/compare/v1.1289.0...v1.1289.1) (2026-11-27)
 
 
