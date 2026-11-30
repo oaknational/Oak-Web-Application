@@ -326,6 +326,7 @@ const getSubjectsByPhase = (
         phaseSlug,
         subjectSlug: subject_slug,
         pathwaySlug,
+        keystageSlug: keystage_slug,
         subjectParent: subject_parent,
         includeChildSubjects: false,
       });
@@ -362,6 +363,7 @@ const getSubjectsByPhase = (
             phaseSlug,
             subjectSlug: subject_slug,
             pathwaySlug,
+            keystageSlug: keystage_slug,
             includeChildSubjects: false,
           })
         : undefined;
