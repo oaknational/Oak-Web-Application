@@ -13,6 +13,7 @@ import styled from "styled-components";
 import { DropdownFocusManager } from "../DropdownFocusManager/DropdownFocusManager";
 
 import {
+  KeystageSubjectsMenu,
   Ks4OptionsMenu,
   SubjectsMenu,
   TeachersSubNavData,
@@ -34,9 +35,12 @@ export const TopNavKS4Buttons = ({
   getButtonId,
 }: {
   ks4Options: Ks4OptionsMenu[];
-  subject: SubjectsMenu;
+  subject: SubjectsMenu | KeystageSubjectsMenu;
   focusManager?: DropdownFocusManager<TeachersSubNavData>;
-  onClick: (subject: SubjectsMenu, keystage: string) => void;
+  onClick: (
+    subject: SubjectsMenu | KeystageSubjectsMenu,
+    keystage: string,
+  ) => void;
   onExamboardPanelClose: () => void;
   getButtonId: (key: string) => string | null | undefined;
 }) => {
