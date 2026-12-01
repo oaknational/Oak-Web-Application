@@ -110,7 +110,7 @@ function MediaClipsHelpBanner() {
           isTrailingIcon
           iconName="external"
           target="_blank"
-          href="https://support.thenational.academy/embed-audio-clips-in-slide-deck"
+          href={resolveOakHref({ page: "help-media-clips" })}
         >
           Read help article
         </OakLink>
