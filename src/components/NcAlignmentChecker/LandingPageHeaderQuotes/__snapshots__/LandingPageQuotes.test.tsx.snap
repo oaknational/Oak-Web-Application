@@ -1,0 +1,397 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`NcAlignmentCheckerLandingPageQuotes it renders correct data 1`] = `
+<body>
+  <div>
+    <div
+      data-overlay-container="true"
+    >
+      <div
+        class="sc-bdvwhi iatEdD"
+      >
+        <div
+          class="sc-bdvwhi sc-cTAoCz hPWTKU gLmhut"
+        >
+          <div
+            class="sc-bdvwhi sc-jRQBiJ sc-jObTYW hPWTKU heSanc gYGnkq"
+          >
+            <div
+              aria-label="Quotes"
+              class="sc-bdvwhi sc-jRQBiJ ccjonw cyTIzp"
+              role="region"
+            >
+              <div
+                class="sc-bdvwhi sc-jRQBiJ eATZRc heSanc"
+              >
+                <div
+                  class="sc-bdvwhi sc-jRQBiJ sc-hJhISk lonfsv heSanc bXpbif"
+                >
+                  <div
+                    aria-live="polite"
+                    class="sc-bdvwhi sc-jRQBiJ jueNsL lnlSWO"
+                  >
+                    <div
+                      class="sc-bdvwhi sc-jRQBiJ iQnezj heSanc"
+                    >
+                      <div
+                        class="sc-bdvwhi sc-jRQBiJ hPWTKU gCDeec"
+                      >
+                        <div
+                          class="sc-bdvwhi dHZJks"
+                        >
+                          <div
+                            class="sc-bdvwhi sc-jRQBiJ sc-lhMhQd hPWTKU eZnROp iYmdLJ"
+                          >
+                            <p
+                              class="sc-fKVoIy jpMNCD"
+                            >
+                              “
+                              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et massa mi. Aliquam in hendrerit urna. Pellentesque sit amet sapien fringilla, mattis ligula consectetur
+                              ”
+                            </p>
+                          </div>
+                        </div>
+                        <div
+                          class="sc-bdvwhi kONsyo"
+                        >
+                          <div
+                            class="sc-bdvwhi sc-jRQBiJ hPWTKU ksifIJ"
+                          >
+                            <div
+                              class="sc-bdvwhi sc-jRQBiJ hPWTKU lnlSWO"
+                            >
+                              <span
+                                class="sc-bdvwhi dmTqIm"
+                              >
+                                <img
+                                  alt=""
+                                  class="sc-gsDMPd ctfyuj"
+                                  data-nimg="fill"
+                                  decoding="async"
+                                  loading="lazy"
+                                  sizes="100vw"
+                                  src="http://localhost/_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=3840&q=75"
+                                  srcset="/_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=640&q=75 640w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=750&q=75 750w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=828&q=75 828w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=1080&q=75 1080w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=1200&q=75 1200w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=1920&q=75 1920w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=2048&q=75 2048w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=3840&q=75 3840w"
+                                  style="position: absolute; height: 100%; width: 100%; left: 0px; top: 0px; right: 0px; bottom: 0px; color: transparent;"
+                                />
+                              </span>
+                            </div>
+                            <div
+                              class="sc-bdvwhi sc-jRQBiJ hPWTKU cBpORs"
+                            >
+                              <p
+                                class="sc-fKVoIy iGPSlO"
+                              >
+                                Firstname Surname
+                              </p>
+                              <p
+                                class="sc-fKVoIy jpMNCD"
+                              >
+                                Head at Secondary School
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    aria-live="off"
+                    class="sc-bdvwhi sc-jRQBiJ jueNsL lnlSWO"
+                  >
+                    <div
+                      class="sc-bdvwhi sc-jRQBiJ iQnezj heSanc"
+                    >
+                      <div
+                        class="sc-bdvwhi sc-jRQBiJ hPWTKU gCDeec"
+                      >
+                        <div
+                          class="sc-bdvwhi dHZJks"
+                        >
+                          <div
+                            class="sc-bdvwhi sc-jRQBiJ sc-lhMhQd hPWTKU eZnROp iYmdLJ"
+                          >
+                            <p
+                              class="sc-fKVoIy jpMNCD"
+                            >
+                              “
+                              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et massa mi. Aliquam in hendrerit urna. Pellentesque sit amet sapien fringilla, mattis ligula consectetur
+                              ”
+                            </p>
+                          </div>
+                        </div>
+                        <div
+                          class="sc-bdvwhi kONsyo"
+                        >
+                          <div
+                            class="sc-bdvwhi sc-jRQBiJ hPWTKU ksifIJ"
+                          >
+                            <div
+                              class="sc-bdvwhi sc-jRQBiJ hPWTKU lnlSWO"
+                            >
+                              <span
+                                class="sc-bdvwhi dmTqIm"
+                              >
+                                <img
+                                  alt=""
+                                  class="sc-gsDMPd ctfyuj"
+                                  data-nimg="fill"
+                                  decoding="async"
+                                  loading="lazy"
+                                  sizes="100vw"
+                                  src="http://localhost/_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=3840&q=75"
+                                  srcset="/_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=640&q=75 640w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=750&q=75 750w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=828&q=75 828w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=1080&q=75 1080w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=1200&q=75 1200w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=1920&q=75 1920w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=2048&q=75 2048w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=3840&q=75 3840w"
+                                  style="position: absolute; height: 100%; width: 100%; left: 0px; top: 0px; right: 0px; bottom: 0px; color: transparent;"
+                                />
+                              </span>
+                            </div>
+                            <div
+                              class="sc-bdvwhi sc-jRQBiJ hPWTKU cBpORs"
+                            >
+                              <p
+                                class="sc-fKVoIy iGPSlO"
+                              >
+                                Firstname Surname
+                              </p>
+                              <p
+                                class="sc-fKVoIy jpMNCD"
+                              >
+                                Head at Secondary School
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="sc-bdvwhi sc-jRQBiJ hPWTKU gkaRsw"
+              >
+                <div
+                  class="sc-bdvwhi sc-jRQBiJ hPWTKU gauqvL"
+                >
+                  <svg
+                    aria-label="Position indicator: 1 of 2: Selected item"
+                    fill="none"
+                    height="17"
+                    role="img"
+                    viewBox="0 0 16 17"
+                    width="16"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <circle
+                      cx="8"
+                      cy="8.67798"
+                      fill="#222222"
+                      r="7"
+                      stroke="#222222"
+                      stroke-width="2"
+                    />
+                  </svg>
+                  <svg
+                    aria-label="Position indicator: 2 of 2: Not selected"
+                    fill="none"
+                    height="17"
+                    role="img"
+                    viewBox="0 0 16 17"
+                    width="16"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <circle
+                      cx="8"
+                      cy="8.67798"
+                      fill="#FFFFFF"
+                      r="7"
+                      stroke="#222222"
+                      stroke-width="2"
+                    />
+                  </svg>
+                </div>
+                <div
+                  class="sc-bdvwhi sc-jRQBiJ hPWTKU cLOePn"
+                >
+                  <div
+                    class="sc-bdvwhi sc-jRQBiJ sc-ksdwth gyHFon heSanc eZXmZx"
+                  >
+                    <button
+                      aria-label="Back"
+                      class="sc-furwPO sc-bqiQyc bKSeku ivslVy"
+                      disabled=""
+                    >
+                      <div
+                        class="sc-bdvwhi sc-jRQBiJ hPWTKU fWyDHF"
+                      >
+                        <div
+                          class="sc-bdvwhi sc-jRQBiJ juqUen tMmkI icon-container"
+                        >
+                          <div
+                            class="sc-bdvwhi kREHdL shadow"
+                          />
+                          <span
+                            class="sc-bdvwhi cERAFe"
+                            data-icon-for="button"
+                          >
+                            <img
+                              alt=""
+                              class="sc-gsDMPd kBjqsW"
+                              data-nimg="fill"
+                              decoding="async"
+                              loading="lazy"
+                              src="https://next_public_oak_assets_host/NEXT_PUBLIC_OAK_ASSETS_PATH/v1707752509/icons/rbvzan0ozubmr4j0uqdn.svg"
+                              style="position: absolute; height: 100%; width: 100%; left: 0px; top: 0px; right: 0px; bottom: 0px; color: transparent;"
+                            />
+                          </span>
+                        </div>
+                        <span
+                          class="sc-iCfNyT eMPvca"
+                        />
+                      </div>
+                    </button>
+                  </div>
+                  <div
+                    class="sc-bdvwhi sc-jRQBiJ sc-ksdwth gyHFon heSanc eZXmZx"
+                  >
+                    <button
+                      aria-label="Forward"
+                      class="sc-furwPO sc-bqiQyc bKSeku ivslVy"
+                    >
+                      <div
+                        class="sc-bdvwhi sc-jRQBiJ hPWTKU fWyDHF"
+                      >
+                        <div
+                          class="sc-bdvwhi sc-jRQBiJ juqUen tMmkI icon-container"
+                        >
+                          <div
+                            class="sc-bdvwhi fZgcUH shadow"
+                          />
+                          <span
+                            class="sc-bdvwhi cERAFe"
+                            data-icon-for="button"
+                          >
+                            <img
+                              alt=""
+                              class="sc-gsDMPd bkRpZy"
+                              data-nimg="fill"
+                              decoding="async"
+                              loading="lazy"
+                              src="https://next_public_oak_assets_host/NEXT_PUBLIC_OAK_ASSETS_PATH/v1707752509/icons/vk9xxxhnsltsickom6q9.svg"
+                              style="position: absolute; height: 100%; width: 100%; left: 0px; top: 0px; right: 0px; bottom: 0px; color: transparent;"
+                            />
+                          </span>
+                        </div>
+                        <span
+                          class="sc-iCfNyT eMPvca"
+                        />
+                      </div>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div
+        aria-live="polite"
+        class="sc-bdvwhi sc-jRQBiJ sc-b7a27f76-0 kjWDfr hsWgl krUohl"
+      />
+    </div>
+    <div
+      class="sc-bdvwhi gFnpsF"
+    >
+      <div
+        class="sc-bdvwhi iwVUCi"
+        data-testid="cookie-banner"
+      >
+        <div
+          class="sc-bdvwhi iIozLH"
+        >
+          <div
+            class="sc-bdvwhi sc-jRQBiJ egBoar FWapS"
+          >
+            <div
+              class="sc-bdvwhi fIxCDL"
+            >
+              <strong
+                class="sc-iCfNyT dApWAc"
+              >
+                This site uses cookies to store information on your computer.
+              </strong>
+               
+              Some of these cookies are essential, while others help us to improve your experience by providing insights into how the site is being used.
+            </div>
+            <div
+              class="sc-bdvwhi sc-jRQBiJ hPWTKU sLqqU"
+            >
+              <div
+                class="sc-bdvwhi sc-jRQBiJ lmXuba bBQXks"
+              >
+                <button
+                  class="sc-iJKPHa dwzJJG sc-iNGDOz jUVWTt"
+                  data-testid="cookie-banner-reject"
+                  type="button"
+                >
+                  <span
+                    class="sc-iCfNyT fAQctr"
+                  >
+                    Reject non-essential cookies
+                  </span>
+                </button>
+              </div>
+              <div
+                class="sc-bdvwhi sc-eggkz giIlgC iXJDXQ"
+              >
+                <div
+                  class="sc-bdvwhi kAFHfV grey-shadow"
+                />
+                <div
+                  class="sc-bdvwhi kAFHfV yellow-shadow"
+                />
+                <button
+                  class="sc-furwPO sc-iqsgXZ eQRPqU bpUfmH internal-button"
+                >
+                  <div
+                    class="sc-bdvwhi sc-jRQBiJ hPWTKU fLWKpS"
+                  >
+                    <span
+                      class="sc-iCfNyT gaSeFZ"
+                    >
+                      Cookie settings
+                    </span>
+                  </div>
+                </button>
+              </div>
+              <div
+                class="sc-bdvwhi sc-eggkz giIlgC iXJDXQ"
+              >
+                <div
+                  class="sc-bdvwhi kAFHfV grey-shadow"
+                />
+                <div
+                  class="sc-bdvwhi kAFHfV yellow-shadow"
+                />
+                <button
+                  class="sc-furwPO sc-iqsgXZ xrJiU kpPtpO internal-button"
+                  data-testid="cookie-banner-accept"
+                >
+                  <div
+                    class="sc-bdvwhi sc-jRQBiJ hPWTKU fLWKpS"
+                  >
+                    <span
+                      class="sc-iCfNyT gaSeFZ"
+                    >
+                      Accept all cookies
+                    </span>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+`;
