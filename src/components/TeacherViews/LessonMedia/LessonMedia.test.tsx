@@ -1,6 +1,7 @@
 import { within } from "@testing-library/dom";
 import userEvent from "@testing-library/user-event";
 import { keysToCamelCase } from "zod-to-camel-case";
+import { useFeatureFlagEnabled } from "posthog-js/react";
 
 import { LessonMedia } from "./LessonMedia.view";
 
@@ -19,6 +20,10 @@ import {
 import { signedOutLoginRequired } from "@/__tests__/__helpers__/mockCopyrightRequirements";
 
 const render = renderWithProviders();
+
+jest.mock("posthog-js/react", () => ({
+  useFeatureFlagEnabled: jest.fn(),
+}));
 
 const lesson = {
   ...lessonMediaClipsFixtures(),
@@ -91,6 +96,8 @@ describe("LessonMedia view", () => {
   beforeEach(() => {
     jest.clearAllMocks();
     jest.resetAllMocks();
+
+    (useFeatureFlagEnabled as jest.Mock).mockReturnValue(true);
   });
 
   jest.mock(
@@ -343,6 +350,34 @@ describe("LessonMedia view", () => {
       contentType: "lesson",
       accessBlockType: "Geo-restriction",
       accessBlockDetails: {},
+    });
+  });
+
+  describe("MediaClipDownloadCard feature flag", () => {
+    it("renders MediaClipDownloadCard when feature flag is enabled", () => {
+      setUseUserReturn(mockLoggedOut);
+      (useFeatureFlagEnabled as jest.Mock).mockReturnValue(true);
+
+      const { getAllByTestId } = render(
+        <LessonMedia lesson={lesson} isCanonical={false} />,
+      );
+
+      const mediaClipDownloadCards = getAllByTestId("media-clip-download-card");
+      expect(mediaClipDownloadCards.length).toBeGreaterThan(0);
+    });
+
+    it("does not render MediaClipDownloadCard when feature flag is disabled", () => {
+      setUseUserReturn(mockLoggedOut);
+      (useFeatureFlagEnabled as jest.Mock).mockReturnValue(false);
+
+      const { queryAllByTestId } = render(
+        <LessonMedia lesson={lesson} isCanonical={false} />,
+      );
+
+      const mediaClipDownloadCards = queryAllByTestId(
+        "media-clip-download-card",
+      );
+      expect(mediaClipDownloadCards).toHaveLength(0);
     });
   });
 });
