@@ -147,10 +147,10 @@ describe("National Curriculum Insights sections", () => {
     { segments: [], background: "#ffffff" },
     { segments: ["guidance"], background: "#ffffff" },
     { segments: ["science"], background: "#fff7cc" },
-    { segments: ["science", "primary"], background: "#fff7cc" },
+    { segments: ["science", "primary"], background: "#ebfbeb" },
     {
       segments: ["science", "primary", "key-stage-1"],
-      background: "#fff7cc",
+      background: "#ebfbeb",
     },
   ])(
     "uses the newsletter presentation for $segments",

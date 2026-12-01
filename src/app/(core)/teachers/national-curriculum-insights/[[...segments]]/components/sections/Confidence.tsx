@@ -56,7 +56,6 @@ export const NationalCurriculumInsightsConfidence = ({
       <OakFlex
         aria-hidden="true"
         $position="relative"
-        $height={["spacing-80", "spacing-160"]}
         $flexShrink={0}
         $pointerEvents="none"
       >

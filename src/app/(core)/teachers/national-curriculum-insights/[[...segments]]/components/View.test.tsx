@@ -58,7 +58,7 @@ describe("NationalCurriculumInsightsView", () => {
     },
   );
 
-  it("renders phase-page key-stage cards before the phase-grouped subject links", async () => {
+  it("shows phase-page key-stage cards and hides the phase-grouped subject links", async () => {
     const routeData = await getData(["science", "primary"]);
     const data = { ...routeData, page: { ...routeData.page! } };
     const page = data.page!;
@@ -95,11 +95,14 @@ describe("NationalCurriculumInsightsView", () => {
     );
     for (const phase of ["Primary", "Secondary"]) {
       expect(
-        screen.getByRole("navigation", {
+        screen.queryByRole("navigation", {
           name: phase,
         }),
-      ).toBeVisible();
+      ).not.toBeInTheDocument();
     }
+    expect(
+      screen.getByText("See what's changing in your subject"),
+    ).not.toBeVisible();
     expect(
       Array.from(container.querySelectorAll("[data-insights-module]")).map(
         (element) => element.getAttribute("data-insights-module"),
@@ -121,7 +124,7 @@ describe("NationalCurriculumInsightsView", () => {
       screen.queryByRole("navigation", { name: "Science insights" }),
     ).not.toBeInTheDocument();
   });
-  it("uses one shared hub download configuration on a subject page", async () => {
+  it("renders one hidden download module from the shared hub configuration on a subject page", async () => {
     const data = await getData(["science"]);
     data.hub = {
       ...data.hub!,
@@ -141,14 +144,17 @@ describe("NationalCurriculumInsightsView", () => {
     const { container } = renderWithTheme(
       <NationalCurriculumInsightsView data={data} />,
     );
+    const downloadModules = container.querySelectorAll(
+      '[data-insights-module="downloads"]',
+    );
+    expect(downloadModules).toHaveLength(1);
+    expect(downloadModules[0]).not.toBeVisible();
+    expect(downloadModules[0]).toHaveTextContent("Download this guidance.");
     expect(
-      container.querySelectorAll('[data-insights-module="downloads"]'),
-    ).toHaveLength(1);
-    expect(
-      screen.getByRole("button", {
+      screen.queryByRole("button", {
         name: "Planning with your team? Download this guidance.",
       }),
-    ).toBeInTheDocument();
+    ).not.toBeInTheDocument();
   });
 
   it("uses fixed links for the populated article sections", async () => {
@@ -278,7 +284,7 @@ describe("NationalCurriculumInsightsView", () => {
     expect(screen.getByRole("main")).toHaveStyle({ color: "#222222" });
   });
 
-  it("renders the independently editable hub modules", async () => {
+  it("shows the hub heading and hides the subject navigation", async () => {
     renderWithTheme(<NationalCurriculumInsightsView data={await getData()} />);
 
     expect(
@@ -287,12 +293,17 @@ describe("NationalCurriculumInsightsView", () => {
         name: "National curriculum insights",
       }),
     ).toBeInTheDocument();
-    const primarySubjects = screen.getByRole("navigation", {
-      name: "Explore Primary curriculum changes",
-    });
     expect(
-      within(primarySubjects).getByRole("link", { name: "Science primary" }),
-    ).toHaveAttribute("href", "/curriculum-change-explained/science/primary");
+      screen.queryByRole("navigation", {
+        name: "Explore Primary curriculum changes",
+      }),
+    ).not.toBeInTheDocument();
+    const scienceLink = screen.getByText("Science primary").closest("a");
+    expect(scienceLink).toHaveAttribute(
+      "href",
+      "/curriculum-change-explained/science/primary",
+    );
+    expect(scienceLink).not.toBeVisible();
   });
 
   it("renders shared tabs once and uses the editable labels when supplied", async () => {
