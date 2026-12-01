@@ -24,7 +24,6 @@ exports[`NcAlignmentCheckerLandingPageQuotes it renders correct data 1`] = `
                 class="sc-bdvwhi sc-jRQBiJ eATZRc heSanc"
               >
                 <div
-                  activeindex="0"
                   class="sc-bdvwhi sc-jRQBiJ sc-hJhISk lonfsv heSanc bXpbif"
                 >
                   <div
@@ -41,7 +40,7 @@ exports[`NcAlignmentCheckerLandingPageQuotes it renders correct data 1`] = `
                           class="sc-bdvwhi dHZJks"
                         >
                           <div
-                            class="sc-bdvwhi sc-jRQBiJ sc-cvlXHq hPWTKU eZnROp krdYbN"
+                            class="sc-bdvwhi sc-jRQBiJ sc-lhMhQd hPWTKU eZnROp iYmdLJ"
                           >
                             <p
                               class="sc-fKVoIy jpMNCD"
@@ -53,37 +52,44 @@ exports[`NcAlignmentCheckerLandingPageQuotes it renders correct data 1`] = `
                           </div>
                         </div>
                         <div
-                          class="sc-bdvwhi sc-jRQBiJ hPWTKU ichmSg"
+                          class="sc-bdvwhi kONsyo"
                         >
-                          <span
-                            class="sc-bdvwhi LoEut sc-lhMhQd caORgu"
-                            role="presentation"
-                          >
-                            <img
-                              alt=""
-                              class="sc-gsDMPd ctfyuj"
-                              data-nimg="fill"
-                              decoding="async"
-                              loading="lazy"
-                              sizes="100vw"
-                              src="http://localhost/_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=3840&q=75"
-                              srcset="/_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=640&q=75 640w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=750&q=75 750w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=828&q=75 828w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=1080&q=75 1080w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=1200&q=75 1200w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=1920&q=75 1920w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=2048&q=75 2048w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=3840&q=75 3840w"
-                              style="position: absolute; height: 100%; width: 100%; left: 0px; top: 0px; right: 0px; bottom: 0px; color: transparent;"
-                            />
-                          </span>
                           <div
-                            class="sc-bdvwhi sc-jRQBiJ hPWTKU cBpORs"
+                            class="sc-bdvwhi sc-jRQBiJ hPWTKU ksifIJ"
                           >
-                            <p
-                              class="sc-fKVoIy guojVF"
+                            <div
+                              class="sc-bdvwhi sc-jRQBiJ hPWTKU lnlSWO"
                             >
-                              Firstname Surname
-                            </p>
-                            <p
-                              class="sc-fKVoIy jdJglH"
+                              <span
+                                class="sc-bdvwhi dmTqIm"
+                              >
+                                <img
+                                  alt=""
+                                  class="sc-gsDMPd ctfyuj"
+                                  data-nimg="fill"
+                                  decoding="async"
+                                  loading="lazy"
+                                  sizes="100vw"
+                                  src="http://localhost/_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=3840&q=75"
+                                  srcset="/_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=640&q=75 640w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=750&q=75 750w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=828&q=75 828w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=1080&q=75 1080w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=1200&q=75 1200w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=1920&q=75 1920w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=2048&q=75 2048w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=3840&q=75 3840w"
+                                  style="position: absolute; height: 100%; width: 100%; left: 0px; top: 0px; right: 0px; bottom: 0px; color: transparent;"
+                                />
+                              </span>
+                            </div>
+                            <div
+                              class="sc-bdvwhi sc-jRQBiJ hPWTKU cBpORs"
                             >
-                              Head at Secondary School
-                            </p>
+                              <p
+                                class="sc-fKVoIy iGPSlO"
+                              >
+                                Firstname Surname
+                              </p>
+                              <p
+                                class="sc-fKVoIy jpMNCD"
+                              >
+                                Head at Secondary School
+                              </p>
+                            </div>
                           </div>
                         </div>
                       </div>
@@ -103,7 +109,7 @@ exports[`NcAlignmentCheckerLandingPageQuotes it renders correct data 1`] = `
                           class="sc-bdvwhi dHZJks"
                         >
                           <div
-                            class="sc-bdvwhi sc-jRQBiJ sc-cvlXHq hPWTKU eZnROp krdYbN"
+                            class="sc-bdvwhi sc-jRQBiJ sc-lhMhQd hPWTKU eZnROp iYmdLJ"
                           >
                             <p
                               class="sc-fKVoIy jpMNCD"
@@ -115,37 +121,44 @@ exports[`NcAlignmentCheckerLandingPageQuotes it renders correct data 1`] = `
                           </div>
                         </div>
                         <div
-                          class="sc-bdvwhi sc-jRQBiJ hPWTKU ichmSg"
+                          class="sc-bdvwhi kONsyo"
                         >
-                          <span
-                            class="sc-bdvwhi LoEut sc-lhMhQd caORgu"
-                            role="presentation"
-                          >
-                            <img
-                              alt=""
-                              class="sc-gsDMPd ctfyuj"
-                              data-nimg="fill"
-                              decoding="async"
-                              loading="lazy"
-                              sizes="100vw"
-                              src="http://localhost/_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=3840&q=75"
-                              srcset="/_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=640&q=75 640w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=750&q=75 750w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=828&q=75 828w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=1080&q=75 1080w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=1200&q=75 1200w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=1920&q=75 1920w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=2048&q=75 2048w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=3840&q=75 3840w"
-                              style="position: absolute; height: 100%; width: 100%; left: 0px; top: 0px; right: 0px; bottom: 0px; color: transparent;"
-                            />
-                          </span>
                           <div
-                            class="sc-bdvwhi sc-jRQBiJ hPWTKU cBpORs"
+                            class="sc-bdvwhi sc-jRQBiJ hPWTKU ksifIJ"
                           >
-                            <p
-                              class="sc-fKVoIy guojVF"
+                            <div
+                              class="sc-bdvwhi sc-jRQBiJ hPWTKU lnlSWO"
                             >
-                              Firstname Surname
-                            </p>
-                            <p
-                              class="sc-fKVoIy jdJglH"
+                              <span
+                                class="sc-bdvwhi dmTqIm"
+                              >
+                                <img
+                                  alt=""
+                                  class="sc-gsDMPd ctfyuj"
+                                  data-nimg="fill"
+                                  decoding="async"
+                                  loading="lazy"
+                                  sizes="100vw"
+                                  src="http://localhost/_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=3840&q=75"
+                                  srcset="/_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=640&q=75 640w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=750&q=75 750w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=828&q=75 828w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=1080&q=75 1080w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=1200&q=75 1200w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=1920&q=75 1920w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=2048&q=75 2048w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Ffix-adopt-2368-add-image-to-quote%2Ffe20f52637a818f5dcb397565b8c7a5d15fb7bba-367x382.png&w=3840&q=75 3840w"
+                                  style="position: absolute; height: 100%; width: 100%; left: 0px; top: 0px; right: 0px; bottom: 0px; color: transparent;"
+                                />
+                              </span>
+                            </div>
+                            <div
+                              class="sc-bdvwhi sc-jRQBiJ hPWTKU cBpORs"
                             >
-                              Head at Secondary School
-                            </p>
+                              <p
+                                class="sc-fKVoIy iGPSlO"
+                              >
+                                Firstname Surname
+                              </p>
+                              <p
+                                class="sc-fKVoIy jpMNCD"
+                              >
+                                Head at Secondary School
+                              </p>
+                            </div>
                           </div>
                         </div>
                       </div>
