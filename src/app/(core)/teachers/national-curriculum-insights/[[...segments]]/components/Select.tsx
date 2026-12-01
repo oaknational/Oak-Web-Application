@@ -3,11 +3,11 @@
 import {
   OakBox,
   OakFieldError,
-  OakJauntyAngleLabel,
   OakOption,
   OakSelect,
-  parseSpacing,
 } from "@oaknational/oak-components";
+
+import { NationalCurriculumInsightsFieldLabel } from "./FieldLabel";
 
 export type NationalCurriculumInsightsSelectOption = {
   label: string;
@@ -42,35 +42,23 @@ export const NationalCurriculumInsightsSelect = ({
     aria-describedby={error ? `${id}-error` : undefined}
   >
     {error && (
-      <OakBox
-        id={`${id}-error`}
-        role="alert"
-        aria-live="assertive"
-        $mb="spacing-20"
-      >
+      <OakBox id={`${id}-error`} role="alert" $mb="spacing-20">
         <OakFieldError>{error}</OakFieldError>
       </OakBox>
     )}
     <OakBox $position="relative">
-      <OakJauntyAngleLabel
-        as="label"
+      <NationalCurriculumInsightsFieldLabel
         htmlFor={id}
         id={`${id}-label`}
         label={label}
-        $background={error ? "bg-error" : "bg-decorative5-main"}
-        $color={error ? "text-inverted" : "text-primary"}
-        $font="heading-7"
-        $position="absolute"
-        $left={"spacing-4"}
-        style={{ top: `-${parseSpacing("spacing-20")}` }}
-        $zIndex="in-front"
-        $borderRadius="border-radius-square"
+        invalid={Boolean(error)}
       />
       <OakSelect
         id={id}
         name={name}
         $display="block"
         value={value}
+        aria-describedby={error ? `${id}-error` : undefined}
         validity={error ? "invalid" : undefined}
         onChange={(event) => onChange(event.target.value)}
       >

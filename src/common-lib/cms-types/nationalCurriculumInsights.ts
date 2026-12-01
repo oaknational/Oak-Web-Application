@@ -1,6 +1,13 @@
 import * as z from "zod";
 
-import { documentSchema, imageSchema, slugSchema, videoSchema } from "./base";
+import {
+  documentSchema,
+  imageSchema,
+  seoSchema,
+  slugSchema,
+  videoSchema,
+} from "./base";
+import { CTASchema } from "./cta";
 import { portableTextSchema } from "./portableText";
 
 export const nationalCurriculumInsightsPhaseSchema = z.enum([
@@ -73,16 +80,22 @@ const nationalCurriculumInsightsTableSchema = z.object({
   rows: z.array(z.object({ cells: z.array(z.string()) })).min(1),
 });
 
+const nationalCurriculumInsightsHeaderSectionSchema = z.object({
+  __typename: z.literal("NationalCurriculumInsightsHeaderSection"),
+  heading: z.string().trim().min(1),
+  bodyPortableText: portableTextSchema,
+  lastUpdatedAt: z.iso.date().nullish(),
+});
+
+export type NationalCurriculumInsightsHeaderSection = z.infer<
+  typeof nationalCurriculumInsightsHeaderSectionSchema
+>;
+
 const nationalCurriculumInsightsHeroSectionSchema = z.object({
   __typename: z.literal("NationalCurriculumInsightsHeroSection"),
   heading: z.string().min(1),
   bodyPortableText: portableTextSchema,
   image: imageSchema.nullable().optional(),
-  authorName: z.string().min(1).nullable().optional(),
-  authorRole: z.string().min(1).nullable().optional(),
-  authorImage: imageSchema.nullable().optional(),
-  statusHeading: z.string().min(1).nullable().optional(),
-  statusMessage: z.string().min(1).nullable().optional(),
   ctaLabel: z.string().min(1).nullable().optional(),
   ctaHref: z.string().min(1).nullable().optional(),
 });
@@ -91,16 +104,23 @@ export type NationalCurriculumInsightsHeroSection = z.infer<
   typeof nationalCurriculumInsightsHeroSectionSchema
 >;
 
+const nationalCurriculumInsightsQuoteSchema = z.object({
+  quote: z.string().min(1),
+  attribution: z.string().min(1),
+  role: z.string().min(1).nullable().optional(),
+  image: imageSchema.nullable().optional(),
+});
+
 const nationalCurriculumInsightsOverviewSectionSchema = z.object({
   __typename: z.literal("NationalCurriculumInsightsOverviewSection"),
   heading: z.string().min(1),
   bodyPortableText: portableTextSchema,
+  quote: nationalCurriculumInsightsQuoteSchema.nullable().optional(),
 });
 
 const nationalCurriculumInsightsPhaseCardSchema = z.object({
   phase: nationalCurriculumInsightsPhaseSchema,
   heading: z.string().min(1),
-  linkLabel: z.string().min(1),
 });
 
 const nationalCurriculumInsightsPhaseCardsSectionSchema = z.object({
@@ -111,12 +131,13 @@ const nationalCurriculumInsightsPhaseCardsSectionSchema = z.object({
 const nationalCurriculumInsightsKeyStageCardSchema = z.object({
   keyStage: nationalCurriculumInsightsKeyStageSchema,
   heading: z.string().min(1),
-  linkLabel: z.string().min(1),
 });
 
 const nationalCurriculumInsightsKeyStageCardsSectionSchema = z.object({
   __typename: z.literal("NationalCurriculumInsightsKeyStageCardsSection"),
   cards: z.array(nationalCurriculumInsightsKeyStageCardSchema).min(1),
+  heading: z.string().nullish(),
+  linkFromSubjectOverview: z.boolean().nullish(),
 });
 
 const nationalCurriculumInsightsPromotionalHeadingSectionSchema = z.object({
@@ -134,6 +155,7 @@ const nationalCurriculumInsightsPhaseNavigationSectionSchema = z.object({
 
 const nationalCurriculumInsightsSubjectNavigationSectionSchema = z.object({
   __typename: z.literal("NationalCurriculumInsightsSubjectNavigationSection"),
+  heading: z.string().min(1),
   phases: z.array(nationalCurriculumInsightsPhaseSchema).min(1),
   primaryHeading: z.string().min(1),
   secondaryHeading: z.string().min(1),
@@ -147,8 +169,19 @@ const nationalCurriculumInsightsNewsletterSectionSchema = z.object({
   benefits: z.array(z.string().min(1)).min(1),
   illustration: imageSchema,
   privacyPortableText: portableTextSchema,
-  formId: z.string().nullable().optional(),
   buttonLabel: z.string().min(1),
+});
+
+const nationalCurriculumInsightsSubjectLinksSectionSchema = z.object({
+  __typename: z.literal("NationalCurriculumInsightsSubjectLinksSection"),
+  heading: z.string().min(1),
+  links: z.array(
+    z.object({
+      title: z.string().min(1),
+      subjectSlug: z.string().min(1),
+      iconName: z.string().min(1),
+    }),
+  ),
 });
 
 const nationalCurriculumInsightsFaqSectionSchema = z.object({
@@ -164,6 +197,98 @@ const nationalCurriculumInsightsFaqSectionSchema = z.object({
     .min(1),
 });
 
+const nationalCurriculumInsightsChangesSectionSchema = z.object({
+  __typename: z.literal("NationalCurriculumInsightsChangesSection"),
+  heading: z.string().trim().min(1),
+  changes: z
+    .array(
+      z.object({
+        id: z.string().min(1),
+        title: z.string().trim().min(1),
+        whyItMatters: z.string().trim().min(1),
+        detailPortableText: portableTextSchema.refine(
+          (blocks) =>
+            blocks.some(
+              (block) =>
+                block?._type === "block" &&
+                Array.isArray(block.children) &&
+                block.children.some(
+                  (child: { text?: string }) =>
+                    typeof child?.text === "string" && child.text.trim(),
+                ),
+            ),
+          "Add a non-empty explanation",
+        ),
+      }),
+    )
+    .min(2)
+    .max(6)
+    .refine(
+      (changes) => new Set(changes.map(({ id }) => id)).size === changes.length,
+      "Each change needs a unique ID",
+    ),
+});
+
+const nationalCurriculumInsightsUnchangedSectionSchema = z.object({
+  __typename: z.literal("NationalCurriculumInsightsUnchangedSection"),
+  heading: z.string().trim().min(1),
+  contentPortableText: portableTextSchema.refine(
+    (blocks) =>
+      blocks.some(
+        (block) =>
+          Array.isArray(block?.children) &&
+          block.children.some(
+            (child: { text?: string }) =>
+              typeof child?.text === "string" && child.text.trim(),
+          ),
+      ),
+    "Add non-empty continuity content",
+  ),
+});
+
+const nationalCurriculumInsightsChecklistSectionSchema = z.object({
+  __typename: z.literal("NationalCurriculumInsightsChecklistSection"),
+  audience: z.enum(["teacher", "schoolLeader"]),
+  heading: z.string().trim().min(1),
+  items: z
+    .array(
+      z.object({
+        id: z.string().min(1),
+        contentPortableText: portableTextSchema.refine(
+          (blocks) =>
+            blocks.some(
+              (block) =>
+                Array.isArray(block?.children) &&
+                block.children.some(
+                  (child: { text?: string }) =>
+                    typeof child?.text === "string" && child.text.trim(),
+                ),
+            ),
+          "Add a non-empty action",
+        ),
+      }),
+    )
+    .min(1)
+    .refine(
+      (items) => new Set(items.map(({ id }) => id)).size === items.length,
+      "Each action needs a unique ID",
+    ),
+});
+
+const nationalCurriculumInsightsPreparationSectionSchema = z.object({
+  __typename: z.literal("NationalCurriculumInsightsPreparationSection"),
+  heading: z.string().trim().min(1),
+  steps: z
+    .array(z.object({ id: z.string().min(1), text: z.string().trim().min(1) }))
+    .length(3)
+    .refine(
+      (steps) => new Set(steps.map((step) => step.id)).size === 3,
+      "Every preparation step needs a unique ID",
+    ),
+  attribution: z.string().trim().min(1),
+  role: z.string().trim().min(1),
+  image: imageSchema.nullable().optional(),
+});
 const nationalCurriculumInsightsRichTextSectionSchema = z.object({
   __typename: z.literal("NationalCurriculumInsightsRichTextSection"),
   heading: z.string().min(1),
@@ -171,17 +296,41 @@ const nationalCurriculumInsightsRichTextSectionSchema = z.object({
   contentPortableText: portableTextSchema,
 });
 
-const nationalCurriculumInsightsImageTextSectionSchema = z.object({
-  __typename: z.literal("NationalCurriculumInsightsImageTextSection"),
-  heading: z.string().min(1),
-  bodyPortableText: portableTextSchema,
-  image: imageSchema,
-  imagePosition: z.enum(["left", "right"]),
-  mirrorImage: z.boolean().nullable().optional(),
-  background: z.enum(["white", "turquoise", "yellow"]),
-  ctaLabel: z.string().min(1).nullable().optional(),
-  ctaHref: z.string().min(1).nullable().optional(),
+const nationalCurriculumInsightsConfidenceSectionSchema = z.object({
+  __typename: z.literal("NationalCurriculumInsightsConfidenceSection"),
+  heading: z.string().trim().min(1),
+  bodyPortableText: portableTextSchema.refine(
+    (blocks) =>
+      blocks.some(
+        (block) =>
+          block?._type === "block" &&
+          Array.isArray(block.children) &&
+          block.children.some(
+            (child: { text?: string }) =>
+              typeof child?.text === "string" && child.text.trim(),
+          ),
+      ),
+    "Add non-empty preparation content",
+  ),
+  cta: CTASchema,
 });
+
+const nationalCurriculumInsightsImageTextSectionSchema = z
+  .object({
+    __typename: z.literal("NationalCurriculumInsightsImageTextSection"),
+    heading: z.string().min(1),
+    bodyPortableText: portableTextSchema,
+    image: imageSchema.nullish(),
+    video: videoSchema.nullish(),
+    imagePosition: z.enum(["left", "right"]),
+    mirrorImage: z.boolean().nullable().optional(),
+    background: z.enum(["white", "turquoise", "yellow", "green"]),
+    ctaLabel: z.string().min(1).nullable().optional(),
+    ctaHref: z.string().min(1).nullable().optional(),
+  })
+  .refine(({ image, video }) => Boolean(image || video), {
+    message: "Add an image or video to the editorial section",
+  });
 
 const nationalCurriculumInsightsGuidanceIntroSectionSchema = z.object({
   __typename: z.literal("NationalCurriculumInsightsGuidanceIntroSection"),
@@ -209,7 +358,8 @@ const nationalCurriculumInsightsVideoCardsSectionSchema = z
           video: videoSchema.nullable().optional(),
         }),
       )
-      .optional(),
+      .nullish()
+      .transform((posts) => posts ?? undefined),
     cards: z
       .array(
         z.object({
@@ -229,13 +379,10 @@ const nationalCurriculumInsightsVideoCardsSectionSchema = z
     "A video cards section must contain at least one blog post or legacy card",
   );
 
-const nationalCurriculumInsightsQuoteSectionSchema = z.object({
-  __typename: z.literal("NationalCurriculumInsightsQuoteSection"),
-  quote: z.string().min(1),
-  attribution: z.string().min(1),
-  role: z.string().min(1).nullable().optional(),
-  image: imageSchema.nullable().optional(),
-});
+const nationalCurriculumInsightsQuoteSectionSchema =
+  nationalCurriculumInsightsQuoteSchema.extend({
+    __typename: z.literal("NationalCurriculumInsightsQuoteSection"),
+  });
 
 const nationalCurriculumInsightsTableSectionSchema = z.object({
   __typename: z.literal("NationalCurriculumInsightsTableSection"),
@@ -253,19 +400,48 @@ const nationalCurriculumInsightsDownloadSectionSchema = z.object({
   downloadButtonLabel: z.string().min(1),
 });
 
+const nationalCurriculumInsightsArticleSectionSchema = z.object({
+  __typename: z.literal("NationalCurriculumInsightsArticleSection"),
+  sections: z
+    .array(
+      z.intersection(
+        z.discriminatedUnion("__typename", [
+          nationalCurriculumInsightsChangesSectionSchema,
+          nationalCurriculumInsightsUnchangedSectionSchema,
+          nationalCurriculumInsightsChecklistSectionSchema,
+          nationalCurriculumInsightsPreparationSectionSchema,
+          nationalCurriculumInsightsConfidenceSectionSchema,
+        ]),
+        z.object({
+          id: z.string().min(1),
+          navigationLabel: z.string().trim().min(1).nullish(),
+        }),
+      ),
+    )
+    .min(1),
+});
+
 export const nationalCurriculumInsightsModuleSchema = z.discriminatedUnion(
   "__typename",
   [
     nationalCurriculumInsightsHeroSectionSchema,
+    nationalCurriculumInsightsHeaderSectionSchema,
     nationalCurriculumInsightsOverviewSectionSchema,
     nationalCurriculumInsightsPhaseCardsSectionSchema,
     nationalCurriculumInsightsKeyStageCardsSectionSchema,
     nationalCurriculumInsightsPromotionalHeadingSectionSchema,
     nationalCurriculumInsightsPhaseNavigationSectionSchema,
     nationalCurriculumInsightsSubjectNavigationSectionSchema,
+    nationalCurriculumInsightsSubjectLinksSectionSchema,
     nationalCurriculumInsightsNewsletterSectionSchema,
     nationalCurriculumInsightsFaqSectionSchema,
     nationalCurriculumInsightsRichTextSectionSchema,
+    nationalCurriculumInsightsChecklistSectionSchema,
+    nationalCurriculumInsightsChangesSectionSchema,
+    nationalCurriculumInsightsUnchangedSectionSchema,
+    nationalCurriculumInsightsPreparationSectionSchema,
+    nationalCurriculumInsightsConfidenceSectionSchema,
+    nationalCurriculumInsightsArticleSectionSchema,
     nationalCurriculumInsightsImageTextSectionSchema,
     nationalCurriculumInsightsGuidanceIntroSectionSchema,
     nationalCurriculumInsightsVideoCardsSectionSchema,
@@ -279,9 +455,19 @@ export type NationalCurriculumInsightsModule = z.infer<
   typeof nationalCurriculumInsightsModuleSchema
 >;
 
+export const flattenNationalCurriculumInsightsModules = (
+  modules: NationalCurriculumInsightsModule[],
+): NationalCurriculumInsightsModule[] =>
+  modules.flatMap((module) =>
+    module.__typename === "NationalCurriculumInsightsArticleSection"
+      ? module.sections
+      : [module],
+  );
+
 const nationalCurriculumInsightsPageContentSchema = z.object({
   title: z.string().min(1),
   summary: z.string().min(1),
+  seo: seoSchema.nullish(),
   modules: z.array(nationalCurriculumInsightsModuleSchema).min(1),
 });
 
@@ -311,7 +497,11 @@ const nationalCurriculumInsightsKeyStagePageReferenceSchema = z
 export const nationalCurriculumInsightsPageSchema = z
   .object({
     pageType: nationalCurriculumInsightsPhaseSchema,
+    downloadLayout: z.enum(["phase", "keyStages", "singleKeyStage"]).nullish(),
     keyStages: z.array(nationalCurriculumInsightsKeyStagePageReferenceSchema),
+    expectedKeyStages: z
+      .array(nationalCurriculumInsightsKeyStageSchema)
+      .nullish(),
     ...nationalCurriculumInsightsPageContentSchema.shape,
     ...documentSchema.shape,
   })
@@ -365,6 +555,9 @@ export const nationalCurriculumInsightsPageSchema = z
 export const nationalCurriculumInsightsPageSummarySchema = z.object({
   pageType: nationalCurriculumInsightsPhaseSchema,
   title: z.string().min(1),
+  availableKeyStages: z
+    .array(nationalCurriculumInsightsKeyStageSchema)
+    .nullish(),
   ...documentSchema.shape,
 });
 
@@ -416,10 +609,8 @@ export const nationalCurriculumInsightsTabSummarySchema = z.object({
 
 export const nationalCurriculumInsightsSubjectSchema = z.object({
   pageType: z.literal("overview"),
-  title: z.string().min(1),
-  summary: z.string().min(1),
+  ...nationalCurriculumInsightsPageContentSchema.shape,
   illustration: imageSchema.nullish(),
-  modules: z.array(nationalCurriculumInsightsModuleSchema).min(1),
   slug: slugSchema,
   curriculumSubjectSlugs: z.array(z.string().min(1)).min(1),
   tabs: z
@@ -443,10 +634,17 @@ export const nationalCurriculumInsightsSubjectSummarySchema = z.object({
 
 export const nationalCurriculumInsightsHubSchema = z
   .object({
-    title: z.string().min(1),
-    summary: z.string().min(1),
+    ...nationalCurriculumInsightsPageContentSchema.shape,
     subjects: z.array(nationalCurriculumInsightsSubjectSummarySchema),
-    modules: z.array(nationalCurriculumInsightsModuleSchema).min(1),
+    phaseLinks: z.array(
+      z.object({
+        title: z.string().min(1),
+        phase: nationalCurriculumInsightsPhaseSchema,
+        subjectSlug: z.string().min(1),
+        iconName: z.string().nullish(),
+        keyStage: nationalCurriculumInsightsKeyStageSchema.nullish(),
+      }),
+    ),
     ...documentSchema.shape,
   })
   .superRefine(({ subjects }, context) => {
@@ -492,9 +690,7 @@ export const nationalCurriculumInsightsHubSchema = z
 
 export const nationalCurriculumInsightsGuidancePageSchema = z.object({
   pageType: z.literal("guidance"),
-  title: z.string().min(1),
-  summary: z.string().min(1),
-  modules: z.array(nationalCurriculumInsightsModuleSchema).min(1),
+  ...nationalCurriculumInsightsPageContentSchema.shape,
   ...documentSchema.shape,
 });
 
