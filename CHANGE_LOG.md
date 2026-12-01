@@ -1,3 +1,17 @@
+# [1.1293.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1292.1...v1.1293.0) (2026-12-01)
+
+
+### Bug Fixes
+
+* missing <OakSecondaryLink/> to <OakLink/> fix ([6672e6e](https://github.com/oaknational/Oak-Web-Application/commit/6672e6e7f788ce3427365d5c6c8a4ac8f23dcd09))
+* snaps ([fc8ab0f](https://github.com/oaknational/Oak-Web-Application/commit/fc8ab0f638ea832aaaf3218f9fb2a01992c17a99))
+* styled oak link needs secondary variant passing ([dd4abf9](https://github.com/oaknational/Oak-Web-Application/commit/dd4abf93c6cc491f989592e5fe9d0a2b9efa61ba))
+
+
+### Features
+
+* bump oak-components to 3.22.0 ([3a0dbbc](https://github.com/oaknational/Oak-Web-Application/commit/3a0dbbc0ea7489d33d0b2f8fe68b43a9ba86eb3c))
+
 ## [1.1292.1](https://github.com/oaknational/Oak-Web-Application/compare/v1.1292.0...v1.1292.1) (2026-12-01)
 
 
