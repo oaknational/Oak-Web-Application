@@ -36,7 +36,6 @@ export const NationalCurriculumInsightsSelect = ({
   error,
 }: NationalCurriculumInsightsSelectProps) => (
   <OakBox
-    $position="relative"
     $width="100%"
     role="group"
     aria-labelledby={`${id}-label`}
