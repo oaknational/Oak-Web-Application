@@ -1,3 +1,15 @@
+# [1.1292.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1291.0...v1.1292.0) (2026-12-01)
+
+
+### Bug Fixes
+
+* mark SubjectPageProps as Readonly<...> ([f591309](https://github.com/oaknational/Oak-Web-Application/commit/f591309b462aeb62f262b62f83d49d5dde08d4c4))
+
+
+### Features
+
+* added schools & subject pages behind feature flag ([60729e8](https://github.com/oaknational/Oak-Web-Application/commit/60729e8b68dcabbb0a1915b02fec2923f6e90f45))
+
 # [1.1291.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1290.0...v1.1291.0) (2026-11-30)
 
 
