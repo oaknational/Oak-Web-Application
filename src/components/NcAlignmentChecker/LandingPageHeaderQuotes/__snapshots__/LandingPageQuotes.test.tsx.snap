@@ -10,41 +10,41 @@ exports[`NcAlignmentCheckerLandingPageQuotes it renders correct data 1`] = `
         class="sc-bdvwhi iatEdD"
       >
         <div
-          class="sc-bdvwhi sc-jcFiBM hPWTKU kyGOgc"
+          class="sc-bdvwhi sc-cTAoCz hPWTKU gLmhut"
         >
           <div
-            class="sc-bdvwhi sc-gsDMPd sc-caiMdP hPWTKU Bakex lfnHax"
+            class="sc-bdvwhi sc-jRQBiJ sc-jObTYW hPWTKU heSanc gYGnkq"
           >
             <div
               aria-label="Quotes"
-              class="sc-bdvwhi sc-gsDMPd ccjonw eMsqfE"
+              class="sc-bdvwhi sc-jRQBiJ ccjonw cyTIzp"
               role="region"
             >
               <div
-                class="sc-bdvwhi sc-gsDMPd eATZRc Bakex"
+                class="sc-bdvwhi sc-jRQBiJ eATZRc heSanc"
               >
                 <div
                   activeindex="0"
-                  class="sc-bdvwhi sc-gsDMPd sc-iukzCE lonfsv Bakex cnpdNP"
+                  class="sc-bdvwhi sc-jRQBiJ sc-hJhISk lonfsv heSanc bXpbif"
                 >
                   <div
                     aria-live="polite"
-                    class="sc-bdvwhi sc-gsDMPd jueNsL iEFjEb"
+                    class="sc-bdvwhi sc-jRQBiJ jueNsL lnlSWO"
                   >
                     <div
-                      class="sc-bdvwhi sc-gsDMPd iQnezj Bakex"
+                      class="sc-bdvwhi sc-jRQBiJ iQnezj heSanc"
                     >
                       <div
-                        class="sc-bdvwhi sc-gsDMPd hPWTKU cNirtN"
+                        class="sc-bdvwhi sc-jRQBiJ hPWTKU gCDeec"
                       >
                         <div
                           class="sc-bdvwhi dHZJks"
                         >
                           <div
-                            class="sc-bdvwhi sc-gsDMPd sc-dwFTru hPWTKU kirjqU gqIbDr"
+                            class="sc-bdvwhi sc-jRQBiJ sc-cvlXHq hPWTKU eZnROp krdYbN"
                           >
                             <p
-                              class="sc-hGPAwl dsYCxW"
+                              class="sc-fKVoIy jpMNCD"
                             >
                               “
                               Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et massa mi. Aliquam in hendrerit urna. Pellentesque sit amet sapien fringilla, mattis ligula consectetur
@@ -53,15 +53,15 @@ exports[`NcAlignmentCheckerLandingPageQuotes it renders correct data 1`] = `
                           </div>
                         </div>
                         <div
-                          class="sc-bdvwhi sc-gsDMPd hPWTKU gEAnZR"
+                          class="sc-bdvwhi sc-jRQBiJ hPWTKU ichmSg"
                         >
                           <span
-                            class="sc-bdvwhi LoEut sc-DtpbB jfOdbe"
+                            class="sc-bdvwhi LoEut sc-lhMhQd caORgu"
                             role="presentation"
                           >
                             <img
                               alt=""
-                              class="sc-jRQBiJ hssYEG"
+                              class="sc-gsDMPd ctfyuj"
                               data-nimg="fill"
                               decoding="async"
                               loading="lazy"
@@ -72,15 +72,15 @@ exports[`NcAlignmentCheckerLandingPageQuotes it renders correct data 1`] = `
                             />
                           </span>
                           <div
-                            class="sc-bdvwhi sc-gsDMPd hPWTKU cIPGhJ"
+                            class="sc-bdvwhi sc-jRQBiJ hPWTKU cBpORs"
                           >
                             <p
-                              class="sc-hGPAwl jRTTvg"
+                              class="sc-fKVoIy guojVF"
                             >
                               Firstname Surname
                             </p>
                             <p
-                              class="sc-hGPAwl xxZLO"
+                              class="sc-fKVoIy jdJglH"
                             >
                               Head at Secondary School
                             </p>
@@ -91,22 +91,22 @@ exports[`NcAlignmentCheckerLandingPageQuotes it renders correct data 1`] = `
                   </div>
                   <div
                     aria-live="off"
-                    class="sc-bdvwhi sc-gsDMPd jueNsL iEFjEb"
+                    class="sc-bdvwhi sc-jRQBiJ jueNsL lnlSWO"
                   >
                     <div
-                      class="sc-bdvwhi sc-gsDMPd iQnezj Bakex"
+                      class="sc-bdvwhi sc-jRQBiJ iQnezj heSanc"
                     >
                       <div
-                        class="sc-bdvwhi sc-gsDMPd hPWTKU cNirtN"
+                        class="sc-bdvwhi sc-jRQBiJ hPWTKU gCDeec"
                       >
                         <div
                           class="sc-bdvwhi dHZJks"
                         >
                           <div
-                            class="sc-bdvwhi sc-gsDMPd sc-dwFTru hPWTKU kirjqU gqIbDr"
+                            class="sc-bdvwhi sc-jRQBiJ sc-cvlXHq hPWTKU eZnROp krdYbN"
                           >
                             <p
-                              class="sc-hGPAwl dsYCxW"
+                              class="sc-fKVoIy jpMNCD"
                             >
                               “
                               Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut et massa mi. Aliquam in hendrerit urna. Pellentesque sit amet sapien fringilla, mattis ligula consectetur
@@ -115,15 +115,15 @@ exports[`NcAlignmentCheckerLandingPageQuotes it renders correct data 1`] = `
                           </div>
                         </div>
                         <div
-                          class="sc-bdvwhi sc-gsDMPd hPWTKU gEAnZR"
+                          class="sc-bdvwhi sc-jRQBiJ hPWTKU ichmSg"
                         >
                           <span
-                            class="sc-bdvwhi LoEut sc-DtpbB jfOdbe"
+                            class="sc-bdvwhi LoEut sc-lhMhQd caORgu"
                             role="presentation"
                           >
                             <img
                               alt=""
-                              class="sc-jRQBiJ hssYEG"
+                              class="sc-gsDMPd ctfyuj"
                               data-nimg="fill"
                               decoding="async"
                               loading="lazy"
@@ -134,15 +134,15 @@ exports[`NcAlignmentCheckerLandingPageQuotes it renders correct data 1`] = `
                             />
                           </span>
                           <div
-                            class="sc-bdvwhi sc-gsDMPd hPWTKU cIPGhJ"
+                            class="sc-bdvwhi sc-jRQBiJ hPWTKU cBpORs"
                           >
                             <p
-                              class="sc-hGPAwl jRTTvg"
+                              class="sc-fKVoIy guojVF"
                             >
                               Firstname Surname
                             </p>
                             <p
-                              class="sc-hGPAwl xxZLO"
+                              class="sc-fKVoIy jdJglH"
                             >
                               Head at Secondary School
                             </p>
@@ -154,10 +154,10 @@ exports[`NcAlignmentCheckerLandingPageQuotes it renders correct data 1`] = `
                 </div>
               </div>
               <div
-                class="sc-bdvwhi sc-gsDMPd hPWTKU ipyKkN"
+                class="sc-bdvwhi sc-jRQBiJ hPWTKU gkaRsw"
               >
                 <div
-                  class="sc-bdvwhi sc-gsDMPd hPWTKU eIBEMq"
+                  class="sc-bdvwhi sc-jRQBiJ hPWTKU gauqvL"
                 >
                   <svg
                     aria-label="Position indicator: 1 of 2: Selected item"
@@ -197,21 +197,21 @@ exports[`NcAlignmentCheckerLandingPageQuotes it renders correct data 1`] = `
                   </svg>
                 </div>
                 <div
-                  class="sc-bdvwhi sc-gsDMPd hPWTKU gFzTFK"
+                  class="sc-bdvwhi sc-jRQBiJ hPWTKU cLOePn"
                 >
                   <div
-                    class="sc-bdvwhi sc-gsDMPd sc-eggkz gyHFon Bakex sjwfm"
+                    class="sc-bdvwhi sc-jRQBiJ sc-ksdwth gyHFon heSanc eZXmZx"
                   >
                     <button
                       aria-label="Back"
-                      class="sc-eCIkAO sc-crHjOq jgwTyV heXvEa"
+                      class="sc-furwPO sc-bqiQyc bKSeku ivslVy"
                       disabled=""
                     >
                       <div
-                        class="sc-bdvwhi sc-gsDMPd hPWTKU edHUKs"
+                        class="sc-bdvwhi sc-jRQBiJ hPWTKU fWyDHF"
                       >
                         <div
-                          class="sc-bdvwhi sc-gsDMPd juqUen gbgSUZ icon-container"
+                          class="sc-bdvwhi sc-jRQBiJ juqUen tMmkI icon-container"
                         >
                           <div
                             class="sc-bdvwhi kREHdL shadow"
@@ -222,7 +222,7 @@ exports[`NcAlignmentCheckerLandingPageQuotes it renders correct data 1`] = `
                           >
                             <img
                               alt=""
-                              class="sc-jRQBiJ hzHDoX"
+                              class="sc-gsDMPd kBjqsW"
                               data-nimg="fill"
                               decoding="async"
                               loading="lazy"
@@ -232,23 +232,23 @@ exports[`NcAlignmentCheckerLandingPageQuotes it renders correct data 1`] = `
                           </span>
                         </div>
                         <span
-                          class="sc-dkPwfY cSKbCa"
+                          class="sc-iCfNyT eMPvca"
                         />
                       </div>
                     </button>
                   </div>
                   <div
-                    class="sc-bdvwhi sc-gsDMPd sc-eggkz gyHFon Bakex sjwfm"
+                    class="sc-bdvwhi sc-jRQBiJ sc-ksdwth gyHFon heSanc eZXmZx"
                   >
                     <button
                       aria-label="Forward"
-                      class="sc-eCIkAO sc-crHjOq jgwTyV heXvEa"
+                      class="sc-furwPO sc-bqiQyc bKSeku ivslVy"
                     >
                       <div
-                        class="sc-bdvwhi sc-gsDMPd hPWTKU edHUKs"
+                        class="sc-bdvwhi sc-jRQBiJ hPWTKU fWyDHF"
                       >
                         <div
-                          class="sc-bdvwhi sc-gsDMPd juqUen gbgSUZ icon-container"
+                          class="sc-bdvwhi sc-jRQBiJ juqUen tMmkI icon-container"
                         >
                           <div
                             class="sc-bdvwhi fZgcUH shadow"
@@ -259,7 +259,7 @@ exports[`NcAlignmentCheckerLandingPageQuotes it renders correct data 1`] = `
                           >
                             <img
                               alt=""
-                              class="sc-jRQBiJ fZPumv"
+                              class="sc-gsDMPd bkRpZy"
                               data-nimg="fill"
                               decoding="async"
                               loading="lazy"
@@ -269,7 +269,7 @@ exports[`NcAlignmentCheckerLandingPageQuotes it renders correct data 1`] = `
                           </span>
                         </div>
                         <span
-                          class="sc-dkPwfY cSKbCa"
+                          class="sc-iCfNyT eMPvca"
                         />
                       </div>
                     </button>
@@ -282,7 +282,7 @@ exports[`NcAlignmentCheckerLandingPageQuotes it renders correct data 1`] = `
       </div>
       <div
         aria-live="polite"
-        class="sc-bdvwhi sc-gsDMPd sc-b7a27f76-0 kjWDfr htLMtM krUohl"
+        class="sc-bdvwhi sc-jRQBiJ sc-b7a27f76-0 kjWDfr hsWgl krUohl"
       />
     </div>
     <div
@@ -296,13 +296,13 @@ exports[`NcAlignmentCheckerLandingPageQuotes it renders correct data 1`] = `
           class="sc-bdvwhi iIozLH"
         >
           <div
-            class="sc-bdvwhi sc-gsDMPd egBoar iKjTsb"
+            class="sc-bdvwhi sc-jRQBiJ egBoar FWapS"
           >
             <div
               class="sc-bdvwhi fIxCDL"
             >
               <strong
-                class="sc-dkPwfY iyMjBM"
+                class="sc-iCfNyT dApWAc"
               >
                 This site uses cookies to store information on your computer.
               </strong>
@@ -310,25 +310,25 @@ exports[`NcAlignmentCheckerLandingPageQuotes it renders correct data 1`] = `
               Some of these cookies are essential, while others help us to improve your experience by providing insights into how the site is being used.
             </div>
             <div
-              class="sc-bdvwhi sc-gsDMPd hPWTKU gyKdMN"
+              class="sc-bdvwhi sc-jRQBiJ hPWTKU sLqqU"
             >
               <div
-                class="sc-bdvwhi sc-gsDMPd lmXuba eWbmLh"
+                class="sc-bdvwhi sc-jRQBiJ lmXuba bBQXks"
               >
                 <button
-                  class="sc-iwjfEg ieUBNG sc-hUpbpP eGLkYb"
+                  class="sc-iJKPHa dwzJJG sc-iNGDOz jUVWTt"
                   data-testid="cookie-banner-reject"
                   type="button"
                 >
                   <span
-                    class="sc-dkPwfY fgmEIT"
+                    class="sc-iCfNyT fAQctr"
                   >
                     Reject non-essential cookies
                   </span>
                 </button>
               </div>
               <div
-                class="sc-bdvwhi sc-iqsgXZ giIlgC hjfwPa"
+                class="sc-bdvwhi sc-eggkz giIlgC iXJDXQ"
               >
                 <div
                   class="sc-bdvwhi kAFHfV grey-shadow"
@@ -337,13 +337,13 @@ exports[`NcAlignmentCheckerLandingPageQuotes it renders correct data 1`] = `
                   class="sc-bdvwhi kAFHfV yellow-shadow"
                 />
                 <button
-                  class="sc-eCIkAO sc-jrQAon lhwatH eGeOxA internal-button"
+                  class="sc-furwPO sc-iqsgXZ eQRPqU bpUfmH internal-button"
                 >
                   <div
-                    class="sc-bdvwhi sc-gsDMPd hPWTKU dxGDwr"
+                    class="sc-bdvwhi sc-jRQBiJ hPWTKU fLWKpS"
                   >
                     <span
-                      class="sc-dkPwfY kXQhTZ"
+                      class="sc-iCfNyT gaSeFZ"
                     >
                       Cookie settings
                     </span>
@@ -351,7 +351,7 @@ exports[`NcAlignmentCheckerLandingPageQuotes it renders correct data 1`] = `
                 </button>
               </div>
               <div
-                class="sc-bdvwhi sc-iqsgXZ giIlgC hjfwPa"
+                class="sc-bdvwhi sc-eggkz giIlgC iXJDXQ"
               >
                 <div
                   class="sc-bdvwhi kAFHfV grey-shadow"
@@ -360,14 +360,14 @@ exports[`NcAlignmentCheckerLandingPageQuotes it renders correct data 1`] = `
                   class="sc-bdvwhi kAFHfV yellow-shadow"
                 />
                 <button
-                  class="sc-eCIkAO sc-jrQAon NPbzz fODyRh internal-button"
+                  class="sc-furwPO sc-iqsgXZ xrJiU kpPtpO internal-button"
                   data-testid="cookie-banner-accept"
                 >
                   <div
-                    class="sc-bdvwhi sc-gsDMPd hPWTKU dxGDwr"
+                    class="sc-bdvwhi sc-jRQBiJ hPWTKU fLWKpS"
                   >
                     <span
-                      class="sc-dkPwfY kXQhTZ"
+                      class="sc-iCfNyT gaSeFZ"
                     >
                       Accept all cookies
                     </span>
