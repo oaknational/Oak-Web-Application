@@ -26,9 +26,6 @@ jest.mock("@/node-lib/google-classroom", () => {
 const mockedGetOakGoogleClassroomAddon =
   getOakGoogleClassroomAddon as jest.Mock;
 
-const mockResponseJson = jest.fn();
-globalThis.Response.json = mockResponseJson;
-
 // Mock NextResponse search params
 const mockArgs = {
   courseId: "course-123",
