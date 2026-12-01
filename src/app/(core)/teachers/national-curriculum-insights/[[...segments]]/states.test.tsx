@@ -2,18 +2,18 @@ import { screen } from "@testing-library/react";
 
 import NationalCurriculumInsightsNotFound from "./not-found";
 
-import renderWithTheme from "@/__tests__/__helpers__/renderWithTheme";
+import renderWithProviders from "@/__tests__/__helpers__/renderWithProviders";
 
-const replace = jest.fn();
-jest.mock("next/navigation", () => ({
-  useRouter: () => ({ replace }),
-}));
+const render = renderWithProviders();
 
 describe("National Curriculum Insights route states", () => {
-  it("sends unavailable insights to the standard Oak 404 page", () => {
-    renderWithTheme(<NationalCurriculumInsightsNotFound />);
+  it("renders the standard Oak 404 page for unavailable insights", () => {
+    render(<NationalCurriculumInsightsNotFound />);
 
-    expect(replace).toHaveBeenCalledWith("/404");
+    expect(
+      screen.getByRole("heading", { level: 1, name: "404" }),
+    ).toBeVisible();
+    expect(screen.getByTestId("homeButton")).toHaveAttribute("href", "/");
     expect(screen.queryByText(/published catalogue/i)).not.toBeInTheDocument();
   });
 });

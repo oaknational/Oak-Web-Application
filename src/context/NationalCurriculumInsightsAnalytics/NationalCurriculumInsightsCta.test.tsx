@@ -410,7 +410,9 @@ it("distinguishes submitting a download, confirmation links and closing after su
     await user.click(
       screen.getByRole("checkbox", { name: "My school isn't listed" }),
     );
-    await user.click(screen.getByRole("radio", { name: "Headteacher" }));
+    await user.click(
+      screen.getByRole("radio", { name: "Headteacher or principal" }),
+    );
     await user.click(
       screen.getByRole("checkbox", {
         name: "I accept the terms and conditions (required)",
@@ -474,11 +476,11 @@ it("tracks the newsletter role and school selections in their own handlers", asy
     />,
   );
   await user.selectOptions(
-    screen.getByRole("combobox", { name: "Role" }),
-    "Headteacher",
+    screen.getByRole("combobox", { name: "Role (required)" }),
+    "Headteacher or principal",
   );
   await user.type(
-    screen.getByRole("combobox", { name: "School or organisation" }),
+    screen.getByRole("combobox", { name: "School or organisation (required)" }),
     "Dorothy",
   );
   await user.click(await screen.findByTestId("listbox-option"));
