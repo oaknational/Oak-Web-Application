@@ -1,3 +1,12 @@
+## [1.1292.1](https://github.com/oaknational/Oak-Web-Application/compare/v1.1292.0...v1.1292.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* heading bug ([7ca1e6a](https://github.com/oaknational/Oak-Web-Application/commit/7ca1e6adc26816e1f6586930331d27dae30b79c3))
+* heading bug ([b32ffb6](https://github.com/oaknational/Oak-Web-Application/commit/b32ffb6af7bde69e0320dd40b3b89135fe9dc357))
+* heading bug ([c57ffd6](https://github.com/oaknational/Oak-Web-Application/commit/c57ffd67287999eefd0e18b354554b4ffb5d4876))
+
 # [1.1292.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1291.0...v1.1292.0) (2026-12-01)
 
 
