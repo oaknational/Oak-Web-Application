@@ -62,6 +62,15 @@ The following use `--project=e2e-desktop` and therefore do not run any visual te
 - If `BASE_URL` is not set, Playwright uses `http://localhost:3000` and automatically starts the local dev server via Playwright `webServer`.
 - To run against a deployment URL, set `BASE_URL` to that deployment URL before running tests.
 
+### Clerk Testing Keys
+
+E2E tests use [`@clerk/testing`](https://clerk.com/docs/testing/playwright/overview) to bypass Clerk bot protection. To run them locally, add the following to `.env.local` (values come from the **development** Clerk instance, not production):
+
+- `CLERK_PUBLISHABLE_KEY` (`pk_test_...`)
+- `CLERK_SECRET_KEY` (`sk_test_...`)
+
+Keys are loaded in [global.setup.ts](../src/__tests__/e2e/global.setup.ts). If they are missing, Clerk setup is skipped and e2e specs fail. Visual tests do not need them. In CI the keys are supplied by the `CLERK_PUBLISHABLE_KEY` repository variable and `CLERK_SECRET_KEY` secret.
+
 ### CI Behavior
 
 - Playwright CI runs in the PR workflow [`.github/workflows/pr_playwright_preview_tests.yml`](../.github/workflows/pr_playwright_preview_tests.yml), which waits for the PR preview deployment and then runs tests against that URL.
