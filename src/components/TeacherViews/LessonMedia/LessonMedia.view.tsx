@@ -14,6 +14,7 @@ import {
   OakGridArea,
 } from "@oaknational/oak-components";
 import { ActionsCamel } from "@oaknational/oak-curriculum-schema";
+import { useFeatureFlagEnabled } from "posthog-js/react";
 
 import VideoPlayer, {
   VideoEventCallbackArgs,
@@ -48,6 +49,7 @@ import { ComplexCopyrightStatus } from "@/utils/complexCopyright/complexCopyrigh
 import { useComplexCopyright } from "@/utils/complexCopyright/useComplexCopyright";
 import { LEGACY_COHORT } from "@/config/cohort";
 import { useTeacherBrowseAnalytics } from "@/context/TeacherBrowseAnalytics/TeacherBrowseAnalyticsProvider";
+import MediaClipDownloadCard from "@/components/TeacherComponents/MediaClipDownloadCard";
 
 type BaseLessonMedia = {
   lessonTitle: string;
@@ -99,6 +101,7 @@ export const LessonMedia = (
     geoRestricted: lesson.geoRestricted,
   });
   const effectiveCopyrightState = copyrightState ?? clientCopyrightState;
+  const audioDownloadEnabled = useFeatureFlagEnabled("teachers-audio-download");
 
   const {
     contentBlockNotificationDisplayed,
@@ -462,6 +465,21 @@ export const LessonMedia = (
                 <OakBox $display={["block", "block", "none"]} $width={"100%"}>
                   <MediaClipInfo isMobile />
                 </OakBox>
+                {audioDownloadEnabled &&
+                  programmeSlug &&
+                  unitSlug &&
+                  !isCanonical && (
+                    <OakBox
+                      $maxWidth={"spacing-800"}
+                      $display={["block", "block", "none"]}
+                    >
+                      <MediaClipDownloadCard
+                        lessonSlug={lessonSlug}
+                        programmeSlug={programmeSlug}
+                        unitSlug={unitSlug}
+                      />
+                    </OakBox>
+                  )}
                 <OakBox
                   $width={["auto", "auto", "spacing-480"]}
                   $minWidth={["auto", "auto", "spacing-480"]}
@@ -500,6 +518,21 @@ export const LessonMedia = (
               />
             </OakBox>
           )}
+          {audioDownloadEnabled &&
+            programmeSlug &&
+            unitSlug &&
+            !isCanonical && (
+              <OakBox
+                $maxWidth={"spacing-800"}
+                $display={["none", "none", "block"]}
+              >
+                <MediaClipDownloadCard
+                  lessonSlug={lessonSlug}
+                  programmeSlug={programmeSlug}
+                  unitSlug={unitSlug}
+                />
+              </OakBox>
+            )}
         </>
       )}
     </OakMaxWidth>
