@@ -647,7 +647,7 @@ describe("National Curriculum Insights sections", () => {
             "guidance-intro",
             "Practical leadership guidance and curriculum updates.",
           ),
-          mobileHeading: "This term, you’ll find:",
+          mobileHeading: "Here, you’ll find:",
           image: contentImage,
           statusLabel: "Coming soon",
         })}
@@ -655,7 +655,7 @@ describe("National Curriculum Insights sections", () => {
     );
 
     expect(
-      screen.getByRole("heading", { name: "This term, you’ll find:" }),
+      screen.getByRole("heading", { name: "Here, you’ll find:" }),
     ).toBeInTheDocument();
     expect(
       screen.getByText("Practical leadership guidance and curriculum updates."),
