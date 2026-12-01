@@ -1,3 +1,38 @@
+# [1.1293.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1292.1...v1.1293.0) (2026-12-01)
+
+
+### Bug Fixes
+
+* missing <OakSecondaryLink/> to <OakLink/> fix ([6672e6e](https://github.com/oaknational/Oak-Web-Application/commit/6672e6e7f788ce3427365d5c6c8a4ac8f23dcd09))
+* snaps ([fc8ab0f](https://github.com/oaknational/Oak-Web-Application/commit/fc8ab0f638ea832aaaf3218f9fb2a01992c17a99))
+* styled oak link needs secondary variant passing ([dd4abf9](https://github.com/oaknational/Oak-Web-Application/commit/dd4abf93c6cc491f989592e5fe9d0a2b9efa61ba))
+
+
+### Features
+
+* bump oak-components to 3.22.0 ([3a0dbbc](https://github.com/oaknational/Oak-Web-Application/commit/3a0dbbc0ea7489d33d0b2f8fe68b43a9ba86eb3c))
+
+## [1.1292.1](https://github.com/oaknational/Oak-Web-Application/compare/v1.1292.0...v1.1292.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* heading bug ([7ca1e6a](https://github.com/oaknational/Oak-Web-Application/commit/7ca1e6adc26816e1f6586930331d27dae30b79c3))
+* heading bug ([b32ffb6](https://github.com/oaknational/Oak-Web-Application/commit/b32ffb6af7bde69e0320dd40b3b89135fe9dc357))
+* heading bug ([c57ffd6](https://github.com/oaknational/Oak-Web-Application/commit/c57ffd67287999eefd0e18b354554b4ffb5d4876))
+
+# [1.1292.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1291.0...v1.1292.0) (2026-12-01)
+
+
+### Bug Fixes
+
+* mark SubjectPageProps as Readonly<...> ([f591309](https://github.com/oaknational/Oak-Web-Application/commit/f591309b462aeb62f262b62f83d49d5dde08d4c4))
+
+
+### Features
+
+* added schools & subject pages behind feature flag ([60729e8](https://github.com/oaknational/Oak-Web-Application/commit/60729e8b68dcabbb0a1915b02fec2923f6e90f45))
+
 # [1.1291.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1290.0...v1.1291.0) (2026-11-30)
 
 
