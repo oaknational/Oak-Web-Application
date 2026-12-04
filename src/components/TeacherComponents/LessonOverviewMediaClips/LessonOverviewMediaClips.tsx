@@ -116,20 +116,24 @@ const LessonOverviewMediaClips: FC<LessonOverviewMediaClipsProps> = ({
                   }
                 />
               </OakGridArea>
-              {audioDownloadEnabled &&
-                isAudioClip &&
-                programmeSlug &&
-                unitSlug && (
-                  <MediaClipDownloadCard
-                    lessonSlug={lessonSlug}
-                    programmeSlug={programmeSlug}
-                    unitSlug={unitSlug}
-                  />
-                )}
             </OakFlex>
           );
         },
       )}
+      {audioDownloadEnabled &&
+        programmeSlug &&
+        unitSlug &&
+        Object.values(learningCycleVideos).some((videos) =>
+          videos.some((video) => video.mediaObject?.format === "mp3"),
+        ) && (
+          <OakGridArea $colSpan={[1, 1, 4]}>
+            <MediaClipDownloadCard
+              lessonSlug={lessonSlug}
+              programmeSlug={programmeSlug}
+              unitSlug={unitSlug}
+            />
+          </OakGridArea>
+        )}
     </OakGrid>
   );
 };
