@@ -1,3 +1,12 @@
+## [1.1293.1](https://github.com/oaknational/Oak-Web-Application/compare/v1.1293.0...v1.1293.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* remove union type ([0d9e9ef](https://github.com/oaknational/Oak-Web-Application/commit/0d9e9ef4409a7b79d3046a91291f375535da3ec2))
+* use keystage when generating urls for ks4 options ([8e62824](https://github.com/oaknational/Oak-Web-Application/commit/8e6282426570cd25789c0262cad3da05c61116fe))
+* use source to determine whether to use phase or keystage level href ([6c65972](https://github.com/oaknational/Oak-Web-Application/commit/6c659725269c0b56e85cb38bb3e373cfe809971f))
+
 # [1.1293.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1292.1...v1.1293.0) (2026-12-01)
 
 
