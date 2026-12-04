@@ -7,9 +7,7 @@ import { LessonMedia } from "./LessonMedia.view";
 
 import { resolveOakHref } from "@/common-lib/urls";
 import renderWithProviders from "@/__tests__/__helpers__/renderWithProviders";
-import lessonMediaClipsFixtures, {
-  lessonMediaClipsCanonicalFixture,
-} from "@/node-lib/curriculum-api-2023/fixtures/lessonMediaClips.fixture";
+import lessonMediaClipsFixtures from "@/node-lib/curriculum-api-2023/fixtures/lessonMediaClips.fixture";
 import { VideoPlayerProps } from "@/components/SharedComponents/VideoPlayer/VideoPlayer";
 import { MediaClipListCamelCase } from "@/node-lib/curriculum-api-2023/queries/lessonMediaClips/lessonMediaClips.schema";
 import { setUseUserReturn } from "@/__tests__/__helpers__/mockClerk";
@@ -110,23 +108,8 @@ describe("LessonMedia view", () => {
     }),
   );
 
-  it("does not render breadcrumbs on the canonical page", () => {
-    const { queryByRole } = render(
-      <LessonMedia
-        lesson={lessonMediaClipsCanonicalFixture()}
-        isCanonical={true}
-      />,
-    );
-
-    expect(
-      queryByRole("navigation", { name: "Breadcrumb" }),
-    ).not.toBeInTheDocument();
-  });
-
   it("renders 'Back to lesson' button with correct link", () => {
-    const { getByTestId } = render(
-      <LessonMedia lesson={lesson} isCanonical={false} />,
-    );
+    const { getByTestId } = render(<LessonMedia lesson={lesson} />);
     const backToLessonButton = getByTestId("back-to-lesson-button");
 
     expect(backToLessonButton).toHaveTextContent("Back to lesson");
@@ -142,9 +125,7 @@ describe("LessonMedia view", () => {
   });
 
   it("renders media clip player with correct amount of items", async () => {
-    const { getByTestId } = render(
-      <LessonMedia lesson={lesson} isCanonical={false} />,
-    );
+    const { getByTestId } = render(<LessonMedia lesson={lesson} />);
 
     const mediaClipWrapper = getByTestId("media-clip-wrapper");
     const mediaClipList = getMediaClipList(mediaClipWrapper);
@@ -155,9 +136,7 @@ describe("LessonMedia view", () => {
   });
 
   it("calls window.history.replaceState with correct parameters when video is clicked", async () => {
-    const { getByTestId } = render(
-      <LessonMedia lesson={lesson} isCanonical={false} />,
-    );
+    const { getByTestId } = render(<LessonMedia lesson={lesson} />);
 
     const mediaClipWrapper = getByTestId("media-clip-wrapper");
     const mediaClipList = getMediaClipList(mediaClipWrapper)!;
@@ -178,9 +157,7 @@ describe("LessonMedia view", () => {
   });
 
   it("calls window.history.replaceState with correct parameters when audio is clicked", async () => {
-    const { getByTestId } = render(
-      <LessonMedia lesson={lesson} isCanonical={false} />,
-    );
+    const { getByTestId } = render(<LessonMedia lesson={lesson} />);
 
     const mediaClipWrapper = getByTestId("media-clip-wrapper");
     const mediaClipList = getMediaClipList(mediaClipWrapper)!;
@@ -232,7 +209,7 @@ describe("LessonMedia view", () => {
       lessonOutline: [{ lessonOutline: "Sample outline" }],
     };
     const { getByTestId } = render(
-      <LessonMedia lesson={lessonWithUndefinedDuration} isCanonical={false} />,
+      <LessonMedia lesson={lessonWithUndefinedDuration} />,
     );
     const mediaClipWrapper = getByTestId("media-clip-wrapper");
     const mediaClipList = getMediaClipList(mediaClipWrapper)!;
@@ -253,9 +230,7 @@ describe("LessonMedia view", () => {
   });
 
   it("it updates correctly when 'Play' is pressed on the video end video is ended", async () => {
-    const { getByTestId } = render(
-      <LessonMedia lesson={lesson} isCanonical={false} />,
-    );
+    const { getByTestId } = render(<LessonMedia lesson={lesson} />);
 
     const videoPlayerWrapper = getByTestId("video-player-wrapper");
     expect(videoPlayerWrapper).toBeInTheDocument();
@@ -272,9 +247,7 @@ describe("LessonMedia view", () => {
   });
 
   it("renders link to the help article", () => {
-    const { getAllByTestId } = render(
-      <LessonMedia lesson={lesson} isCanonical={false} />,
-    );
+    const { getAllByTestId } = render(<LessonMedia lesson={lesson} />);
 
     const helpArticleLink = getAllByTestId("help-article-link");
     expect(helpArticleLink[0]).toHaveAttribute(
@@ -292,7 +265,6 @@ describe("LessonMedia view", () => {
     const { queryByTestId, getByText } = render(
       <LessonMedia
         lesson={{ ...lesson, geoRestricted: true, loginRequired: true }}
-        isCanonical={false}
       />,
     );
     const restrictedContentPrompt = getByText("Sign in to continue");
@@ -306,7 +278,6 @@ describe("LessonMedia view", () => {
     const { getByText } = render(
       <LessonMedia
         lesson={{ ...lesson, geoRestricted: false, loginRequired: false }}
-        isCanonical={false}
         copyrightState={signedOutLoginRequired}
       />,
     );
@@ -318,7 +289,6 @@ describe("LessonMedia view", () => {
     const { queryByText } = render(
       <LessonMedia
         lesson={{ ...lesson, geoRestricted: false, loginRequired: false }}
-        isCanonical={false}
       />,
     );
     const restrictedContentPrompt = queryByText("Sign in to continue");
@@ -330,7 +300,6 @@ describe("LessonMedia view", () => {
     render(
       <LessonMedia
         lesson={{ ...lesson, geoRestricted: true, loginRequired: true }}
-        isCanonical={false}
       />,
     );
 
@@ -358,9 +327,7 @@ describe("LessonMedia view", () => {
       setUseUserReturn(mockLoggedOut);
       (useFeatureFlagEnabled as jest.Mock).mockReturnValue(true);
 
-      const { getAllByTestId } = render(
-        <LessonMedia lesson={lesson} isCanonical={false} />,
-      );
+      const { getAllByTestId } = render(<LessonMedia lesson={lesson} />);
 
       const mediaClipDownloadCards = getAllByTestId("media-clip-download-card");
       expect(mediaClipDownloadCards.length).toBeGreaterThan(0);
@@ -370,9 +337,7 @@ describe("LessonMedia view", () => {
       setUseUserReturn(mockLoggedOut);
       (useFeatureFlagEnabled as jest.Mock).mockReturnValue(false);
 
-      const { queryAllByTestId } = render(
-        <LessonMedia lesson={lesson} isCanonical={false} />,
-      );
+      const { queryAllByTestId } = render(<LessonMedia lesson={lesson} />);
 
       const mediaClipDownloadCards = queryAllByTestId(
         "media-clip-download-card",

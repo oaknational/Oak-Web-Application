@@ -156,30 +156,6 @@ describe("LessonOverviewMediaClips", () => {
     );
   });
 
-  it("links clip tiles to canonical lesson media when programmeSlug and unitSlug are not provided", () => {
-    const { getByRole } = render(
-      <LessonOverviewMediaClips
-        learningCycleVideos={keysToCamelCase(mockLearningCycleVideos)}
-        lessonSlug="lesson-slug"
-        unitSlug={null}
-        programmeSlug={null}
-        lessonOutline={null}
-        isPELesson={false}
-        isMFL={false}
-      />,
-    );
-
-    const introClipLink = getByRole("link", { name: /^Intro \d+ clips$/ });
-    expect(introClipLink).toHaveAttribute(
-      "href",
-      resolveOakHref({
-        page: "lesson-media-canonical",
-        lessonSlug: "lesson-slug",
-        query: { video: "191188" },
-      }),
-    );
-  });
-
   it("if no learning cycle videos component returns null", () => {
     const { queryByRole } = render(
       <LessonOverviewMediaClips

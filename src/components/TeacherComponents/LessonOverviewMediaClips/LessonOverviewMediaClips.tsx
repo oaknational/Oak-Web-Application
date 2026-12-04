@@ -8,13 +8,16 @@ import LessonOverviewClipWithThumbnail from "./LessonOverviewClipWithThumbnail";
 
 import { MediaClipListCamelCase } from "@/node-lib/curriculum-api-2023/queries/lessonMediaClips/lessonMediaClips.schema";
 import { resolveOakHref } from "@/common-lib/urls";
-import { createLearningCycleVideosTitleMap } from "@/components/TeacherComponents/helpers/lessonMediaHelpers/lessonMedia.helpers";
+import {
+  createLearningCycleVideosTitleMap,
+  getMediaClipsContainMP3,
+} from "@/components/TeacherComponents/helpers/lessonMediaHelpers/lessonMedia.helpers";
 import { useTeacherBrowseAnalytics } from "@/context/TeacherBrowseAnalytics/TeacherBrowseAnalyticsProvider";
 
 type LessonOverviewMediaClipsProps = {
   learningCycleVideos: MediaClipListCamelCase | null;
-  unitSlug: string | null;
-  programmeSlug: string | null;
+  unitSlug: string;
+  programmeSlug: string;
   lessonSlug: string;
   isCanonical?: boolean;
   lessonOutline: { lessonOutline: string }[] | null;
@@ -122,11 +125,7 @@ const LessonOverviewMediaClips: FC<LessonOverviewMediaClipsProps> = ({
       )}
       {audioDownloadEnabled &&
         isMFL &&
-        programmeSlug &&
-        unitSlug &&
-        Object.values(learningCycleVideos).some((videos) =>
-          videos.some((video) => video.mediaObject?.format === "mp3"),
-        ) && (
+        getMediaClipsContainMP3(Object.values(learningCycleVideos).flat()) && (
           <OakGridArea $colSpan={[1, 1, 4]}>
             <MediaClipDownloadCard
               lessonSlug={lessonSlug}

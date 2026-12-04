@@ -25,7 +25,6 @@ import MediaClipWithThumbnail from "@/components/TeacherComponents/LessonMediaCl
 import {
   getLessonOverviewBreadCrumb,
   getBreadcrumbsForLessonPathway,
-  getCommonPathway,
   getLessonMediaBreadCrumb,
   sortMediaClipsByOrder,
 } from "@/components/TeacherComponents/helpers/lessonHelpers/lesson.helpers";
@@ -42,6 +41,7 @@ import {
   getInitialCurrentClip,
   joinTranscript,
   createLearningCycleVideosTitleMap,
+  getMediaClipsContainMP3,
 } from "@/components/TeacherComponents/helpers/lessonMediaHelpers/lessonMedia.helpers";
 import { RestrictedContentPrompt } from "@/components/TeacherComponents/RestrictedContentPrompt/RestrictedContentPrompt";
 import { isCopyrightRestricted } from "@/utils/complexCopyright/isCopyrightRestricted";
@@ -63,31 +63,21 @@ type BaseLessonMedia = {
   actions?: ActionsCamel | null;
 };
 
-type CanonicalLesson = BaseLessonMedia & {
-  pathways: LessonPathway[];
-};
-
-type NonCanonicalLesson = BaseLessonMedia & LessonPathway;
+type Lesson = BaseLessonMedia & LessonPathway;
 
 type LessonMediaCommonProps = {
   copyrightState?: ComplexCopyrightStatus;
   breadcrumbsSlot?: ReactNode;
 };
 
-type LessonMediaProps =
-  | {
-      isCanonical: true;
-      lesson: CanonicalLesson;
-    }
-  | {
-      isCanonical: false;
-      lesson: NonCanonicalLesson;
-    };
+type LessonMediaProps = {
+  lesson: Lesson;
+};
 
 export const LessonMedia = (
   props: LessonMediaProps & LessonMediaCommonProps,
 ) => {
-  const { isCanonical, lesson, breadcrumbsSlot, copyrightState } = props;
+  const { lesson, breadcrumbsSlot, copyrightState } = props;
   const {
     lessonTitle,
     lessonSlug,
@@ -115,16 +105,10 @@ export const LessonMedia = (
   const { showGeoBlocked } = effectiveCopyrightState;
   const contentRestricted = isCopyrightRestricted(effectiveCopyrightState);
 
-  const subjectSlug = isCanonical
-    ? (lesson?.pathways[0]?.subjectSlug ?? "")
-    : (lesson.subjectSlug ?? "");
-
-  const commonPathway = getCommonPathway(
-    props.isCanonical ? props.lesson.pathways : [props.lesson],
-  );
+  const subjectSlug = lesson.subjectSlug;
 
   const { programmeSlug, unitSlug, subjectTitle, yearTitle, lessonCohort } =
-    commonPathway;
+    props.lesson;
 
   const isLegacy = lessonCohort === LEGACY_COHORT;
 
@@ -378,31 +362,29 @@ export const LessonMedia = (
   return (
     <OakMaxWidth $pb={"spacing-80"} $ph={"spacing-12"}>
       <OakBox $mb={"spacing-32"} $mt={"spacing-24"} data-testid="media-view">
-        {breadcrumbsSlot ??
-          (isCanonical ? null : (
-            <Breadcrumbs
-              breadcrumbs={[
-                ...getBreadcrumbsForLessonPathway(commonPathway),
-                getLessonOverviewBreadCrumb({
-                  lessonTitle,
-                  lessonSlug,
-                  programmeSlug,
-                  unitSlug,
-                  isCanonical,
-                }),
-                getLessonMediaBreadCrumb({
-                  lessonSlug,
-                  programmeSlug,
-                  unitSlug,
-                  subjectSlug,
-                  disabled: true,
-                }),
-              ]}
-            />
-          ))}
+        {breadcrumbsSlot ?? (
+          <Breadcrumbs
+            breadcrumbs={[
+              ...getBreadcrumbsForLessonPathway(props.lesson),
+              getLessonOverviewBreadCrumb({
+                lessonTitle,
+                lessonSlug,
+                programmeSlug,
+                unitSlug,
+              }),
+              getLessonMediaBreadCrumb({
+                lessonSlug,
+                programmeSlug,
+                unitSlug,
+                subjectSlug,
+                disabled: true,
+              }),
+            ]}
+          />
+        )}
       </OakBox>
       <OakBox $mb={"spacing-24"}>
-        {programmeSlug && unitSlug && !isCanonical && (
+        {programmeSlug && unitSlug && (
           <OakTertiaryButton
             element="a"
             href={resolveOakHref({
@@ -417,19 +399,6 @@ export const LessonMedia = (
             Back to lesson
           </OakTertiaryButton>
         )}
-        {isCanonical && (
-          <OakTertiaryButton
-            element="a"
-            href={resolveOakHref({
-              page: "lesson-overview-canonical",
-              lessonSlug,
-            })}
-            iconName="arrow-left"
-            data-testid="back-to-lesson-button"
-          >
-            Back to lesson
-          </OakTertiaryButton>
-        )}
       </OakBox>
       {contentRestricted ? (
         <RestrictedContentPrompt
@@ -437,7 +406,6 @@ export const LessonMedia = (
           programmeSlug={programmeSlug}
           lessonSlug={lessonSlug}
           unitSlug={unitSlug}
-          isCanonical={isCanonical}
         />
       ) : (
         <>
@@ -465,21 +433,18 @@ export const LessonMedia = (
                 <OakBox $display={["block", "block", "none"]} $width={"100%"}>
                   <MediaClipInfo isMobile />
                 </OakBox>
-                {audioDownloadEnabled &&
-                  programmeSlug &&
-                  unitSlug &&
-                  !isCanonical && (
-                    <OakBox
-                      $maxWidth={"spacing-800"}
-                      $display={["block", "block", "none"]}
-                    >
-                      <MediaClipDownloadCard
-                        lessonSlug={lessonSlug}
-                        programmeSlug={programmeSlug}
-                        unitSlug={unitSlug}
-                      />
-                    </OakBox>
-                  )}
+                {audioDownloadEnabled && programmeSlug && unitSlug && (
+                  <OakBox
+                    $maxWidth={"spacing-800"}
+                    $display={["block", "block", "none"]}
+                  >
+                    <MediaClipDownloadCard
+                      lessonSlug={lessonSlug}
+                      programmeSlug={programmeSlug}
+                      unitSlug={unitSlug}
+                    />
+                  </OakBox>
+                )}
                 <OakBox
                   $width={["auto", "auto", "spacing-480"]}
                   $minWidth={["auto", "auto", "spacing-480"]}
@@ -520,12 +485,7 @@ export const LessonMedia = (
           )}
           {audioDownloadEnabled &&
             isMFL &&
-            programmeSlug &&
-            unitSlug &&
-            !isCanonical &&
-            listOfAllClips.some(
-              (clip) => clip.mediaObject?.format === "mp3",
-            ) && (
+            getMediaClipsContainMP3(listOfAllClips) && (
               <OakBox
                 $maxWidth={"spacing-800"}
                 $display={["none", "none", "block"]}
