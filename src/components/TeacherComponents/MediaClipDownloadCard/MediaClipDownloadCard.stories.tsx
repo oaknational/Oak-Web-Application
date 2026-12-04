@@ -13,5 +13,9 @@ export default meta;
 type Story = StoryObj<typeof MediaClipDownloadCard>;
 
 export const Default = {
-  args: {},
+  args: {
+    lessonSlug: "therapiehunde-nouns-and-adjectives-with-prepositions",
+    programmeSlug: "german-secondary-ks3",
+    unitSlug: "people-and-lifestyle-das-schulleben",
+  },
 } satisfies Story;
