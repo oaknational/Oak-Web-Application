@@ -27,8 +27,8 @@ const LessonOverviewMediaClipsComponent = (
   args: JSX.IntrinsicAttributes & {
     learningCycleVideos: MediaClipListCamelCase | null;
     lessonSlug: string;
-    unitSlug: string | null;
-    programmeSlug: string | null;
+    unitSlug: string;
+    programmeSlug: string;
     lessonOutline: { lessonOutline: string }[] | null;
     isPELesson: boolean;
     isMFL: boolean;
