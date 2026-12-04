@@ -121,6 +121,7 @@ const LessonOverviewMediaClips: FC<LessonOverviewMediaClipsProps> = ({
         },
       )}
       {audioDownloadEnabled &&
+        isMFL &&
         programmeSlug &&
         unitSlug &&
         Object.values(learningCycleVideos).some((videos) =>

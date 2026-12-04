@@ -230,7 +230,7 @@ describe("LessonOverviewMediaClips", () => {
           programmeSlug="programme-slug"
           lessonOutline={lessonOutline}
           isPELesson={false}
-          isMFL={false}
+          isMFL={true}
         />,
       );
 
@@ -249,7 +249,7 @@ describe("LessonOverviewMediaClips", () => {
           programmeSlug="programme-slug"
           lessonOutline={lessonOutline}
           isPELesson={false}
-          isMFL={false}
+          isMFL={true}
         />,
       );
 

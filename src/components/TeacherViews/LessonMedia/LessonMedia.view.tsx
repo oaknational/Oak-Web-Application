@@ -519,6 +519,7 @@ export const LessonMedia = (
             </OakBox>
           )}
           {audioDownloadEnabled &&
+            isMFL &&
             programmeSlug &&
             unitSlug &&
             !isCanonical &&
