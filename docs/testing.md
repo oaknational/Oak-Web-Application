@@ -64,7 +64,7 @@ The following use `--project=e2e-desktop` and therefore do not run any visual te
 
 ### Clerk Testing Keys
 
-E2E tests use [`@clerk/testing`](https://clerk.com/docs/testing/playwright/overview) to bypass Clerk bot protection. To run them locally, add the following to `.env.local` (values come from the **development** Clerk instance, not production):
+E2E tests use [`@clerk/testing`](https://clerk.com/docs/testing/playwright/overview) to bypass Clerk bot protection. To run them locally, add the following to `.env.local` (values come from the **development** Clerk instance, not production. You can get the API keys from the Clerk API dev page with your Oak account):
 
 - `CLERK_PUBLISHABLE_KEY` (`pk_test_...`)
 - `CLERK_SECRET_KEY` (`sk_test_...`)
