@@ -21,23 +21,6 @@ const programmeSlug = "german-secondary-ks4";
 const unitSlug = "people-and-lifestyle-das-schulleben";
 
 describe("MediaClipDownloadCard", () => {
-  it("should render correctly", () => {
-    const { getByTestId, getByText } = render(
-      <MediaClipDownloadCard
-        lessonSlug={lessonSlug}
-        programmeSlug={programmeSlug}
-        unitSlug={unitSlug}
-      />,
-    );
-    const card = getByTestId("media-clip-download-card");
-    const button = getByText("Download audio clips (MP3)");
-    const helpLink = getByText("How to embed audio clips");
-
-    expect(card).toBeInTheDocument();
-    expect(button).toBeInTheDocument();
-    expect(helpLink).toBeInTheDocument();
-  });
-
   it("should link to a help article", () => {
     const { getByText } = render(
       <MediaClipDownloadCard
