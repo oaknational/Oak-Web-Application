@@ -34,7 +34,7 @@ describe("MediaClipDownloadCard", () => {
 
     expect(helpLink.closest("a")).toHaveAttribute(
       "href",
-      "https://support.thenational.academy/video-and-audio-clips",
+      "https://support.thenational.academy/embed-audio-clips-in-slide-deck",
     );
   });
 

@@ -26,7 +26,7 @@ export const MediaClipDownloadCard = (props: {
     programmeSlug,
     query: { preselected: "all" },
   });
-  const helpLink = "https://support.thenational.academy/video-and-audio-clips";
+  const helpLink = resolveOakHref({ page: "help-media-clips" });
 
   return (
     <OakFlex
