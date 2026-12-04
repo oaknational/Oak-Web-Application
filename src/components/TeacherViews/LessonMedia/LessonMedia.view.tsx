@@ -521,7 +521,10 @@ export const LessonMedia = (
           {audioDownloadEnabled &&
             programmeSlug &&
             unitSlug &&
-            !isCanonical && (
+            !isCanonical &&
+            listOfAllClips.some(
+              (clip) => clip.mediaObject?.format === "mp3",
+            ) && (
               <OakBox
                 $maxWidth={"spacing-800"}
                 $display={["none", "none", "block"]}
