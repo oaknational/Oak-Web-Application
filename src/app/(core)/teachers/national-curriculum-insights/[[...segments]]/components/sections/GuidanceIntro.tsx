@@ -82,10 +82,7 @@ export const NationalCurriculumInsightsGuidanceIntro = ({
         >
           <OakGridArea $colSpan={[12, 7]} $colStart={[1, 6, 5]} $rowStart={1}>
             <OakHeading id={headingId} tag="h2" $font="heading-5">
-              <OakBox as="span" $display={["inline", "inline", "none"]}>
-                This term, you’ll find:
-              </OakBox>
-              <OakBox as="span" $display={["none", "none", "inline"]}>
+              <OakBox as="span" $display={["inline", "inline", "inline"]}>
                 {section.heading}
               </OakBox>
             </OakHeading>
