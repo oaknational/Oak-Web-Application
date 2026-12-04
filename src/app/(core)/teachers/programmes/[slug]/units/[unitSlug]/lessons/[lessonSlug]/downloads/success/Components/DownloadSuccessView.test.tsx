@@ -247,6 +247,12 @@ describe("DownloadSuccessView", () => {
       ),
     ).not.toBeInTheDocument();
   });
+  it("does not render a media clip help banner when the lesson does not have MFL clips", () => {
+    renderDownloadSuccessView();
+
+    const mediaHelpBanner = screen.queryByTestId("oak-inline-banner");
+    expect(mediaHelpBanner).not.toBeInTheDocument();
+  });
   it("renders a media clip help banner when the lesson has MFL media clips", () => {
     renderDownloadSuccessView({
       lesson: { ...baseLesson, hasMediaClips: true },
