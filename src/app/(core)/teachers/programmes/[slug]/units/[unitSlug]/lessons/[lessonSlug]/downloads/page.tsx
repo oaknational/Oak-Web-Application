@@ -23,7 +23,7 @@ type LessonDownloadsPageParams = {
 
 export const dynamic = "force-static";
 
-const getCachedLessonDownloadsData = cache(
+export const getCachedLessonDownloadsData = cache(
   cacheData(
     async (programmeSlug: string, unitSlug: string, lessonSlug: string) => {
       return curriculumApi2023.lessonDownloads({

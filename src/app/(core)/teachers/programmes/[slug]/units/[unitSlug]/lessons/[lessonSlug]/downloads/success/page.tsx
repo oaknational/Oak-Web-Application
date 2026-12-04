@@ -5,6 +5,7 @@ import {
   getCachedUnitData,
   getUnitDownloadExistence,
 } from "../../../getCachedUnitData";
+import { getCachedLessonDownloadsData } from "../page";
 
 import { DownloadSuccessView } from "./Components/DownloadSuccessView";
 
@@ -30,15 +31,24 @@ const getSuccessData = async (
 ) => {
   const unitData = await getCachedUnitData(programmeSlug, unitSlug);
 
-  const lesson = unitData.lessons.find((l) => l.lessonSlug === lessonSlug);
-  if (!lesson?.lessonReleaseDate) {
-    return null;
-  }
+  const lessonData = await getCachedLessonDownloadsData(
+    programmeSlug,
+    unitSlug,
+    lessonSlug,
+  );
+
+  const hasMediaClips = lessonData.downloads.some((download) => {
+    return (
+      (download.type.startsWith("cycle-") || download.type === "intro") &&
+      download.exists === true
+    );
+  });
 
   return {
-    lessonTitle: lesson.lessonTitle,
-    lessonSlug: lesson.lessonSlug,
-    lessonReleaseDate: lesson.lessonReleaseDate,
+    lessonTitle: lessonData.lessonTitle,
+    lessonSlug: lessonData.lessonSlug,
+    lessonReleaseDate: lessonData.lessonReleaseDate ?? "unknown",
+    hasMediaClips,
     ...unitData,
   };
 };
