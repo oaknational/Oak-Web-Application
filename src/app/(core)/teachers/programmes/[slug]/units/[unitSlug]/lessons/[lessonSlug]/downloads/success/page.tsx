@@ -26,23 +26,19 @@ export async function generateMetadata(
 ): Promise<Metadata> {
   const { slug: programmeSlug, unitSlug, lessonSlug } = await props.params;
 
-  try {
-    const data = await getSuccessData(programmeSlug, unitSlug, lessonSlug);
-    if (!data) {
-      return {};
-    }
-    const title = `Thanks for downloading! ${data.lessonTitle} | ${data.keyStageSlug.toUpperCase()} ${data.subjectTitle}`;
-
-    return {
-      title,
-      robots: {
-        index: false,
-        follow: false,
-      },
-    };
-  } catch {
+  const data = await getSuccessData(programmeSlug, unitSlug, lessonSlug);
+  if (!data) {
     return {};
   }
+  const title = `Thanks for downloading! ${data.lessonTitle} | ${data.keyStageSlug.toUpperCase()} ${data.subjectTitle}`;
+
+  return {
+    title,
+    robots: {
+      index: false,
+      follow: false,
+    },
+  };
 }
 
 const InnerLessonDownloadsSuccessPage = async (
