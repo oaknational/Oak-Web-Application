@@ -23,7 +23,7 @@ type LessonDownloadsPageParams = {
   lessonSlug: string;
 };
 
-const getCachedLessonDownloadsData = cache(
+export const getCachedLessonDownloadsData = cache(
   async (programmeSlug: string, unitSlug: string, lessonSlug: string) => {
     return curriculumApiWithCache({
       queryKey: "lessonDownloads",
