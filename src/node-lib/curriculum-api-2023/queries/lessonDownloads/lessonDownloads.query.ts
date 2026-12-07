@@ -96,7 +96,10 @@ const lessonDownloadsQuery =
       parsedBrowseData[0]?.programme_fields.subject_slug ===
       "physical-education";
 
-    const mediaClips = getValidMediaClips(parsedBrowseData[0]);
+    const mediaClips = getValidMediaClips(
+      keysToCamelCase(parsedBrowseData[0]?.lesson_data.media_clips ?? {}),
+      isMFL,
+    );
 
     const lessonOutlines =
       parsedBrowseData[0]?.lesson_data.lesson_outline ?? null;

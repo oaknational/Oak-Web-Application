@@ -2,14 +2,11 @@ import {
   FeaturesCamel,
   MediaClipsRecordCamel,
 } from "@oaknational/oak-curriculum-schema";
-import { keysToCamelCase } from "zod-to-camel-case";
 
 import type {
   MediaClip,
   MediaClipListCamelCase,
 } from "@/node-lib/curriculum-api-2023/queries/lessonMediaClips/lessonMediaClips.schema";
-import { RawSyntheticUVLesson } from "@/node-lib/curriculum-api-2023/queries/lessonDownloads/rawSyntheticUVLesson.schema";
-import { PERMITTED_AUDIO_SUBJECTS } from "@/node-lib/curriculum-api-2023/queries/lessonDownloads/lessonDownloads.schema";
 
 export const getPlaybackId = (currentClip: MediaClip) => {
   if (currentClip?.videoObject) {
@@ -128,15 +125,11 @@ const getMp3MediaClips = (mediaClips: MediaClipsRecordCamel) => {
 };
 
 export const getValidMediaClips = (
-  lesson: RawSyntheticUVLesson | undefined,
+  mediaClips: MediaClipsRecordCamel,
+  isMFL: boolean,
 ) => {
-  const isMFL = PERMITTED_AUDIO_SUBJECTS.has(
-    lesson?.programme_fields.subject_slug ?? "",
-  );
-
-  const mflMediaClips = isMFL ? (lesson?.lesson_data.media_clips ?? {}) : {};
-  const camelCaseMediaClips = keysToCamelCase(mflMediaClips);
-  const mp3MediaClips = getMp3MediaClips(camelCaseMediaClips);
+  const mflMediaClips = isMFL ? (mediaClips ?? {}) : {};
+  const mp3MediaClips = getMp3MediaClips(mflMediaClips);
 
   return mp3MediaClips;
 };

@@ -3,6 +3,7 @@ import {
   getPlayingState,
   getInitialCurrentClip,
   joinTranscript,
+  getValidMediaClips,
 } from "./lessonMedia.helpers";
 
 import { MediaClip } from "@/node-lib/curriculum-api-2023/queries/lessonMediaClips/lessonMediaClips.schema";
@@ -103,6 +104,32 @@ describe("lessonMedia helpers", () => {
           getInitialCurrentClip(addedLearningCycle, videoQueryParam),
         ).toEqual(expectedInitialCurrentClip);
       }
+    });
+  });
+
+  describe("getValidMediaClips", () => {
+    it("returns an empty object when the lesson is not MFL", () => {
+      const result = getValidMediaClips(
+        lessonMediaClipsFixtures().mediaClips,
+        false,
+      );
+      expect(result).toEqual({});
+    });
+    it("returns media clips when the lesson is MFL", () => {
+      const result = getValidMediaClips(
+        lessonMediaClipsFixtures().mediaClips,
+        true,
+      );
+      expect(result["intro"]).toEqual(
+        lessonMediaClipsFixtures().mediaClips["intro"],
+      );
+    });
+    it("removes media clips that are not mp3s", () => {
+      const result = getValidMediaClips(
+        lessonMediaClipsFixtures().mediaClips,
+        true,
+      );
+      expect(result["cycle2"]).toHaveLength(0);
     });
   });
 });
