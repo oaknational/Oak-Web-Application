@@ -1,3 +1,19 @@
+# [1.1295.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1294.0...v1.1295.0) (2026-12-07)
+
+
+### Bug Fixes
+
+* extract helper fn to own file ([797ab27](https://github.com/oaknational/Oak-Web-Application/commit/797ab270699ff5b946c3ac5c0e7d78c9d0526e63))
+* only render banner when feature flag enabled ([e4e10f1](https://github.com/oaknational/Oak-Web-Application/commit/e4e10f1fca7bb9a551e4f1e4f29e0f97c69ea109))
+* remove extra try catch wrapper ([c53d91a](https://github.com/oaknational/Oak-Web-Application/commit/c53d91a1d9d58432a3e9659742d426775cd5f1c4))
+
+
+### Features
+
+* add banner to success page when prop is set ([2b37d0b](https://github.com/oaknational/Oak-Web-Application/commit/2b37d0bc5b35df7564f4bc63fe0f34e1591a3e83))
+* fetch download data on success page to toggle media help banner ([0afa0f0](https://github.com/oaknational/Oak-Web-Application/commit/0afa0f06c4ce59633a186047003f521be763ba67))
+* update urls with media clip help pag elink ([86d94fc](https://github.com/oaknational/Oak-Web-Application/commit/86d94fcf70c490c49afd8519718a0dedc4d9e324))
+
 # [1.1294.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1293.1...v1.1294.0) (2026-12-07)
 
 
