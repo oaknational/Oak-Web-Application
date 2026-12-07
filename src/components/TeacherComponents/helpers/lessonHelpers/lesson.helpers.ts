@@ -83,28 +83,6 @@ export const getLessonOverviewBreadCrumb = ({
   };
 };
 
-export const getLessonDownloadsBreadCrumb = ({
-  lessonSlug,
-  programmeSlug,
-  unitSlug,
-  disabled,
-}: {
-  lessonSlug: string;
-  programmeSlug: string;
-  unitSlug: string;
-  disabled?: boolean;
-}): Breadcrumb => {
-  return {
-    href: resolveOakHref({
-      page: "lesson-downloads",
-      programmeSlug,
-      unitSlug,
-      lessonSlug,
-    }),
-    label: "Downloads",
-    disabled,
-  };
-};
 export const getLessonMediaBreadCrumb = ({
   lessonSlug,
   programmeSlug,
