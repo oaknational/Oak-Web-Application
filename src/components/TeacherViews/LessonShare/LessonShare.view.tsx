@@ -195,7 +195,6 @@ export function LessonShare(props: Readonly<LessonShareProps>) {
                   lessonSlug,
                   programmeSlug,
                   unitSlug,
-                  isCanonical: false,
                 }),
                 getLessonShareBreadCrumb({
                   lessonSlug,

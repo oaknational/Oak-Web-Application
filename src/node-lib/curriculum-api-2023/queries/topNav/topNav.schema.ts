@@ -250,21 +250,17 @@ export const getKeystageSubjectsData = (
 export const getKs4OptionSubjectData = (
   navData: TeachersSubNavData,
   subjectSlug: string,
+  source: "keystages" | "phases",
 ) => {
-  const phaseData = navData["secondary"];
+  const data =
+    source === "keystages"
+      ? navData.secondary.keystages.children.find(
+          (child) => child.slug === "ks4",
+        )
+      : navData.secondary.phases;
 
-  // Look for subject in phase data and fall back to ks data if not found
-  // to handle science edge case where subject slug will not match for phase
-  let subject = phaseData.phases.children.find((s) => s.slug === subjectSlug);
-  let title = `${phaseData.phases.title}, ${subject?.title}`;
-
-  if (!subject) {
-    const keystageData = phaseData.keystages.children.find(
-      (child) => child.slug === "ks4",
-    );
-    subject = keystageData?.children.find((s) => s.slug === subjectSlug);
-    title = `KS4, ${subject?.title}`;
-  }
+  const subject = data?.children.find((child) => child.slug === subjectSlug);
+  const title = `${data?.title}, ${subject?.title}`;
 
   return { subject, title };
 };
