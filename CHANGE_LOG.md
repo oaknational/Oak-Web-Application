@@ -1,3 +1,20 @@
+# [1.1294.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1293.1...v1.1294.0) (2026-12-07)
+
+
+### Bug Fixes
+
+* add mfl check to mobile view ([835b3b8](https://github.com/oaknational/Oak-Web-Application/commit/835b3b8f4f85165a32b4ce17d09e2eca88526039))
+
+
+### Features
+
+* add media clip download card ([1dc0ec5](https://github.com/oaknational/Oak-Web-Application/commit/1dc0ec5ce36da5ab2c4196879ef09ff5590bcd7f))
+* add media clip download card to lesson page ([8fbee6e](https://github.com/oaknational/Oak-Web-Application/commit/8fbee6e372c6ce7ada1da32ab4a892ad85839f32))
+* add media clip download card to media clips page ([1aff67f](https://github.com/oaknational/Oak-Web-Application/commit/1aff67fe5707ed115b4837602a965193ce1baa32))
+* add missing mfl check ([f0ca9d2](https://github.com/oaknational/Oak-Web-Application/commit/f0ca9d24d633d17236db4dce81314c6515026057))
+* add props to story ([654b539](https://github.com/oaknational/Oak-Web-Application/commit/654b5399fa458f0f2a4749c47afee90abbc14650))
+* add screen reader accessibility text ([b614172](https://github.com/oaknational/Oak-Web-Application/commit/b614172121908b85b6a0fe7c8b121c214cc5d12c))
+
 ## [1.1293.1](https://github.com/oaknational/Oak-Web-Application/compare/v1.1293.0...v1.1293.1) (2026-12-01)
 
 
