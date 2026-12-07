@@ -133,7 +133,7 @@ it("keeps the supplied confetti artwork decorative", () => {
   }
 });
 
-it("reserves space above the callout for the decorative artwork", () => {
+it("positions the decorative artwork across the top of the callout", () => {
   const { container } = renderWithTheme(
     <NationalCurriculumInsightsConfidence section={section} />,
   );
@@ -142,7 +142,6 @@ it("reserves space above the callout for the decorative artwork", () => {
     .closest('[aria-hidden="true"]')!;
   expect(artwork).toHaveStyle({
     position: "relative",
-    height: "5rem",
     flexShrink: "0",
     pointerEvents: "none",
   });
@@ -156,6 +155,7 @@ it("reserves space above the callout for the decorative artwork", () => {
     'img[src*="confidence-confetti-mobile"]',
   )!.parentElement!;
   expect(mobileArtwork).toHaveStyle({
+    position: "absolute",
     bottom: "0rem",
     transform: "translateY(50%)",
   });

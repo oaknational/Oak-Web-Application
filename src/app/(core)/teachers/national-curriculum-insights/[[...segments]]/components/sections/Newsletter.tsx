@@ -38,9 +38,15 @@ import useAnalytics from "@/context/Analytics/useAnalytics";
 import { useNationalCurriculumInsightsAnalytics } from "@/context/NationalCurriculumInsightsAnalytics/useNationalCurriculumInsightsAnalytics";
 import { getSchoolSelectionCtaProperties } from "@/context/NationalCurriculumInsightsAnalytics/ctaTracking";
 
+const newsletterBackground = {
+  plain: "bg-primary",
+  highlighted: "bg-decorative1-very-subdued",
+  subjectOverview: "bg-decorative5-very-subdued",
+} as const;
+
 type NewsletterProps =
   SectionProps<"NationalCurriculumInsightsNewsletterSection"> & {
-    variant: "plain" | "highlighted";
+    variant: keyof typeof newsletterBackground;
   };
 
 export const NationalCurriculumInsightsNewsletter = ({
@@ -129,9 +135,7 @@ export const NationalCurriculumInsightsNewsletter = ({
       $boxSizing="border-box"
       as="section"
       id="sign-up"
-      $background={
-        variant === "plain" ? "bg-primary" : "bg-decorative5-very-subdued"
-      }
+      $background={newsletterBackground[variant]}
       $ph={["spacing-20", "spacing-40"]}
       $pv={["spacing-48", "spacing-40", "spacing-48"]}
       $borderRadius="border-radius-l"

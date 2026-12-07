@@ -67,6 +67,14 @@ type InsightTab = {
   label: string;
 };
 
+const newsletterVariantByRoute = {
+  hub: "plain",
+  guidance: "plain",
+  subject: "subjectOverview",
+  subjectPhase: "highlighted",
+  subjectPhaseKeyStage: "highlighted",
+} as const;
+
 const ModuleViewContent = ({
   module,
   data,
@@ -97,28 +105,35 @@ const ModuleViewContent = ({
       return <InsightsTabs section={module} data={data} />;
     case "NationalCurriculumInsightsSubjectNavigationSection":
       return (
-        <NationalCurriculumInsightsSubjectNavigation
-          section={module}
-          data={data}
-        />
+        <div style={{ display: "none" }}>
+          <NationalCurriculumInsightsSubjectNavigation
+            section={module}
+            data={data}
+          />
+        </div>
       );
     case "NationalCurriculumInsightsSubjectLinksSection":
       return (
-        <NationalCurriculumInsightsSubjectLinks section={module} data={data} />
+        <div style={{ display: "none" }}>
+          <NationalCurriculumInsightsSubjectLinks
+            section={module}
+            data={data}
+          />
+        </div>
       );
     case "NationalCurriculumInsightsNewsletterSection":
       return (
         <NationalCurriculumInsightsNewsletter
           section={module}
-          variant={
-            data.route.kind === "hub" || data.route.kind === "guidance"
-              ? "plain"
-              : "highlighted"
-          }
+          variant={newsletterVariantByRoute[data.route.kind]}
         />
       );
     case "NationalCurriculumInsightsFaqSection":
-      return <NationalCurriculumInsightsFaq section={module} data={data} />;
+      return (
+        <div style={{ display: "none" }}>
+          <NationalCurriculumInsightsFaq section={module} data={data} />
+        </div>
+      );
     case "NationalCurriculumInsightsChangesSection":
       return <NationalCurriculumInsightsChanges section={module} />;
     case "NationalCurriculumInsightsUnchangedSection":
@@ -155,15 +170,15 @@ const ModuleViewContent = ({
       ]
         .filter(Boolean)
         .join(" ");
-      const hasDownload =
-        [...(data.page?.modules ?? []), ...(data.hub?.modules ?? [])].some(
-          ({ __typename }) =>
-            __typename === "NationalCurriculumInsightsDownloadSection",
-        ) && data.subjects.some(({ tabs }) => tabs.length > 0);
+      // const hasDownload =
+      //   [...(data.page?.modules ?? []), ...(data.hub?.modules ?? [])].some(
+      //     ({ __typename }) =>
+      //       __typename === "NationalCurriculumInsightsDownloadSection",
+      //   ) && data.subjects.some(({ tabs }) => tabs.length > 0);
       return (
         <NationalCurriculumInsightsArticle
           heading={heading}
-          hasDownload={hasDownload}
+          hasDownload={false} //for now hardcode to false
           sections={module.sections.map((section) => ({
             id: `insights-${section.id}`,
             label: section.navigationLabel ?? section.heading,
@@ -195,7 +210,9 @@ const ModuleViewContent = ({
     case "NationalCurriculumInsightsDownloadSection":
       if (!data.subjects.some(({ tabs }) => tabs.length > 0)) return null;
       return (
-        <NationalCurriculumInsightsDownload section={module} data={data} />
+        <div style={{ display: "none" }}>
+          <NationalCurriculumInsightsDownload section={module} data={data} />
+        </div>
       );
     default:
       return assertNever(module);
