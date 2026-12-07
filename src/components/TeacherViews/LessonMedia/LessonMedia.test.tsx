@@ -323,11 +323,12 @@ describe("LessonMedia view", () => {
   });
 
   describe("MediaClipDownloadCard feature flag", () => {
-    it("renders MediaClipDownloadCard when feature flag is enabled", () => {
+    it("renders MediaClipDownloadCard when feature flag is enabled and lesson is MFL", () => {
+      const MFLLesson = { ...lesson, actions: { displayVocabButton: true } };
       setUseUserReturn(mockLoggedOut);
       (useFeatureFlagEnabled as jest.Mock).mockReturnValue(true);
 
-      const { getAllByTestId } = render(<LessonMedia lesson={lesson} />);
+      const { getAllByTestId } = render(<LessonMedia lesson={MFLLesson} />);
 
       const mediaClipDownloadCards = getAllByTestId("media-clip-download-card");
       expect(mediaClipDownloadCards.length).toBeGreaterThan(0);
@@ -336,6 +337,18 @@ describe("LessonMedia view", () => {
     it("does not render MediaClipDownloadCard when feature flag is disabled", () => {
       setUseUserReturn(mockLoggedOut);
       (useFeatureFlagEnabled as jest.Mock).mockReturnValue(false);
+
+      const { queryAllByTestId } = render(<LessonMedia lesson={lesson} />);
+
+      const mediaClipDownloadCards = queryAllByTestId(
+        "media-clip-download-card",
+      );
+      expect(mediaClipDownloadCards).toHaveLength(0);
+    });
+
+    it("does not render MediaClipDownloadCard when lesson is not MFL", () => {
+      setUseUserReturn(mockLoggedOut);
+      (useFeatureFlagEnabled as jest.Mock).mockReturnValue(true);
 
       const { queryAllByTestId } = render(<LessonMedia lesson={lesson} />);
 

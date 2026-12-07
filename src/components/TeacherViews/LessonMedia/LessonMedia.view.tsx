@@ -433,7 +433,7 @@ export const LessonMedia = (
                 <OakBox $display={["block", "block", "none"]} $width={"100%"}>
                   <MediaClipInfo isMobile />
                 </OakBox>
-                {audioDownloadEnabled && programmeSlug && unitSlug && (
+                {audioDownloadEnabled && isMFL && (
                   <OakBox
                     $maxWidth={"spacing-800"}
                     $display={["block", "block", "none"]}
