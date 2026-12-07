@@ -1,10 +1,8 @@
 /**
  * @jest-environment node
  */
-import LessonDownloadsSuccessPage, {
-  generateMetadata,
-  getSuccessData,
-} from "./page";
+import LessonDownloadsSuccessPage, { generateMetadata } from "./page";
+import { getSuccessData } from "./getSuccessData";
 
 import { LessonDownloadsPageData } from "@/node-lib/curriculum-api-2023/queries/lessonDownloads/lessonDownloads.schema";
 import teachersUnitOverviewFixture from "@/node-lib/curriculum-api-2023/fixtures/teachersUnitOverview.fixture";

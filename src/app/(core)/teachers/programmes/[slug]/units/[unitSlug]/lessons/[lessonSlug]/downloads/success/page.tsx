@@ -1,13 +1,10 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import {
-  getCachedUnitData,
-  getUnitDownloadExistence,
-} from "../../../getCachedUnitData";
-import { getCachedLessonDownloadsData } from "../page";
+import { getUnitDownloadExistence } from "../../../getCachedUnitData";
 
 import { DownloadSuccessView } from "./Components/DownloadSuccessView";
+import { getSuccessData } from "./getSuccessData";
 
 import withPageErrorHandling, {
   AppPageProps,
@@ -23,43 +20,6 @@ type LessonDownloadsSuccessPageParams = {
 };
 
 export const dynamic = "force-static";
-
-export const getSuccessData = async (
-  programmeSlug: string,
-  unitSlug: string,
-  lessonSlug: string,
-) => {
-  try {
-    const unitData = await getCachedUnitData(programmeSlug, unitSlug);
-
-    const lessonData = await getCachedLessonDownloadsData(
-      programmeSlug,
-      unitSlug,
-      lessonSlug,
-    );
-
-    if (!unitData || !lessonData) {
-      return null;
-    }
-
-    const hasMediaClips = lessonData.downloads.some((download) => {
-      return (
-        (download.type.startsWith("cycle-") || download.type === "intro") &&
-        download.exists === true
-      );
-    });
-
-    return {
-      lessonTitle: lessonData.lessonTitle,
-      lessonSlug: lessonData.lessonSlug,
-      lessonReleaseDate: lessonData.lessonReleaseDate ?? "unknown",
-      hasMediaClips,
-      ...unitData,
-    };
-  } catch {
-    return null;
-  }
-};
 
 export async function generateMetadata(
   props: AppPageProps<LessonDownloadsSuccessPageParams>,
