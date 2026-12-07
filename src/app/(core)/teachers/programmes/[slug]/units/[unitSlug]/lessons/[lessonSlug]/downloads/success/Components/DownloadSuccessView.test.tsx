@@ -49,6 +49,10 @@ jest.mock("@oaknational/oak-consent-client", () => {
   };
 });
 
+jest.mock("posthog-js/react", () => ({
+  useFeatureFlagEnabled: () => true,
+}));
+
 const lessons: LessonListSchema = [
   {
     lessonSlug: "transverse-waves",
@@ -90,6 +94,7 @@ const baseLesson: DownloadSuccessViewProps["lesson"] = {
   lessonReleaseDate: "2025-09-29T14:00:00.000Z",
   lessons,
   unitvariantId: 1,
+  hasMediaClips: false,
 };
 
 const renderDownloadSuccessView = (
@@ -245,5 +250,21 @@ describe("DownloadSuccessView", () => {
         /Click the question mark in the bottom-right of the page if you need extra help with this/i,
       ),
     ).not.toBeInTheDocument();
+  });
+  it("does not render a media clip help banner when the lesson does not have MFL clips", () => {
+    renderDownloadSuccessView();
+
+    const mediaHelpBanner = screen.queryByTestId("oak-inline-banner");
+    expect(mediaHelpBanner).not.toBeInTheDocument();
+  });
+  it("renders a media clip help banner when the lesson has MFL media clips", () => {
+    renderDownloadSuccessView({
+      lesson: { ...baseLesson, hasMediaClips: true },
+    });
+    const mediaHelpBanner = screen.getByTestId("oak-inline-banner");
+    expect(mediaHelpBanner).toBeInTheDocument();
+    expect(mediaHelpBanner).toHaveTextContent(
+      "Do you want help with how to embed audio clips in the slide deck?",
+    );
   });
 });
