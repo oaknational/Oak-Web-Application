@@ -121,3 +121,21 @@ export const getMediaClipCylesForDownload = ({
     hasCycle4: Boolean(mediaClips?.["cycle4"]?.length) && !isRestrictedDownload,
   };
 };
+
+const getMp3MediaClips = (mediaClips: MediaClipsRecordCamel) => {
+  return Object.entries(mediaClips).reduce((acc, [cycle, clips]) => {
+    const mp3Clips = clips.filter((clip) => clip.mediaObject.format === "mp3");
+    acc[cycle] = mp3Clips;
+    return acc;
+  }, mediaClips);
+};
+
+export const getValidMediaClips = (
+  mediaClips: MediaClipsRecordCamel,
+  isMFL: boolean,
+) => {
+  const mflMediaClips = isMFL ? (mediaClips ?? {}) : {};
+  const mp3MediaClips = getMp3MediaClips(mflMediaClips);
+
+  return mp3MediaClips;
+};
