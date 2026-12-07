@@ -1,7 +1,10 @@
 /**
  * @jest-environment node
  */
-import LessonDownloadsSuccessPage, { generateMetadata } from "./page";
+import LessonDownloadsSuccessPage, {
+  generateMetadata,
+  getSuccessData,
+} from "./page";
 
 import { LessonDownloadsPageData } from "@/node-lib/curriculum-api-2023/queries/lessonDownloads/lessonDownloads.schema";
 import teachersUnitOverviewFixture from "@/node-lib/curriculum-api-2023/fixtures/teachersUnitOverview.fixture";
@@ -84,7 +87,7 @@ describe("LessonDownloadsSuccessPage", () => {
     });
     expect(result).toMatchSnapshot();
   });
-  it("returns not found if data is not found", async () => {
+  it("returns not found if curriculum api throws an error", async () => {
     mockTeachersUnitOverview.mockRejectedValueOnce(new Error("Not found"));
 
     await expect(
@@ -93,6 +96,53 @@ describe("LessonDownloadsSuccessPage", () => {
         searchParams: Promise.resolve({}),
       }),
     ).rejects.toThrow("NEXT_HTTP_ERROR_FALLBACK;404");
+  });
+  it("returns not found if unit data is not found", async () => {
+    mockTeachersUnitOverview.mockRejectedValueOnce(null);
+
+    await expect(
+      LessonDownloadsSuccessPage({
+        params: Promise.resolve(defaultParams),
+        searchParams: Promise.resolve({}),
+      }),
+    ).rejects.toThrow("NEXT_HTTP_ERROR_FALLBACK;404");
+  });
+  it("returns not found if lesson data is not found", async () => {
+    mockLessonDownloads.mockRejectedValueOnce(null);
+
+    await expect(
+      LessonDownloadsSuccessPage({
+        params: Promise.resolve(defaultParams),
+        searchParams: Promise.resolve({}),
+      }),
+    ).rejects.toThrow("NEXT_HTTP_ERROR_FALLBACK;404");
+  });
+});
+
+describe("getSuccessData", () => {
+  it("returns hasMediaClips false", async () => {
+    mockTeachersUnitOverview.mockResolvedValue(unitFixture);
+    mockLessonDownloads.mockResolvedValue(lessonDownloadsFixture);
+    const result = await getSuccessData(
+      "programme-slug",
+      "unit-slug",
+      "lesson-slug",
+    );
+    expect(result?.hasMediaClips).toBeFalsy();
+  });
+  it("returns hasMediaClips true", async () => {
+    mockTeachersUnitOverview.mockResolvedValue(unitFixture);
+    mockLessonDownloads.mockResolvedValue({
+      ...lessonDownloadsFixture,
+      downloads: [{ type: "cycle-1", exists: true }],
+    });
+
+    const result = await getSuccessData(
+      "programme-slug",
+      "unit-slug",
+      "lesson-slug",
+    );
+    expect(result?.hasMediaClips).toBeTruthy();
   });
 });
 

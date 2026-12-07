@@ -24,7 +24,7 @@ type LessonDownloadsSuccessPageParams = {
 
 export const dynamic = "force-static";
 
-const getSuccessData = async (
+export const getSuccessData = async (
   programmeSlug: string,
   unitSlug: string,
   lessonSlug: string,
