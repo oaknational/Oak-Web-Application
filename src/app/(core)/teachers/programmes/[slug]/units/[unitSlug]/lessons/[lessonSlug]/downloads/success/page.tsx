@@ -29,28 +29,36 @@ const getSuccessData = async (
   unitSlug: string,
   lessonSlug: string,
 ) => {
-  const unitData = await getCachedUnitData(programmeSlug, unitSlug);
+  try {
+    const unitData = await getCachedUnitData(programmeSlug, unitSlug);
 
-  const lessonData = await getCachedLessonDownloadsData(
-    programmeSlug,
-    unitSlug,
-    lessonSlug,
-  );
-
-  const hasMediaClips = lessonData.downloads.some((download) => {
-    return (
-      (download.type.startsWith("cycle-") || download.type === "intro") &&
-      download.exists === true
+    const lessonData = await getCachedLessonDownloadsData(
+      programmeSlug,
+      unitSlug,
+      lessonSlug,
     );
-  });
 
-  return {
-    lessonTitle: lessonData.lessonTitle,
-    lessonSlug: lessonData.lessonSlug,
-    lessonReleaseDate: lessonData.lessonReleaseDate ?? "unknown",
-    hasMediaClips,
-    ...unitData,
-  };
+    if (!unitData || !lessonData) {
+      return null;
+    }
+
+    const hasMediaClips = lessonData.downloads.some((download) => {
+      return (
+        (download.type.startsWith("cycle-") || download.type === "intro") &&
+        download.exists === true
+      );
+    });
+
+    return {
+      lessonTitle: lessonData.lessonTitle,
+      lessonSlug: lessonData.lessonSlug,
+      lessonReleaseDate: lessonData.lessonReleaseDate ?? "unknown",
+      hasMediaClips,
+      ...unitData,
+    };
+  } catch {
+    return null;
+  }
 };
 
 export async function generateMetadata(

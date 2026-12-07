@@ -84,6 +84,16 @@ describe("LessonDownloadsSuccessPage", () => {
     });
     expect(result).toMatchSnapshot();
   });
+  it("returns not found if data is not found", async () => {
+    mockTeachersUnitOverview.mockRejectedValueOnce(new Error("Not found"));
+
+    await expect(
+      LessonDownloadsSuccessPage({
+        params: Promise.resolve(defaultParams),
+        searchParams: Promise.resolve({}),
+      }),
+    ).rejects.toThrow("NEXT_HTTP_ERROR_FALLBACK;404");
+  });
 });
 
 describe("generateMetadata", () => {
