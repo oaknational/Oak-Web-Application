@@ -1,7 +1,6 @@
 import { get, update } from "lodash/fp";
 import { z } from "zod";
 
-import OakError from "../../../errors/OakError";
 import sanityGraphqlApi from "../../sanity-graphql";
 import { portableTextReferencedEntrySchema } from "../../../common-lib/cms-types";
 
@@ -55,24 +54,6 @@ export const resolveSanityReferences = async <
    */
   const updated = pathsAndRefs.reduce((acc, [path, id]) => {
     const queryPart = parsedResults.find((doc) => doc.id === id);
-
-    if (!queryPart) {
-      /**
-       * If you're getting errors here make sure:
-       * - You've checked you're fetching the correct data in portableTextReferences.gql
-       * - You've ran gql-codegen:sanity
-       * - Checked they're covered in portableTextReferencedEntrySchema
-       */
-      throw new OakError({
-        code: "cms/invalid-reference-data",
-        meta: {
-          portableTextPath: path,
-          portableTextRefId: id,
-          queryResults: JSON.stringify(queryResults.allDocument),
-        },
-      });
-    }
-
     return update(path, (data) => ({ ...data, ...queryPart }), acc);
   }, portableText);
 
