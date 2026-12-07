@@ -115,7 +115,6 @@ const InnerLessonMediaPage = async (
       accessLevel="lesson"
     >
       <LessonMedia
-        isCanonical={false}
         lesson={lessonData}
         copyrightState={getLessonCopyrightState(data, authState)}
         breadcrumbsSlot={

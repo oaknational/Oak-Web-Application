@@ -30,6 +30,7 @@ type DownloadSuccessViewLesson = {
   lessonReleaseDate: string;
   lessons: LessonListSchema;
   unitvariantId: number;
+  hasMediaClips: boolean;
 };
 
 export type DownloadSuccessViewProps = {
@@ -51,6 +52,7 @@ export function DownloadSuccessView({
     unitvariantId,
     lessonTitle,
     lessonReleaseDate,
+    hasMediaClips,
   } = lesson;
 
   const { unitDownloaded, lessonAccessed } = useTeacherBrowseAnalytics(
@@ -88,6 +90,7 @@ export function DownloadSuccessView({
             lessonReleaseCohort: "2023-2026",
           })
         }
+        showMediaClipsHelpBanner={hasMediaClips}
         backgroundColorLevel={1}
         returnTo="lesson"
       />

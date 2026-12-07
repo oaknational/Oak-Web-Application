@@ -64,72 +64,25 @@ export const getLessonOverviewBreadCrumb = ({
   programmeSlug,
   unitSlug,
   disabled,
-  isCanonical,
 }: {
   lessonSlug: string;
   lessonTitle: string;
-  programmeSlug: string | null;
-  unitSlug: string | null;
+  programmeSlug: string;
+  unitSlug: string;
   disabled?: boolean;
-  isCanonical: boolean;
 }): Breadcrumb => {
-  if (programmeSlug && unitSlug && !isCanonical) {
-    return {
-      href: resolveOakHref({
-        page: "lesson-overview",
-        programmeSlug,
-        unitSlug,
-        lessonSlug,
-      }),
-      label: lessonTitle,
-      disabled,
-    };
-  } else {
-    return {
-      href: resolveOakHref({
-        page: "lesson-overview-canonical",
-        lessonSlug,
-      }),
-      label: lessonTitle,
-      disabled,
-    };
-  }
+  return {
+    href: resolveOakHref({
+      page: "lesson-overview",
+      programmeSlug,
+      unitSlug,
+      lessonSlug,
+    }),
+    label: lessonTitle,
+    disabled,
+  };
 };
 
-export const getLessonDownloadsBreadCrumb = ({
-  lessonSlug,
-  programmeSlug,
-  unitSlug,
-  disabled,
-}: {
-  lessonSlug: string;
-  programmeSlug: string | null;
-  unitSlug: string | null;
-  disabled?: boolean;
-}): Breadcrumb => {
-  if (programmeSlug && unitSlug) {
-    return {
-      href: resolveOakHref({
-        page: "lesson-downloads",
-        programmeSlug,
-        unitSlug,
-        lessonSlug,
-      }),
-      label: "Downloads",
-      disabled,
-    };
-  } else {
-    return {
-      href: resolveOakHref({
-        page: "lesson-downloads-canonical",
-        lessonSlug,
-        downloads: "downloads",
-      }),
-      label: "Downloads",
-      disabled,
-    };
-  }
-};
 export const getLessonMediaBreadCrumb = ({
   lessonSlug,
   programmeSlug,
@@ -138,33 +91,22 @@ export const getLessonMediaBreadCrumb = ({
   disabled,
 }: {
   lessonSlug: string;
-  programmeSlug: string | null;
-  unitSlug: string | null;
+  programmeSlug: string;
+  unitSlug: string;
   subjectSlug: string;
   disabled?: boolean;
 }): Breadcrumb => {
   const mediaClipLabel = getMediaClipLabel(subjectSlug);
-  if (programmeSlug && unitSlug) {
-    return {
-      href: resolveOakHref({
-        page: "lesson-media",
-        programmeSlug,
-        unitSlug,
-        lessonSlug,
-      }),
-      label: mediaClipLabel,
-      disabled,
-    };
-  } else {
-    return {
-      href: resolveOakHref({
-        page: "lesson-media-canonical",
-        lessonSlug,
-      }),
-      label: mediaClipLabel,
-      disabled,
-    };
-  }
+  return {
+    href: resolveOakHref({
+      page: "lesson-media",
+      programmeSlug,
+      unitSlug,
+      lessonSlug,
+    }),
+    label: mediaClipLabel,
+    disabled,
+  };
 };
 export const getLessonShareBreadCrumb = ({
   lessonSlug,

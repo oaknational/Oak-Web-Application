@@ -3,6 +3,7 @@ import {
   getPlayingState,
   getInitialCurrentClip,
   joinTranscript,
+  getMediaClipsContainMP3,
 } from "./lessonMedia.helpers";
 
 import { MediaClip } from "@/node-lib/curriculum-api-2023/queries/lessonMediaClips/lessonMediaClips.schema";
@@ -103,6 +104,34 @@ describe("lessonMedia helpers", () => {
           getInitialCurrentClip(addedLearningCycle, videoQueryParam),
         ).toEqual(expectedInitialCurrentClip);
       }
+    });
+  });
+  describe("getMediaClipsContainMP3", () => {
+    it("should return true if any clip contains mp3 format", () => {
+      const clips = [
+        {
+          mediaObject: {
+            format: "mp3",
+          },
+        },
+        {
+          mediaObject: {
+            format: "mp4",
+          },
+        },
+      ] as MediaClip[];
+      expect(getMediaClipsContainMP3(clips)).toBe(true);
+    });
+
+    it("should return false if no clip contains mp3 format", () => {
+      const clips = [
+        {
+          mediaObject: {
+            format: "mp4",
+          },
+        },
+      ] as MediaClip[];
+      expect(getMediaClipsContainMP3(clips)).toBe(false);
     });
   });
 });
