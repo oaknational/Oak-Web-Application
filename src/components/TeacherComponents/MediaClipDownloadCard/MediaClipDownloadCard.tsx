@@ -2,6 +2,7 @@ import {
   OakFlex,
   OakHeading,
   OakLink,
+  OakScreenReader,
   OakSecondaryButton,
 } from "@oaknational/oak-components";
 import React from "react";
@@ -67,6 +68,7 @@ export const MediaClipDownloadCard = (props: {
           isTrailingIcon={true}
         >
           How to embed audio clips
+          <OakScreenReader>{" (opens in a new tab)"}</OakScreenReader>
         </OakLink>
       </OakFlex>
     </OakFlex>
