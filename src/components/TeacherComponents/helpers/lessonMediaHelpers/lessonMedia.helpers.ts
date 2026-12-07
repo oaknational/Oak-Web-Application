@@ -47,6 +47,12 @@ export const getInitialCurrentClip = (
   }
 };
 
+export const getMediaClipsContainMP3 = (clips: MediaClip[]) => {
+  return Object.values(clips).some(
+    (clip) => clip?.mediaObject?.format === "mp3",
+  );
+};
+
 type LearningCycleVideosTitleMap = {
   isMFL: boolean;
   isPELesson: boolean;
