@@ -11,7 +11,7 @@ exports[`LessonDownloadsSuccessPage fetches unit data and renders success confir
       "keyStageSlug": "ks3",
       "keyStageTitle": "Key Stage 3",
       "lesson": {
-        "lessonReleaseDate": "2026-01-01",
+        "lessonReleaseDate": "unknown",
         "slug": "solid-and-liquid-states",
         "title": "Solid and liquid states",
       },
@@ -41,9 +41,10 @@ exports[`LessonDownloadsSuccessPage fetches unit data and renders success confir
         "containsLoginRequiredLessons": false,
         "examBoardSlug": null,
         "examBoardTitle": null,
+        "hasMediaClips": false,
         "keyStageSlug": "ks3",
         "keyStageTitle": "Key Stage 3",
-        "lessonReleaseDate": "2026-01-01",
+        "lessonReleaseDate": "unknown",
         "lessonSlug": "solid-and-liquid-states",
         "lessonTitle": "Solid and liquid states",
         "lessons": [

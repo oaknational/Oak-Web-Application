@@ -1,12 +1,10 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 
-import {
-  getCachedUnitData,
-  getUnitDownloadExistence,
-} from "../../../getCachedUnitData";
+import { getUnitDownloadExistence } from "../../../getCachedUnitData";
 
 import { DownloadSuccessView } from "./Components/DownloadSuccessView";
+import { getSuccessData } from "./getSuccessData";
 
 import withPageErrorHandling, {
   AppPageProps,
@@ -24,48 +22,24 @@ type LessonDownloadsSuccessPageParams = {
   lessonSlug: string;
 };
 
-const getSuccessData = async (
-  programmeSlug: string,
-  unitSlug: string,
-  lessonSlug: string,
-) => {
-  const unitData = await getCachedUnitData(programmeSlug, unitSlug);
-
-  const lesson = unitData.lessons.find((l) => l.lessonSlug === lessonSlug);
-  if (!lesson?.lessonReleaseDate) {
-    return null;
-  }
-
-  return {
-    lessonTitle: lesson.lessonTitle,
-    lessonSlug: lesson.lessonSlug,
-    lessonReleaseDate: lesson.lessonReleaseDate,
-    ...unitData,
-  };
-};
-
 export async function generateMetadata(
   props: AppPageProps<LessonDownloadsSuccessPageParams>,
 ): Promise<Metadata> {
   const { slug: programmeSlug, unitSlug, lessonSlug } = await props.params;
 
-  try {
-    const data = await getSuccessData(programmeSlug, unitSlug, lessonSlug);
-    if (!data) {
-      return {};
-    }
-    const title = `Thanks for downloading! ${data.lessonTitle} | ${data.keyStageSlug.toUpperCase()} ${data.subjectTitle}`;
-
-    return {
-      title,
-      robots: {
-        index: false,
-        follow: false,
-      },
-    };
-  } catch {
+  const data = await getSuccessData(programmeSlug, unitSlug, lessonSlug);
+  if (!data) {
     return {};
   }
+  const title = `Thanks for downloading! ${data.lessonTitle} | ${data.keyStageSlug.toUpperCase()} ${data.subjectTitle}`;
+
+  return {
+    title,
+    robots: {
+      index: false,
+      follow: false,
+    },
+  };
 }
 
 const InnerLessonDownloadsSuccessPage = async (

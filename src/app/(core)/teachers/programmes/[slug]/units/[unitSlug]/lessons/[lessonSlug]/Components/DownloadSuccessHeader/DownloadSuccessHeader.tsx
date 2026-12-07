@@ -3,12 +3,14 @@ import {
   OakBox,
   OakFlex,
   OakIcon,
+  OakInlineBanner,
   OakLink,
   OakP,
   OakSpan,
   OakTertiaryInvertedButton,
 } from "@oaknational/oak-components";
 import { useOakConsent } from "@oaknational/oak-consent-client";
+import { useFeatureFlagEnabled } from "posthog-js/react";
 
 import {
   Header,
@@ -24,6 +26,7 @@ type DownloadSuccessHeaderProps = {
   /** When omitted no back link is rendered */
   returnTo?: "lesson" | "downloads";
   showFontInstructions?: boolean;
+  showMediaClipsHelpBanner?: boolean;
   layoutVariant?: "compact" | "large";
   heroImage?: string | null;
 };
@@ -34,6 +37,7 @@ export function DownloadSuccessHeader(
   const {
     returnTo,
     showFontInstructions = true,
+    showMediaClipsHelpBanner,
     layoutVariant = "compact",
     heroImage = null,
   } = props;
@@ -56,6 +60,7 @@ export function DownloadSuccessHeader(
         {showFontInstructions && (
           <InstallFontsInstructions showHelpMessage={!cookiesNotAccepted} />
         )}
+        {showMediaClipsHelpBanner && <MediaClipsHelpBanner />}
       </OakFlex>
     ),
     backgroundColorLevel: props.backgroundColorLevel,
@@ -91,6 +96,32 @@ function InstallFontsInstructions({
       </OakP>
     </OakFlex>
   );
+}
+
+function MediaClipsHelpBanner() {
+  const mediaClipDownloadEnabled = useFeatureFlagEnabled(
+    "teachers-audio-download",
+  );
+
+  return mediaClipDownloadEnabled ? (
+    <OakInlineBanner
+      isOpen
+      variant="regular"
+      type="alert"
+      message="Do you want help with how to embed audio clips in the slide deck?"
+      cta={
+        <OakLink
+          variant="secondary"
+          isTrailingIcon
+          iconName="external"
+          target="_blank"
+          href={resolveOakHref({ page: "help-media-clips" })}
+        >
+          Read help article
+        </OakLink>
+      }
+    />
+  ) : null;
 }
 
 function BackLinkButton(

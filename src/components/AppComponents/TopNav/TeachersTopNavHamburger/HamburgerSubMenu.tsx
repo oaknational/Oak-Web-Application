@@ -101,7 +101,8 @@ export function HamburgerMenuContent(
 ) {
   const { hamburgerMenu, ...navData } = props;
   const track = useTeacherBrowseAnalytics((store) => store.track);
-  const { submenuOpen, handleNav, handleCloseHamburger } = hamburgerMenu;
+  const { submenuOpen, handleNav, handleCloseHamburger, prevSubmenu } =
+    hamburgerMenu;
 
   if (!submenuOpen) return null;
 
@@ -154,9 +155,11 @@ export function HamburgerMenuContent(
     }
 
     case "Ks4Options": {
+      const source = prevSubmenu?.menu === "Keystages" ? "keystages" : "phases";
       const { subject, title } = getKs4OptionSubjectData(
         navData,
         submenuOpen.value,
+        source,
       );
 
       if (!subject?.children) {
