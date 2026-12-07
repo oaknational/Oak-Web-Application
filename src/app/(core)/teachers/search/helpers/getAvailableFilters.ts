@@ -1,7 +1,6 @@
 import {
   GetSearchFiltersReturnType,
   SearchHit,
-  SearchQuery,
 } from "@/context/Search/search.types";
 
 const facetKeys = [
@@ -34,35 +33,19 @@ const getHitFacetValues = (hit: SearchHit, facet: FacetKey): string[] => {
   }
 };
 
-const hitMatchesFacet = (
-  hit: SearchHit,
-  facet: FacetKey,
-  selected: string[] | undefined,
-) =>
-  !selected?.length ||
-  getHitFacetValues(hit, facet).some((value) => selected.includes(value));
-
 /**
- * For each filter category, returns the slugs that would still yield results.
- * Each category ignores its own selections so users can still multi-select
- * within it (e.g. ticking Maths doesn't hide English).
+ * Returns, for each filter category, every slug present in the given hits.
+ * Pass hits from a search on the term alone so options don't depend on
+ * other selected filters.
  */
 export const getAvailableFilterSlugs = (
   hits: SearchHit[],
-  query: SearchQuery,
 ): AvailableFilterSlugs => {
   const entries = facetKeys.map((facet) => {
     const slugs = new Set<string>();
-    hits
-      .filter((hit) =>
-        facetKeys.every(
-          (other) =>
-            other === facet || hitMatchesFacet(hit, other, query[other]),
-        ),
-      )
-      .forEach((hit) =>
-        getHitFacetValues(hit, facet).forEach((slug) => slugs.add(slug)),
-      );
+    hits.forEach((hit) =>
+      getHitFacetValues(hit, facet).forEach((slug) => slugs.add(slug)),
+    );
     return [facet, slugs] as const;
   });
 

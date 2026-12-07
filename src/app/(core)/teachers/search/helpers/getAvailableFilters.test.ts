@@ -59,8 +59,8 @@ const hits = [
 ];
 
 describe("getAvailableFilterSlugs", () => {
-  it("returns every value present in the results when nothing is selected", () => {
-    const available = getAvailableFilterSlugs(hits, { term: "x" });
+  it("returns every value present in the results", () => {
+    const available = getAvailableFilterSlugs(hits);
 
     expect([...available.subjects].sort()).toEqual([
       "biology",
@@ -71,25 +71,8 @@ describe("getAvailableFilterSlugs", () => {
     expect([...available.examBoards]).toEqual(["aqa"]);
   });
 
-  it("narrows other categories by the active selection", () => {
-    const query: SearchQuery = { term: "x", keyStages: ["ks2"] };
-    const available = getAvailableFilterSlugs(hits, query);
-
-    expect([...available.subjects]).toEqual(["maths"]);
-    expect([...available.yearGroups]).toEqual(["year-5"]);
-    expect(available.examBoards.size).toBe(0);
-  });
-
-  it("ignores a category's own selection so multi-select still works", () => {
-    const query: SearchQuery = { term: "x", subjects: ["maths"] };
-    const available = getAvailableFilterSlugs(hits, query);
-
-    expect(available.subjects.has("english")).toBe(true);
-    expect([...available.keyStages]).toEqual(["ks2"]);
-  });
-
   it("includes values from a hit's pathways", () => {
-    const pathwayHits = [
+    const available = getAvailableFilterSlugs([
       makeHit(
         {
           subject_slug: "science",
@@ -98,14 +81,10 @@ describe("getAvailableFilterSlugs", () => {
         },
         [{ subject_slug: "chemistry", exam_board_slug: "ocr" }],
       ),
-    ];
-    const available = getAvailableFilterSlugs(pathwayHits, {
-      term: "x",
-      subjects: ["chemistry"],
-    });
+    ]);
 
+    expect([...available.subjects].sort()).toEqual(["chemistry", "science"]);
     expect(available.examBoards.has("ocr")).toBe(true);
-    expect(available.subjects.has("science")).toBe(true);
   });
 });
 
@@ -127,7 +106,7 @@ describe("pruneSearchFilters", () => {
 
     const pruned = pruneSearchFilters(
       searchFilters,
-      getAvailableFilterSlugs(hits, query),
+      getAvailableFilterSlugs(hits),
     );
 
     expect(pruned.subjectFilters.map((f) => f.slug)).toEqual([

@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-// Prototype: search that only shows filter options which would still return results
+// Prototype: search that only shows filter options matching the search term
 async function FilteredFiltersSearchPage(props: Readonly<AppPageProps>) {
   const { curriculumData, query, status, results, timeTaken, searchFilters } =
     await getSearchPageData(await props.searchParams);
@@ -27,16 +27,13 @@ async function FilteredFiltersSearchPage(props: Readonly<AppPageProps>) {
   let visibleSearchFilters = searchFilters;
 
   if (status === "success") {
-    // Fetch without subject/key stage/year/exam board filters to see every
-    // option the current term (and content type) could match.
-    const facetSource = await fetchSearchResults({
-      term: query.term,
-      ...(query.contentTypes ? { contentTypes: query.contentTypes } : {}),
-    });
+    // Fetch with the search term only, so the available options depend on
+    // the term and not on any other selected filters.
+    const facetSource = await fetchSearchResults({ term: query.term });
     if (facetSource.status === "success") {
       visibleSearchFilters = pruneSearchFilters(
         searchFilters,
-        getAvailableFilterSlugs(facetSource.results, query),
+        getAvailableFilterSlugs(facetSource.results),
       );
     }
   }
