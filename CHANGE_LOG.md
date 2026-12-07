@@ -1,3 +1,10 @@
+# [1.1296.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1295.0...v1.1296.0) (2026-12-07)
+
+
+### Features
+
+* only include media clips with mp3 format in downloads arr ([ec0cae8](https://github.com/oaknational/Oak-Web-Application/commit/ec0cae8222e4fcd1b25362a385df73a94e76c7c1))
+
 # [1.1295.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1294.0...v1.1295.0) (2026-12-07)
 
 
