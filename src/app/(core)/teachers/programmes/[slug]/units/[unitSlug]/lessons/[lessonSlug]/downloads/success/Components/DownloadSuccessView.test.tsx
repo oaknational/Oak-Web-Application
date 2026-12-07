@@ -49,6 +49,10 @@ jest.mock("@oaknational/oak-consent-client", () => {
   };
 });
 
+jest.mock("posthog-js/react", () => ({
+  useFeatureFlagEnabled: () => true,
+}));
+
 const lessons: LessonListSchema = [
   {
     lessonSlug: "transverse-waves",
