@@ -1456,11 +1456,7 @@ exports[`pages/about-us/oaks-impact.tsx renders title 1`] = `
                 class="sc-bdvwhi sc-jRQBiJ sc-b6b10a5e-0 hPWTKU heSanc dHIgfJ"
               >
                 <div
-<<<<<<< HEAD
-                  class="sc-bdvwhi sc-gsDMPd sc-7b305419-0 WhkHR cvDmZS"
-=======
-                  class="sc-bdvwhi sc-jRQBiJ sc-d650a570-0 WhkHR hRMWZn"
->>>>>>> bdf9ec8fa1db715f7c92f6aa954c4c06da0a4e91
+                  class="sc-bdvwhi sc-jRQBiJ sc-7b305419-0 WhkHR hRMWZn"
                 >
                   <div
                     class="sc-bdvwhi sc-cTAoCz hPWTKU gLmhut"
