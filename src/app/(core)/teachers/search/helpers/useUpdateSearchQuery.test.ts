@@ -1,4 +1,4 @@
-import { useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { renderHook, act } from "@testing-library/react";
 
 import { useUpdateSearchQuery } from "./useUpdateSearchQuery";
@@ -121,5 +121,38 @@ describe("useUpdateSearchQuery", () => {
     const pushedUrl = mockPush.mock.calls[0][0];
     expect(pushedUrl).not.toContain("page");
     expect(mockPush).toHaveBeenCalled();
+  });
+
+  test("keeps the current search sub-route when updating the query", () => {
+    (usePathname as jest.Mock).mockReturnValue("/teachers/search/accordion");
+    (useSearchParams as jest.Mock).mockReturnValue(
+      new URLSearchParams("term=math"),
+    );
+
+    const { result } = renderHook(() => useUpdateSearchQuery());
+
+    act(() => {
+      result.current.updateSearchFilters({
+        filterSlug: "ks1",
+        filterType: "keyStages",
+      });
+    });
+
+    expect(mockPush.mock.calls[0][0]).toMatch(
+      /^\/teachers\/search\/accordion\?/,
+    );
+  });
+
+  test("navigates to the search page from non-search routes", () => {
+    (usePathname as jest.Mock).mockReturnValue("/campaigns/some-campaign");
+    (useSearchParams as jest.Mock).mockReturnValue(new URLSearchParams(""));
+
+    const { result } = renderHook(() => useUpdateSearchQuery());
+
+    act(() => {
+      result.current.updateSearchTerm({ searchTerm: "math" });
+    });
+
+    expect(mockPush.mock.calls[0][0]).toMatch(/^\/teachers\/search\?/);
   });
 });

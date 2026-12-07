@@ -22,6 +22,7 @@ import { ContentFilterToggle } from "@/components/TeacherViews/Search/ContentFil
 import { useTeacherBrowseAnalytics } from "@/context/TeacherBrowseAnalytics/TeacherBrowseAnalyticsProvider";
 import MobileFilters from "@/components/SharedComponents/MobileFilters";
 import SearchFilters from "@/components/TeacherComponents/SearchFilters";
+import { SearchFiltersProps } from "@/components/TeacherComponents/SearchFilters/SearchFilters";
 import SearchForm from "@/components/SharedComponents/SearchForm";
 import SearchResults from "@/components/TeacherComponents/SearchResults";
 import NoSearchResults from "@/components/TeacherComponents/NoSearchResults";
@@ -40,9 +41,18 @@ const SkipToResultsButton = styled(OakSecondaryButton)`
   }
 `;
 
-const SearchView: FC<SearchViewProps> = (props) => {
-  const { query, status, results, timeTaken, allKeyStages, searchFilters } =
-    props;
+const SearchView: FC<
+  SearchViewProps & { FiltersComponent?: FC<SearchFiltersProps> }
+> = (props) => {
+  const {
+    query,
+    status,
+    results,
+    timeTaken,
+    allKeyStages,
+    searchFilters,
+    FiltersComponent = SearchFilters,
+  } = props;
   const track = useTeacherBrowseAnalytics((store) => store.track);
   const router = useRouter();
   const pathname = usePathname();
@@ -133,7 +143,7 @@ const SearchView: FC<SearchViewProps> = (props) => {
                     hasShowResultsButton={true}
                   >
                     <OakBox>
-                      <SearchFilters
+                      <FiltersComponent
                         {...searchFilters}
                         isMobileFilter
                         trackSearchModified={trackSearchModified(
@@ -179,7 +189,7 @@ const SearchView: FC<SearchViewProps> = (props) => {
                     Skip to results
                   </SkipToResultsButton>
                 </OakFlex>
-                <SearchFilters
+                <FiltersComponent
                   {...searchFilters}
                   isMobileFilter={false}
                   trackSearchModified={trackSearchModified(

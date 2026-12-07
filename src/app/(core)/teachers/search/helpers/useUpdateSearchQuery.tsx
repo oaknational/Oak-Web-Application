@@ -1,11 +1,21 @@
-import { useRouter, useSearchParams } from "next/navigation";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 
 import { resolveOakHref } from "@/common-lib/urls";
 import { SearchFilterKey, SearchQuery } from "@/context/Search/search.types";
 
+const SEARCH_PATH = resolveOakHref({ page: "search" });
+
 export const useUpdateSearchQuery = () => {
   const searchParams = useSearchParams();
   const router = useRouter();
+  const pathname = usePathname();
+
+  // Keep users on search sub-routes (e.g. prototype variants) when updating the query
+  const searchBasePath = pathname?.startsWith(SEARCH_PATH)
+    ? pathname
+    : SEARCH_PATH;
+  const toSearchRoute = (href: string) =>
+    href.replace(SEARCH_PATH, searchBasePath);
 
   const updateSearchTerm = ({ searchTerm }: { searchTerm: string }) => {
     const params = new URLSearchParams(searchParams ?? undefined);
@@ -15,7 +25,7 @@ export const useUpdateSearchQuery = () => {
       page: "search",
       query: newQuery,
     });
-    router.push(url, { scroll: false });
+    router.push(toSearchRoute(url), { scroll: false });
   };
 
   const updateSearchFilters = ({
@@ -43,7 +53,7 @@ export const useUpdateSearchQuery = () => {
       page: "search",
       query: { ...Object.fromEntries(nextParams), ...partialSearchQuery },
     });
-    router.push(url, { scroll: false });
+    router.push(toSearchRoute(url), { scroll: false });
   };
 
   return { updateSearchTerm, updateSearchFilters };
