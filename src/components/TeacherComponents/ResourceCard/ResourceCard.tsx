@@ -27,6 +27,7 @@ export type ResourceCardProps = Omit<CheckboxProps, "checked"> & {
   label: string;
   resourceType: DownloadResourceType;
   description: string;
+  subheading?: string;
   subjectIcon?: string;
   isEditable?: boolean;
   useDownloadPageLayout: boolean;
@@ -42,6 +43,7 @@ const ResourceCard: FC<ResourceCardProps> = (props) => {
     name,
     label,
     description,
+    subheading,
     onBlur,
     resourceType,
     subjectIcon,
@@ -76,6 +78,7 @@ const ResourceCard: FC<ResourceCardProps> = (props) => {
         onBlur={onBlur}
         isRadio={asRadio}
         description={description}
+        subheading={subheading}
         isEditable={isEditable}
         iconName={iconName}
       />
