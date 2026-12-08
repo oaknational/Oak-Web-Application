@@ -22167,7 +22167,7 @@ export type RefreshedMvTimeQuery = { __typename?: 'query_root', data: Array<{ __
 export type SearchPageQueryVariables = Exact<{ [key: string]: never; }>;
 
 
-export type SearchPageQuery = { __typename?: 'query_root', searchPage: Array<{ __typename?: 'published_mv_search_page_10_0_0', contentTypes?: any | null, keyStages?: any | null, yearGroups?: any | null, examBoards?: any | null }>, subjects: Array<{ __typename?: 'published_mv_curriculum_phase_options_0_4', title?: string | null, slug?: string | null }>, programmes: Array<{ __typename?: 'published_mv_synthetic_unitvariants_with_lesson_ids_by_keystage_18_0_0', programme_fields?: any | null, programme_slug?: string | null, features?: any | null }> };
+export type SearchPageQuery = { __typename?: 'query_root', searchPage: Array<{ __typename?: 'published_mv_search_page_10_0_0', contentTypes?: any | null, keyStages?: any | null, yearGroups?: any | null, examBoards?: any | null }>, subjects: Array<{ __typename?: 'published_mv_curriculum_phase_options_0_4', title?: string | null, slug?: string | null, phases?: any | null, keystages?: any | null, ks4_options?: any | null }> };
 
 export type SubjectListingQueryVariables = Exact<{
   keyStageSlug?: InputMaybe<Scalars['String']['input']>;
@@ -22784,16 +22784,12 @@ export const SearchPageDocument = gql`
     yearGroups: year_groups
     examBoards: exam_boards
   }
-  subjects: published_mv_curriculum_phase_options_0_4 {
+  subjects: published_mv_curriculum_phase_options_0_4(order_by: {title: asc}) {
     title
     slug
-  }
-  programmes: published_mv_synthetic_unitvariants_with_lesson_ids_by_keystage_18_0_0(
-    distinct_on: programme_slug
-  ) {
-    programme_fields
-    programme_slug
-    features
+    phases
+    keystages
+    ks4_options
   }
 }
     `;

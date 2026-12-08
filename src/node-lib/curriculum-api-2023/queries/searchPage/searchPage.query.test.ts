@@ -20,51 +20,26 @@ describe("searchPageQuery", () => {
     ],
   };
 
-  const mockBaseResponse = {
-    searchPage: [mockSearchPageData],
-    subjects: [
-      { slug: "science", title: "Science" },
-      { slug: "english", title: "English" },
-      { slug: "maths", title: "Maths" },
-    ],
-  };
-
-  describe("subjects sorting", () => {
-    it("should return subjects in alphabetical order", async () => {
-      const mockSdk = {
-        searchPage: jest.fn(() => Promise.resolve(mockBaseResponse)),
-      } as unknown as Sdk;
-
-      const result = await searchPageQuery(mockSdk)();
-
-      expect(result.subjects).toEqual([
+  it("should handle subjects with null titles or undefined slugs", async () => {
+    const response = {
+      searchPage: [mockSearchPageData],
+      subjects: [
         { slug: "english", title: "English" },
-        { slug: "maths", title: "Maths" },
         { slug: "science", title: "Science" },
-      ]);
-    });
+        { slug: "unknown", title: null },
+        { slug: undefined, title: "Undefined Slug" },
+      ],
+    };
 
-    it("should handle subjects with null titles or undefined slugs", async () => {
-      const response = {
-        searchPage: [mockSearchPageData],
-        subjects: [
-          { slug: "science", title: "Science" },
-          { slug: "unknown", title: null },
-          { slug: undefined, title: "Undefined Slug" },
-          { slug: "english", title: "English" },
-        ],
-      };
+    const mockSdk = {
+      searchPage: jest.fn(() => Promise.resolve(response)),
+    } as unknown as Sdk;
 
-      const mockSdk = {
-        searchPage: jest.fn(() => Promise.resolve(response)),
-      } as unknown as Sdk;
+    const result = await searchPageQuery(mockSdk)();
 
-      const result = await searchPageQuery(mockSdk)();
-
-      expect(result.subjects).toHaveLength(2);
-      expect(result.subjects[0]!.slug).toBe("english");
-      expect(result.subjects[1]!.slug).toBe("science");
-    });
+    expect(result.subjects).toHaveLength(2);
+    expect(result.subjects[0]!.slug).toBe("english");
+    expect(result.subjects[1]!.slug).toBe("science");
   });
 
   describe("error handling", () => {

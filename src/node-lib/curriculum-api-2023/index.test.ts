@@ -17,12 +17,11 @@ const searchPage = jest.fn(() => ({
     },
   ],
   subjects: [
-    { slug: "maths", title: "Maths" },
+    { slug: "art", title: "Art and design" },
     { slug: "citizenship", title: "Citizenship" },
     { slug: "computing", title: "Computing" },
-    { slug: "art", title: "Art and design" },
-    { slug: "foundational-learning", title: "EYFS" },
     { slug: "english", title: "English" },
+    { slug: "maths", title: "Maths" },
   ],
 }));
 

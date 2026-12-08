@@ -5,8 +5,11 @@ query searchPage {
     yearGroups: year_groups
     examBoards: exam_boards
   }
-  subjects: published_mv_curriculum_phase_options_0_4 {
+  subjects: published_mv_curriculum_phase_options_0_4(
+    order_by: { title: asc }
+  ) {
     title
     slug
+    ks4_options
   }
 }
