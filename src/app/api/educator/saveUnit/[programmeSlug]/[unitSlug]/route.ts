@@ -1,5 +1,4 @@
-import { NextApiRequest, NextApiResponse } from "next";
-import { getAuth } from "@clerk/nextjs/server";
+import { auth } from "@clerk/nextjs/server";
 
 import { getAuthenticatedEducatorApi } from "@/node-lib/educator-api";
 import errorReporter from "@/common-lib/error-reporter";
@@ -7,35 +6,25 @@ import OakError from "@/errors/OakError";
 
 const reportError = errorReporter("educatorApi");
 
-export default async function handler(
-  req: NextApiRequest,
-  res: NextApiResponse,
+export async function POST(
+  _request: Request,
+  { params }: { params: Promise<{ programmeSlug: string; unitSlug: string }> },
 ) {
-  await handleRequest(req, res);
-}
+  const { userId, getToken, sessionClaims } = await auth();
 
-async function handleRequest(req: NextApiRequest, res: NextApiResponse) {
-  const { userId, getToken, sessionClaims } = getAuth(req);
-
-  const { programmeSlug, unitSlug } = req.query;
+  const { programmeSlug, unitSlug } = await params;
   const listTitle = "Saved content"; // default title TODO: customisable list titles
 
   if (!userId) {
-    return res.status(401).end();
+    return new Response(null, { status: 401 });
   }
 
-  if (
-    !programmeSlug ||
-    Array.isArray(programmeSlug) ||
-    !unitSlug ||
-    Array.isArray(unitSlug)
-  ) {
-    return res.status(400).send("Bad request");
+  if (!programmeSlug || !unitSlug) {
+    return new Response("Bad request", { status: 400 });
   }
-
-  const educatorApi = await getAuthenticatedEducatorApi(getToken);
 
   try {
+    const educatorApi = await getAuthenticatedEducatorApi(getToken);
     const { user } = await educatorApi.getUser({ userId });
     if (user.length === 0) {
       const sourceApp = sessionClaims?.sourceApp;
@@ -51,7 +40,7 @@ async function handleRequest(req: NextApiRequest, res: NextApiResponse) {
       listTitle,
     });
 
-    return res.status(200).end();
+    return new Response(null, { status: 200 });
   } catch (err) {
     const error = new OakError({
       code: "educator-api/failed-to-save-unit",
@@ -63,6 +52,6 @@ async function handleRequest(req: NextApiRequest, res: NextApiResponse) {
       },
     });
     reportError(error);
-    return res.status(500).json({ error: err });
+    return Response.json({ error: err }, { status: 500 });
   }
 }

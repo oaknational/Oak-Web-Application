@@ -26,6 +26,7 @@ import refreshedMVTimeQuery from "./queries/refreshedMVTime/refreshedMvTime.quer
 import curriculumSequenceQuery from "./queries/curriculumSequence/curriculumSequence.query";
 import curriculumSequenceSlugsQuery from "./queries/curriculumSequenceSlugs/curriculumSequenceSlugs.query";
 import { lessonMediaClipsQuery } from "./queries/lessonMediaClips/lessonMediaClips.query";
+import type { LessonMediaClipsData } from "./queries/lessonMediaClips/lessonMediaClips.schema";
 import { betaLessonMediaClipsQuery } from "./queries/lessonBetaMediaClips/lessonBetaMediaClips.query";
 import curriculumPhaseOptionsQuery from "./queries/curriculumPhaseOptions/curriculumPhaseOptions.query";
 import curriculumPhaseOptionsSchema from "./queries/curriculumPhaseOptions/curriculumPhaseOptions.schema";
@@ -117,9 +118,10 @@ const curriculumApi2023 = {
   lessonListing: lessonListingQuery(sdk),
   lessonDownloads: lessonDownloadsQuery(sdk),
   lessonMediaClips: lessonMediaClipsQuery(sdk),
-  canonicalLessonMedia: canonicalLessonMediaQuery(sdk),
+  teachersLessonMediaClips: lessonMediaClipsQuery(sdk)<LessonMediaClipsData>,
   lessonShare: lessonShareQuery(sdk),
   canonicalLessonOverview: canonicalLessonOverviewQuery(sdk),
+  canonicalLessonMedia: canonicalLessonMediaQuery(sdk),
   teachersLessonOverview: teachersLessonOverviewQuery(sdk),
   pupilLessonQuery: pupilLessonQuery(sdk),
   pupilCanonicalLessonRedirectQuery: pupilCanonicalLessonRedirectQuery(sdk),

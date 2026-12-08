@@ -1,21 +1,14 @@
 import { Cue, WebVTTParser } from "webvtt-parser";
 
 import { MediaClipListCamelCase } from "@/node-lib/curriculum-api-2023/queries/lessonMediaClips/lessonMediaClips.schema";
-import { cacheData } from "@/node-lib/cache";
 import { getFileFromBucket } from "@/utils/gCloudStorage";
 import { formatSentences } from "@/utils/formatTranscriptSentences";
 import type { TeachersLessonOverviewPageData } from "@/node-lib/curriculum-api-2023/queries/teachersLessonOverview/teachersLessonOverview.schema";
 
 const CAPTIONS_BUCKET_NAME = "oak-captions-2023-production";
 
-const getCachedCaptionFile = cacheData(
-  (bucketName: string, fileName: string) =>
-    getFileFromBucket(bucketName, fileName),
-  ["lesson-caption-file"],
-);
-
 export const getCaptionsFromFile = async (fileName: string) => {
-  const file = await getCachedCaptionFile(CAPTIONS_BUCKET_NAME, fileName);
+  const file = await getFileFromBucket(CAPTIONS_BUCKET_NAME, fileName);
   if (file) {
     const parser = new WebVTTParser();
 

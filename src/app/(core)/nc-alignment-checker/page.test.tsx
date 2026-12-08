@@ -43,6 +43,11 @@ jest.mock("@/utils/featureFlagChecks/server", () => ({
   isFeatureFlagEnabledServer: jest.fn(),
 }));
 
+const mockCmsWithCache = jest.fn();
+jest.mock("@/node-lib/cache", () => ({
+  cmsWithCache: () => mockCmsWithCache(),
+}));
+
 /**
  * The default export returns `<NcAlignmentChecker />`, an async server component,
  * which React 18 can't render client-side, so resolve it manually.
@@ -62,7 +67,7 @@ describe("/nc-alignment-checker", () => {
 
   it("renders the CMS blocks when the feature flag is enabled", async () => {
     jest.mocked(isFeatureFlagEnabledServer).mockResolvedValue(true);
-    jest.mocked(CMSClient.ncAlignmentCheckerLandingPage).mockResolvedValue({
+    mockCmsWithCache.mockResolvedValue({
       blocks: [
         {
           _key: "1111",
@@ -70,7 +75,7 @@ describe("/nc-alignment-checker", () => {
           quotes: [],
         },
       ],
-    } as never);
+    });
 
     const { container } = render(await renderPage());
 
@@ -86,22 +91,20 @@ describe("/nc-alignment-checker", () => {
 
   it("returns not found when there is no CMS page data", async () => {
     jest.mocked(isFeatureFlagEnabledServer).mockResolvedValue(true);
-    jest
-      .mocked(CMSClient.ncAlignmentCheckerLandingPage)
-      .mockResolvedValue(null as never);
+    mockCmsWithCache.mockResolvedValue(null);
 
     await expect(renderPage()).rejects.toThrow("NEXT_HTTP_ERROR_FALLBACK;404");
   });
 
   it("generateMetadata returns correct metadata", async () => {
     jest.mocked(isFeatureFlagEnabledServer).mockResolvedValue(true);
-    jest.mocked(CMSClient.ncAlignmentCheckerLandingPage).mockResolvedValue({
+    mockCmsWithCache.mockResolvedValue({
       blocks: [],
       seo: {
         title: "Test SEO Title",
         description: "Test SEO Description",
       },
-    } as never);
+    });
 
     expect(await generateMetadata()).toEqual({
       title: "Test SEO Title",
