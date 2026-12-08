@@ -131,79 +131,80 @@ export default async (phase: string): Promise<NextConfig> => {
         expire: 7200, // 2 hours
       },
     },
-    headers: async () => [
-      {
-        // Advertise the RFC 9727 API catalog from the homepage so discovery
-        // agents can find it without guessing (RFC 8288 Link header,
-        // RFC 9727 section 3).
-        source: "/",
-        headers: [
-          {
-            key: "Link",
-            value: [
-              '</.well-known/api-catalog>; rel="api-catalog"',
-              '</.well-known/ard.json>; rel="ard"',
-              '</.well-known/ai-catalog.json>; rel="ai-catalog"',
-            ].join(", "),
-          },
-        ],
-      },
-      {
-        source: "/api/pupil/:path*",
-        headers: [
-          {
-            key: "Access-Control-Allow-Origin",
-            value:
-              releaseStage === "development"
-                ? "*"
-                : [
-                    "*.vercel-preview.thenational.academy",
-                    "*.vercel.thenational.academy",
-                    "owa.thenational.academy",
-                    "owa-vercel.thenational.academy",
-                    "www.thenational.academy",
-                  ].join(","),
-          },
-          {
-            key: "Access-Control-Allow-Methods",
-            value: "GET, POST",
-          },
-          {
-            key: "Access-Control-Allow-Headers",
-            value: "Content-Type",
-          },
-          {
-            key: "Content-Security-Policy",
-            value: "frame-ancestors 'self' https://classroom.google.com;",
-          },
-          {
-            key: "x-vercel-set-bypass-cookie",
-            value: "samesitenone",
-          },
-        ],
-      },
-      {
-        source: "/(.*)",
-        headers: [
-          {
-            key: "Reporting-Endpoints",
-            value: reportingEndpointsHeader,
-          },
-          {
-            key: "Content-Security-Policy-Report-Only",
-            value: cspHeader.replaceAll(/\n/g, ""),
-          },
-          {
-            key: "Content-Security-Policy",
-            value: "frame-ancestors 'self' https://classroom.google.com;",
-          },
-          // {
-          //   key: "x-vercel-set-bypass-cookie",
-          //   value: "samesitenone",
-          // },
-        ],
-      },
-    ],
+    headers: () =>
+      Promise.resolve([
+        {
+          // Advertise the RFC 9727 API catalog from the homepage so discovery
+          // agents can find it without guessing (RFC 8288 Link header,
+          // RFC 9727 section 3).
+          source: "/",
+          headers: [
+            {
+              key: "Link",
+              value: [
+                '</.well-known/api-catalog>; rel="api-catalog"',
+                '</.well-known/ard.json>; rel="ard"',
+                '</.well-known/ai-catalog.json>; rel="ai-catalog"',
+              ].join(", "),
+            },
+          ],
+        },
+        {
+          source: "/api/pupil/:path*",
+          headers: [
+            {
+              key: "Access-Control-Allow-Origin",
+              value:
+                releaseStage === "development"
+                  ? "*"
+                  : [
+                      "*.vercel-preview.thenational.academy",
+                      "*.vercel.thenational.academy",
+                      "owa.thenational.academy",
+                      "owa-vercel.thenational.academy",
+                      "www.thenational.academy",
+                    ].join(","),
+            },
+            {
+              key: "Access-Control-Allow-Methods",
+              value: "GET, POST",
+            },
+            {
+              key: "Access-Control-Allow-Headers",
+              value: "Content-Type",
+            },
+            {
+              key: "Content-Security-Policy",
+              value: "frame-ancestors 'self' https://classroom.google.com;",
+            },
+            {
+              key: "x-vercel-set-bypass-cookie",
+              value: "samesitenone",
+            },
+          ],
+        },
+        {
+          source: "/(.*)",
+          headers: [
+            {
+              key: "Reporting-Endpoints",
+              value: reportingEndpointsHeader,
+            },
+            {
+              key: "Content-Security-Policy-Report-Only",
+              value: cspHeader.replaceAll(/\n/g, ""),
+            },
+            {
+              key: "Content-Security-Policy",
+              value: "frame-ancestors 'self' https://classroom.google.com;",
+            },
+            // {
+            //   key: "x-vercel-set-bypass-cookie",
+            //   value: "samesitenone",
+            // },
+          ],
+        },
+      ]),
     // Attempt to reduce the size of the build by excluding some packages.
     serverExternalPackages: ["sharp"],
     outputFileTracingExcludes: {
