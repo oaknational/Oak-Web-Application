@@ -5,9 +5,7 @@ query searchPage {
     yearGroups: year_groups
     examBoards: exam_boards
   }
-  subjects: published_mv_curriculum_phase_options_0_4(
-    where: { non_curriculum: { _eq: false } }
-  ) {
+  subjects: published_mv_curriculum_phase_options_0_4 {
     title
     slug
   }
