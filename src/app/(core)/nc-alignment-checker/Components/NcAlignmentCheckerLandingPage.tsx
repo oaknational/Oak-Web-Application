@@ -8,6 +8,7 @@ import {
   NcAlignmentCheckerLandingPageBlockType,
 } from "@/common-lib/cms-types/ncAlignmentChecker";
 import NcAlignmentCheckerLandingPageHeader from "@/components/NcAlignmentChecker/LandingPageHeader";
+import NcAlignmentCheckerLandingPageSubjectExperts from "@/components/NcAlignmentChecker/LandingPageSubjectExperts";
 import ImageTextSplitSection from "@/components/GenericPagesComponents/ImageTextSplitSection";
 import { NewGutterMaxWidth } from "@/components/GenericPagesComponents/NewGutterMaxWidth";
 import FaqsSection from "@/components/GenericPagesComponents/FaqsSection";
@@ -32,7 +33,8 @@ const pageComponents: {
 } = {
   NcAlignmentCheckerLandingPageHeader: NcAlignmentCheckerLandingPageHeader,
   NcAlignmentCheckerLandingPageTextAndMedia: ImageTextSplitSection,
-  NcAlignmentCheckerLandingPageSubjectExperts: DefaultComponent,
+  NcAlignmentCheckerLandingPageSubjectExperts:
+    NcAlignmentCheckerLandingPageSubjectExperts,
   NcAlignmentCheckerLandingPageQuotes: DefaultComponent,
   NcAlignmentCheckerLandingPageFaqs: FaqsSection,
   NcAlignmentCheckerLandingPageSubjectPickerCallout:
