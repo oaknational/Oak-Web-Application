@@ -1,5 +1,11 @@
-
-import { OakBio, OakGrid, OakGridArea , OakHeading, OakBox, OakP } from "@oaknational/oak-components";
+import {
+  OakBio,
+  OakGrid,
+  OakGridArea,
+  OakHeading,
+  OakBox,
+  OakP,
+} from "@oaknational/oak-components";
 import { PortableTextComponents } from "@portabletext/react";
 
 import { PortableTextWithDefaults } from "@/components/SharedComponents/PortableText/PortableText";
