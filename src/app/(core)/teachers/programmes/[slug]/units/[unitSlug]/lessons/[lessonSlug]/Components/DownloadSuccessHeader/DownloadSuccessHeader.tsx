@@ -10,7 +10,6 @@ import {
   OakTertiaryInvertedButton,
 } from "@oaknational/oak-components";
 import { useOakConsent } from "@oaknational/oak-consent-client";
-import { useFeatureFlagEnabled } from "posthog-js/react";
 
 import {
   Header,
@@ -99,11 +98,7 @@ function InstallFontsInstructions({
 }
 
 function MediaClipsHelpBanner() {
-  const mediaClipDownloadEnabled = useFeatureFlagEnabled(
-    "teachers-audio-download",
-  );
-
-  return mediaClipDownloadEnabled ? (
+  return (
     <OakInlineBanner
       isOpen
       variant="regular"
@@ -121,7 +116,7 @@ function MediaClipsHelpBanner() {
         </OakLink>
       }
     />
-  ) : null;
+  );
 }
 
 function BackLinkButton(

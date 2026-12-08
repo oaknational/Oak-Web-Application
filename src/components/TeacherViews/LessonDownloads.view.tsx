@@ -9,7 +9,6 @@ import {
   OakMaxWidth,
   OakPrimaryButton,
 } from "@oaknational/oak-components";
-import { useFeatureFlagEnabled } from "posthog-js/react";
 
 import { getResourcesWithoutLegacyCopyright } from "../TeacherComponents/helpers/downloadAndShareHelpers/downloadsLegacyCopyright";
 import { useOnboardingStatus } from "../TeacherComponents/hooks/useOnboardingStatus";
@@ -89,8 +88,6 @@ export function LessonDownloads(props: Readonly<LessonDownloadsProps>) {
     geoRestricted,
   } = lesson;
 
-  const audioDownloadEnabled = useFeatureFlagEnabled("teachers-audio-download");
-
   const {
     showGeoBlocked,
     showSignedOutLoginRequired,
@@ -131,16 +128,6 @@ export function LessonDownloads(props: Readonly<LessonDownloadsProps>) {
     [downloads, legacyCopyrightContent],
   );
 
-  const downloadsFilteredByFeatureFlag = useMemo(() => {
-    if (!audioDownloadEnabled) {
-      return downloadsFilteredByCopyright.filter(
-        (d) => !d.type.startsWith("cycle") && d.type !== "intro",
-      );
-    } else {
-      return downloadsFilteredByCopyright;
-    }
-  }, [downloadsFilteredByCopyright, audioDownloadEnabled]);
-
   const {
     form,
     emailFromLocalStorage,
@@ -163,7 +150,7 @@ export function LessonDownloads(props: Readonly<LessonDownloadsProps>) {
     setEmailInLocalStorage,
     hubspotLoaded,
   } = useResourceFormState({
-    downloadResources: downloadsFilteredByFeatureFlag,
+    downloadResources: downloadsFilteredByCopyright,
     additionalFilesResources: additionalFiles,
     type: "download",
   });
@@ -235,7 +222,7 @@ export function LessonDownloads(props: Readonly<LessonDownloadsProps>) {
         onwardContent,
         selectedResources,
         totalDownloadableResources:
-          (downloadsFilteredByFeatureFlag?.length ?? 0) +
+          (downloadsFilteredByCopyright?.length ?? 0) +
           (additionalFiles?.length ?? 0),
       });
     } catch {
@@ -266,7 +253,7 @@ export function LessonDownloads(props: Readonly<LessonDownloadsProps>) {
   const showNoResources =
     !hasResources ||
     Boolean(expired) ||
-    downloadsFilteredByFeatureFlag.length === 0;
+    downloadsFilteredByCopyright.length === 0;
 
   return (
     <OakBox $ph={["spacing-16", "spacing-0"]} $background={"bg-neutral"}>
@@ -332,7 +319,7 @@ export function LessonDownloads(props: Readonly<LessonDownloadsProps>) {
               !showNoResources && (
                 <DownloadCardGroup
                   control={form.control}
-                  downloads={downloadsFilteredByFeatureFlag}
+                  downloads={downloadsFilteredByCopyright}
                   additionalFiles={additionalFiles}
                   fileSizes={fileSizes}
                   hasError={Boolean(form.errors?.resources)}
@@ -360,7 +347,7 @@ export function LessonDownloads(props: Readonly<LessonDownloadsProps>) {
               </OakPrimaryButton>
             }
             showRiskAssessmentBanner={showRiskAssessmentBanner}
-            lessonDownloads={downloadsFilteredByFeatureFlag}
+            lessonDownloads={downloadsFilteredByCopyright}
             additionalFiles={additionalFiles}
             showGeoBlocked={showGeoBlocked}
           />
