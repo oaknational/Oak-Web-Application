@@ -132,16 +132,17 @@ const SearchView: FC<SearchViewProps> = (props) => {
                     label="Filters"
                     hasShowResultsButton={true}
                   >
-                    <OakBox>
-                      <SearchFilters
-                        {...searchFilters}
-                        isMobileFilter
-                        trackSearchModified={trackSearchModified(
-                          query.term,
-                          track.searchFilterModified,
-                        )}
-                      />
-                    </OakBox>
+                    <OakHeading $font="heading-6" tag="h1" $mb="spacing-32">
+                      Filters
+                    </OakHeading>
+                    <SearchFilters
+                      {...searchFilters}
+                      isMobileFilter
+                      trackSearchModified={trackSearchModified(
+                        query.term,
+                        track.searchFilterModified,
+                      )}
+                    />
                   </MobileFilters>
                 </OakBox>
               </OakFlex>
@@ -168,7 +169,7 @@ const SearchView: FC<SearchViewProps> = (props) => {
                 $display={["none", "flex", "flex"]}
               >
                 <OakFlex
-                  $mb="spacing-16"
+                  $mb="spacing-24"
                   $flexDirection="column"
                   $gap="spacing-8"
                 >
