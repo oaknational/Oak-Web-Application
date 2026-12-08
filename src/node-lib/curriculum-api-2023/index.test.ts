@@ -16,6 +16,14 @@ const searchPage = jest.fn(() => ({
       ],
     },
   ],
+  subjects: [
+    { slug: "maths", title: "Maths" },
+    { slug: "citizenship", title: "Citizenship" },
+    { slug: "computing", title: "Computing" },
+    { slug: "art", title: "Art and design" },
+    { slug: "foundational-learning", title: "EYFS" },
+    { slug: "english", title: "English" },
+  ],
 }));
 
 jest.mock("./generated/sdk", () => ({
@@ -26,12 +34,20 @@ jest.mock("./generated/sdk", () => ({
 }));
 
 describe("curriculum-api", () => {
-  test("searchPage", async () => {
-    await curriculumApi.searchPage();
-    expect(searchPage).toHaveBeenCalled();
-  });
   test("searchPage removes reception year groups", async () => {
     const res = await curriculumApi.searchPage();
+    expect(searchPage).toHaveBeenCalled();
     expect(res.yearGroups).toEqual(searchPageFixture().yearGroups);
+  });
+  test("searchPage returns subjects in alphabetical order", async () => {
+    const res = await curriculumApi.searchPage();
+    expect(searchPage).toHaveBeenCalled();
+    expect(res.subjects.map((s) => s.title)).toEqual([
+      "Art and design",
+      "Citizenship",
+      "Computing",
+      "English",
+      "Maths",
+    ]);
   });
 });
