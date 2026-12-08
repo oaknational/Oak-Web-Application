@@ -2,7 +2,6 @@ import { FC } from "react";
 import {
   OakFlex,
   OakBox,
-  OakFieldset,
   OakCheckBox,
   OakHeading,
   OakBasicAccordion,
@@ -47,53 +46,51 @@ const DropdownFilterSection = ({
   isMobileFilter?: boolean;
 }) => {
   return (
-    <OakFieldset>
-      <OakBasicAccordion
-        id={`${filterKey}-filter-section:mobile:${isMobileFilter}`}
-        header={
-          <OakBox $ph="spacing-20" as="legend">
-            <OakHeading tag="h3" $font="heading-7">
-              {title}
-            </OakHeading>
-          </OakBox>
-        }
-        $ba="border-solid-s"
-        $borderRadius="border-radius-m2"
-        $borderColor="border-neutral-lighter"
-      >
-        <OakFlex $gap="spacing-16" $flexDirection="column" $pa="spacing-20">
-          {filters.map((filter) => (
-            <OakCheckBox
-              name={`${title.toLowerCase()}Filters`}
-              displayValue={
-                filterKey === "keyStages"
-                  ? toSentenceCase(filter.title)
-                  : filter.title
-              }
-              key={`search-filters-${title.toLowerCase()}-${filter.slug}`}
-              aria-label={`${filter.title} filter`}
-              id={`search-filters-${title.toLowerCase()}-${
-                filter.slug
-              }:mobile:${isMobileFilter}`}
-              value={`${title} filter`}
-              checked={filter.checked}
-              onChange={() => {
-                trackSeachModified({
-                  checked: filter.checked,
-                  filterType,
-                  filterValue: filter.title,
-                  searchFilterMatchType: "default",
-                });
-                updateSearchFilters({
-                  filterSlug: filter.slug,
-                  filterType: filterKey,
-                });
-              }}
-            />
-          ))}
-        </OakFlex>
-      </OakBasicAccordion>
-    </OakFieldset>
+    <OakBasicAccordion
+      id={`${filterKey}-filter-section:mobile:${isMobileFilter}`}
+      header={
+        <OakBox $ph="spacing-20">
+          <OakHeading tag="h3" $font="heading-7">
+            {title}
+          </OakHeading>
+        </OakBox>
+      }
+      $ba="border-solid-s"
+      $borderRadius="border-radius-m2"
+      $borderColor="border-neutral-lighter"
+    >
+      <OakFlex $gap="spacing-16" $flexDirection="column" $pa="spacing-20">
+        {filters.map((filter) => (
+          <OakCheckBox
+            name={`${title.toLowerCase()}Filters`}
+            displayValue={
+              filterKey === "keyStages"
+                ? toSentenceCase(filter.title)
+                : filter.title
+            }
+            key={`search-filters-${title.toLowerCase()}-${filter.slug}`}
+            aria-label={`${filter.title} filter`}
+            id={`search-filters-${title.toLowerCase()}-${
+              filter.slug
+            }:mobile:${isMobileFilter}`}
+            value={`${title} filter`}
+            checked={filter.checked}
+            onChange={() => {
+              trackSeachModified({
+                checked: filter.checked,
+                filterType,
+                filterValue: filter.title,
+                searchFilterMatchType: "default",
+              });
+              updateSearchFilters({
+                filterSlug: filter.slug,
+                filterType: filterKey,
+              });
+            }}
+          />
+        ))}
+      </OakFlex>
+    </OakBasicAccordion>
   );
 };
 
