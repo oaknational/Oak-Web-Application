@@ -161,36 +161,36 @@ const SearchView: FC<SearchViewProps> = (props) => {
               />
             </OakBox>
           </OakGridArea>
-          {!shouldShowNoResultsMessage && (
-            <OakGridArea $colSpan={[12, 3]} $colStart={[1, 1]} $rowStart={2}>
-              <CustomWidthFlex
+
+          <OakGridArea $colSpan={[12, 3]} $colStart={[1, 1]} $rowStart={2}>
+            <CustomWidthFlex
+              $flexDirection="column"
+              $mb="spacing-32"
+              $display={["none", "flex", "flex"]}
+            >
+              <OakFlex
+                $mb="spacing-24"
                 $flexDirection="column"
-                $mb="spacing-32"
-                $display={["none", "flex", "flex"]}
+                $gap="spacing-8"
               >
-                <OakFlex
-                  $mb="spacing-24"
-                  $flexDirection="column"
-                  $gap="spacing-8"
-                >
-                  <OakHeading tag="h2" $font="heading-6">
-                    Filters
-                  </OakHeading>
-                  <SkipToResultsButton element="a" href="#search-results">
-                    Skip to results
-                  </SkipToResultsButton>
-                </OakFlex>
-                <SearchFilters
-                  {...searchFilters}
-                  isMobileFilter={false}
-                  trackSearchModified={trackSearchModified(
-                    query.term,
-                    track.searchFilterModified,
-                  )}
-                />
-              </CustomWidthFlex>
-            </OakGridArea>
-          )}
+                <OakHeading tag="h2" $font="heading-6">
+                  Filters
+                </OakHeading>
+                <SkipToResultsButton element="a" href="#search-results">
+                  Skip to results
+                </SkipToResultsButton>
+              </OakFlex>
+              <SearchFilters
+                {...searchFilters}
+                isMobileFilter={false}
+                trackSearchModified={trackSearchModified(
+                  query.term,
+                  track.searchFilterModified,
+                )}
+              />
+            </CustomWidthFlex>
+          </OakGridArea>
+
           <OakGridArea
             $colSpan={[12, 7, 7]}
             $colStart={[1, 5, 5]}
