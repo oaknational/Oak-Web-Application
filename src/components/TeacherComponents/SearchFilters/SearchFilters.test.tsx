@@ -1,3 +1,6 @@
+import { screen } from "@testing-library/dom";
+import userEvent from "@testing-library/user-event";
+
 import SearchFilters from "./SearchFilters";
 import { searchFilters } from "./test-helpers";
 
@@ -15,7 +18,7 @@ describe("SearchFilters", () => {
     jest.clearAllMocks();
   });
 
-  test("renders all the key stage, year group, subject filters and search type filters", () => {
+  test("renders all the key stage, year group, subject filters and search type filters", async () => {
     const { getAllByRole } = renderWithTheme(
       <SearchFilters
         contentTypeFilters={props.contentTypeFilters}
@@ -29,6 +32,17 @@ describe("SearchFilters", () => {
         )}
       />,
     );
+    const user = userEvent.setup();
+
+    const subjectFilters = screen.getByText("Subjects");
+    await user.click(subjectFilters);
+    const keystageFilters = screen.getByText("Key stages");
+    await user.click(keystageFilters);
+    const examboardFilters = screen.getByText("Exam Boards");
+    await user.click(examboardFilters);
+    const yearFilters = screen.getByText("Years");
+    await user.click(yearFilters);
+
     const searchFilters = getAllByRole("checkbox");
     expect(searchFilters).toHaveLength(
       props.keyStageFilters.length +
@@ -37,7 +51,7 @@ describe("SearchFilters", () => {
         props.yearGroupFilters.length,
     );
   });
-  test("have correct a11y label", () => {
+  test("have correct a11y label", async () => {
     const { getByRole } = renderWithTheme(
       <SearchFilters
         contentTypeFilters={props.contentTypeFilters}
@@ -51,6 +65,17 @@ describe("SearchFilters", () => {
         )}
       />,
     );
+    const user = userEvent.setup();
+
+    const subjectFilters = screen.getByText("Subjects");
+    await user.click(subjectFilters);
+    const keystageFilters = screen.getByText("Key stages");
+    await user.click(keystageFilters);
+    const examboardFilters = screen.getByText("Exam Boards");
+    await user.click(examboardFilters);
+    const yearFilters = screen.getByText("Years");
+    await user.click(yearFilters);
+
     const ks2Filter = getByRole("checkbox", {
       name: "Key stage 2 filter",
     });
@@ -68,7 +93,7 @@ describe("SearchFilters", () => {
     expect(ocrFilter).toBeInTheDocument();
     expect(yearGroup).toBeInTheDocument();
   });
-  test("respect 'checked' attribute when filter active", () => {
+  test("respect 'checked' attribute when filter active", async () => {
     const { getByRole } = renderWithTheme(
       <SearchFilters
         contentTypeFilters={props.contentTypeFilters.map((filter) => ({
@@ -97,6 +122,16 @@ describe("SearchFilters", () => {
         )}
       />,
     );
+
+    const user = userEvent.setup();
+    const subjectFilters = screen.getByText("Subjects");
+    await user.click(subjectFilters);
+    const keystageFilters = screen.getByText("Key stages");
+    await user.click(keystageFilters);
+    const examboardFilters = screen.getByText("Exam Boards");
+    await user.click(examboardFilters);
+    const yearFilters = screen.getByText("Years");
+    await user.click(yearFilters);
 
     const ks2Filter = getByRole("checkbox", {
       name: "Key stage 2 filter",
@@ -115,7 +150,7 @@ describe("SearchFilters", () => {
     expect(examBoardFilter).toHaveAttribute("checked");
     expect(yearGroup).toHaveAttribute("checked");
   });
-  test("respect 'checked' attribute when filter not active", () => {
+  test("respect 'checked' attribute when filter not active", async () => {
     const { getByRole } = renderWithTheme(
       <SearchFilters
         contentTypeFilters={props.contentTypeFilters.map((filter) => ({
@@ -144,6 +179,16 @@ describe("SearchFilters", () => {
         )}
       />,
     );
+
+    const user = userEvent.setup();
+    const subjectFilters = screen.getByText("Subjects");
+    await user.click(subjectFilters);
+    const keystageFilters = screen.getByText("Key stages");
+    await user.click(keystageFilters);
+    const examboardFilters = screen.getByText("Exam Boards");
+    await user.click(examboardFilters);
+    const yearFilters = screen.getByText("Years");
+    await user.click(yearFilters);
 
     const ks2Filter = getByRole("checkbox", {
       name: "Key stage 2 filter",
@@ -163,7 +208,7 @@ describe("SearchFilters", () => {
     expect(examBoardFilter).not.toHaveAttribute("checked");
     expect(yearGroupFilter).not.toHaveAttribute("checked");
   });
-  test("onChange on click", () => {
+  test("onChange on click", async () => {
     const { getByRole } = renderWithTheme(
       <SearchFilters
         contentTypeFilters={props.contentTypeFilters.map((filter) => ({
@@ -192,6 +237,16 @@ describe("SearchFilters", () => {
         )}
       />,
     );
+
+    const user = userEvent.setup();
+    const subjectFilters = screen.getByText("Subjects");
+    await user.click(subjectFilters);
+    const keystageFilters = screen.getByText("Key stages");
+    await user.click(keystageFilters);
+    const examboardFilters = screen.getByText("Exam Boards");
+    await user.click(examboardFilters);
+    const yearFilters = screen.getByText("Years");
+    await user.click(yearFilters);
 
     const ks2Filter = getByRole("checkbox", {
       name: "Key stage 2 filter",
