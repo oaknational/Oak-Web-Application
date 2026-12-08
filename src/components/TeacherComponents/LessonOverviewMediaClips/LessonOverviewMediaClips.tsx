@@ -1,17 +1,23 @@
 import React, { FC } from "react";
-import { OakGrid, OakGridArea } from "@oaknational/oak-components";
+import { OakFlex, OakGrid, OakGridArea } from "@oaknational/oak-components";
+import { useFeatureFlagEnabled } from "posthog-js/react";
+
+import MediaClipDownloadCard from "../MediaClipDownloadCard";
 
 import LessonOverviewClipWithThumbnail from "./LessonOverviewClipWithThumbnail";
 
 import { MediaClipListCamelCase } from "@/node-lib/curriculum-api-2023/queries/lessonMediaClips/lessonMediaClips.schema";
 import { resolveOakHref } from "@/common-lib/urls";
-import { createLearningCycleVideosTitleMap } from "@/components/TeacherComponents/helpers/lessonMediaHelpers/lessonMedia.helpers";
+import {
+  createLearningCycleVideosTitleMap,
+  getMediaClipsContainMP3,
+} from "@/components/TeacherComponents/helpers/lessonMediaHelpers/lessonMedia.helpers";
 import { useTeacherBrowseAnalytics } from "@/context/TeacherBrowseAnalytics/TeacherBrowseAnalyticsProvider";
 
 type LessonOverviewMediaClipsProps = {
   learningCycleVideos: MediaClipListCamelCase | null;
-  unitSlug: string | null;
-  programmeSlug: string | null;
+  unitSlug: string;
+  programmeSlug: string;
   lessonSlug: string;
   isCanonical?: boolean;
   lessonOutline: { lessonOutline: string }[] | null;
@@ -28,6 +34,7 @@ const LessonOverviewMediaClips: FC<LessonOverviewMediaClipsProps> = ({
   isPELesson,
   isMFL,
 }) => {
+  const audioDownloadEnabled = useFeatureFlagEnabled("teachers-audio-download");
   const { lessonMediaClipsStarted } = useTeacherBrowseAnalytics(
     (store) => store.track,
   );
@@ -58,7 +65,7 @@ const LessonOverviewMediaClips: FC<LessonOverviewMediaClipsProps> = ({
           const firstCycleVideo = learningCycleVideos.find(
             (video) => video.order.toString() === "1",
           );
-          if (!firstCycleVideo || !firstCycleVideo.videoObject) return null;
+          if (!firstCycleVideo?.videoObject) return null;
 
           const isAudioClip = firstCycleVideo.mediaObject?.format === "mp3";
           const signedPlaybackId = firstCycleVideo.videoObject.playbackIds.find(
@@ -69,48 +76,64 @@ const LessonOverviewMediaClips: FC<LessonOverviewMediaClipsProps> = ({
           if (!signedPlaybackId) return null;
 
           return (
-            <OakGridArea
+            <OakFlex
+              $flexDirection={"column"}
+              $gap={"spacing-40"}
               key={learningCycleTitle}
-              $colSpan={[0]}
-              $maxWidth={["100%", "100%", "spacing-180"]}
             >
-              <LessonOverviewClipWithThumbnail
-                title={learningCycleTitleToDisplay ?? ""}
-                playbackId={
-                  isAudioClip
-                    ? firstCycleVideo.videoObject.muxAssetId
-                    : signedPlaybackId.id
-                }
-                isAudioClip={isAudioClip}
-                playbackPolicy={"signed"}
-                numberOfClips={learningCycleVideos.length}
-                rel="nofollow"
-                href={
-                  !isCanonical && programmeSlug && unitSlug
-                    ? resolveOakHref({
-                        page: "lesson-media",
-                        lessonSlug: lessonSlug,
-                        programmeSlug,
-                        unitSlug,
-                        query: { video: String(firstCycleVideo.mediaId) },
-                      })
-                    : resolveOakHref({
-                        page: "lesson-media-canonical",
-                        lessonSlug: lessonSlug,
-                        query: { video: String(firstCycleVideo.mediaId) },
-                      })
-                }
-                onClick={() =>
-                  lessonMediaClipsStarted({
-                    mediaClipsButtonName: "select clip",
-                    learningCycle: learningCycleTitle,
-                  })
-                }
-              />
-            </OakGridArea>
+              <OakGridArea
+                $colSpan={[0]}
+                $maxWidth={["100%", "100%", "spacing-180"]}
+              >
+                <LessonOverviewClipWithThumbnail
+                  title={learningCycleTitleToDisplay ?? ""}
+                  playbackId={
+                    isAudioClip
+                      ? firstCycleVideo.videoObject.muxAssetId
+                      : signedPlaybackId.id
+                  }
+                  isAudioClip={isAudioClip}
+                  playbackPolicy={"signed"}
+                  numberOfClips={learningCycleVideos.length}
+                  rel="nofollow"
+                  href={
+                    !isCanonical && programmeSlug && unitSlug
+                      ? resolveOakHref({
+                          page: "lesson-media",
+                          lessonSlug: lessonSlug,
+                          programmeSlug,
+                          unitSlug,
+                          query: { video: String(firstCycleVideo.mediaId) },
+                        })
+                      : resolveOakHref({
+                          page: "lesson-media-canonical",
+                          lessonSlug: lessonSlug,
+                          query: { video: String(firstCycleVideo.mediaId) },
+                        })
+                  }
+                  onClick={() =>
+                    lessonMediaClipsStarted({
+                      mediaClipsButtonName: "select clip",
+                      learningCycle: learningCycleTitle,
+                    })
+                  }
+                />
+              </OakGridArea>
+            </OakFlex>
           );
         },
       )}
+      {audioDownloadEnabled &&
+        isMFL &&
+        getMediaClipsContainMP3(Object.values(learningCycleVideos).flat()) && (
+          <OakGridArea $colSpan={[1, 1, 4]}>
+            <MediaClipDownloadCard
+              lessonSlug={lessonSlug}
+              programmeSlug={programmeSlug}
+              unitSlug={unitSlug}
+            />
+          </OakGridArea>
+        )}
     </OakGrid>
   );
 };

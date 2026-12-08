@@ -156,21 +156,6 @@ describe("getLessonMediaBreadCrumb", () => {
       disabled: false,
     });
   });
-
-  it("when programmeSlug and unitSlug are null", () => {
-    expect(
-      getLessonMediaBreadCrumb({
-        lessonSlug: "lesson-1",
-        subjectSlug: "math",
-        programmeSlug: null,
-        unitSlug: null,
-      }),
-    ).toEqual({
-      href: "/teachers/lessons/lesson-1/media",
-      label: "Video & audio clips",
-      disabled: undefined,
-    });
-  });
 });
 
 describe("getMediaClipLabel", () => {

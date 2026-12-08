@@ -1,3 +1,52 @@
+# [1.1296.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1295.0...v1.1296.0) (2026-12-07)
+
+
+### Features
+
+* only include media clips with mp3 format in downloads arr ([ec0cae8](https://github.com/oaknational/Oak-Web-Application/commit/ec0cae8222e4fcd1b25362a385df73a94e76c7c1))
+
+# [1.1295.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1294.0...v1.1295.0) (2026-12-07)
+
+
+### Bug Fixes
+
+* extract helper fn to own file ([797ab27](https://github.com/oaknational/Oak-Web-Application/commit/797ab270699ff5b946c3ac5c0e7d78c9d0526e63))
+* only render banner when feature flag enabled ([e4e10f1](https://github.com/oaknational/Oak-Web-Application/commit/e4e10f1fca7bb9a551e4f1e4f29e0f97c69ea109))
+* remove extra try catch wrapper ([c53d91a](https://github.com/oaknational/Oak-Web-Application/commit/c53d91a1d9d58432a3e9659742d426775cd5f1c4))
+
+
+### Features
+
+* add banner to success page when prop is set ([2b37d0b](https://github.com/oaknational/Oak-Web-Application/commit/2b37d0bc5b35df7564f4bc63fe0f34e1591a3e83))
+* fetch download data on success page to toggle media help banner ([0afa0f0](https://github.com/oaknational/Oak-Web-Application/commit/0afa0f06c4ce59633a186047003f521be763ba67))
+* update urls with media clip help pag elink ([86d94fc](https://github.com/oaknational/Oak-Web-Application/commit/86d94fcf70c490c49afd8519718a0dedc4d9e324))
+
+# [1.1294.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1293.1...v1.1294.0) (2026-12-07)
+
+
+### Bug Fixes
+
+* add mfl check to mobile view ([835b3b8](https://github.com/oaknational/Oak-Web-Application/commit/835b3b8f4f85165a32b4ce17d09e2eca88526039))
+
+
+### Features
+
+* add media clip download card ([1dc0ec5](https://github.com/oaknational/Oak-Web-Application/commit/1dc0ec5ce36da5ab2c4196879ef09ff5590bcd7f))
+* add media clip download card to lesson page ([8fbee6e](https://github.com/oaknational/Oak-Web-Application/commit/8fbee6e372c6ce7ada1da32ab4a892ad85839f32))
+* add media clip download card to media clips page ([1aff67f](https://github.com/oaknational/Oak-Web-Application/commit/1aff67fe5707ed115b4837602a965193ce1baa32))
+* add missing mfl check ([f0ca9d2](https://github.com/oaknational/Oak-Web-Application/commit/f0ca9d24d633d17236db4dce81314c6515026057))
+* add props to story ([654b539](https://github.com/oaknational/Oak-Web-Application/commit/654b5399fa458f0f2a4749c47afee90abbc14650))
+* add screen reader accessibility text ([b614172](https://github.com/oaknational/Oak-Web-Application/commit/b614172121908b85b6a0fe7c8b121c214cc5d12c))
+
+## [1.1293.1](https://github.com/oaknational/Oak-Web-Application/compare/v1.1293.0...v1.1293.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* remove union type ([0d9e9ef](https://github.com/oaknational/Oak-Web-Application/commit/0d9e9ef4409a7b79d3046a91291f375535da3ec2))
+* use keystage when generating urls for ks4 options ([8e62824](https://github.com/oaknational/Oak-Web-Application/commit/8e6282426570cd25789c0262cad3da05c61116fe))
+* use source to determine whether to use phase or keystage level href ([6c65972](https://github.com/oaknational/Oak-Web-Application/commit/6c659725269c0b56e85cb38bb3e373cfe809971f))
+
 # [1.1293.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1292.1...v1.1293.0) (2026-12-01)
 
 
