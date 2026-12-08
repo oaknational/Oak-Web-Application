@@ -27,9 +27,8 @@ export const getDownloadCardSubheading = (
     ? formatBytes(download.size)
     : fallbackFileSize;
   const clipCount = "clipCount" in download ? download.clipCount : undefined;
-  const clips = clipCount
-    ? `${clipCount} ${clipCount === 1 ? "clip" : "clips"}`
-    : undefined;
+  const clipLabel = clipCount === 1 ? "clip" : "clips";
+  const clips = clipCount ? `${clipCount} ${clipLabel}` : undefined;
 
   return [clips, fileSize].filter(Boolean).join(", ") || undefined;
 };
