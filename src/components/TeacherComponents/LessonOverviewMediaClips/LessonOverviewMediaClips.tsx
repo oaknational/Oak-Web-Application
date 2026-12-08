@@ -1,6 +1,5 @@
 import React, { FC } from "react";
 import { OakFlex, OakGrid, OakGridArea } from "@oaknational/oak-components";
-import { useFeatureFlagEnabled } from "posthog-js/react";
 
 import MediaClipDownloadCard from "../MediaClipDownloadCard";
 
@@ -34,7 +33,6 @@ const LessonOverviewMediaClips: FC<LessonOverviewMediaClipsProps> = ({
   isPELesson,
   isMFL,
 }) => {
-  const audioDownloadEnabled = useFeatureFlagEnabled("teachers-audio-download");
   const { lessonMediaClipsStarted } = useTeacherBrowseAnalytics(
     (store) => store.track,
   );
@@ -123,8 +121,8 @@ const LessonOverviewMediaClips: FC<LessonOverviewMediaClipsProps> = ({
           );
         },
       )}
-      {audioDownloadEnabled &&
-        isMFL &&
+
+      {isMFL &&
         getMediaClipsContainMP3(Object.values(learningCycleVideos).flat()) && (
           <OakGridArea $colSpan={[1, 1, 4]}>
             <MediaClipDownloadCard

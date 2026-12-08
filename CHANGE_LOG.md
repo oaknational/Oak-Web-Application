@@ -1,3 +1,15 @@
+# [1.1297.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1296.0...v1.1297.0) (2026-12-08)
+
+
+### Bug Fixes
+
+* open help link in new tab on download card ([43265a1](https://github.com/oaknational/Oak-Web-Application/commit/43265a17f92c5bcc3a075311a34fa7a37429b712))
+
+
+### Features
+
+* remove feature flag gates for audio download ([d69b3e7](https://github.com/oaknational/Oak-Web-Application/commit/d69b3e773b3a86e600baafb3c43f6dc5c435f24c))
+
 # [1.1296.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1295.0...v1.1296.0) (2026-12-07)
 
 
