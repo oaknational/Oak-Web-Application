@@ -66,6 +66,7 @@ export const MediaClipDownloadCard = (props: {
           color={"text-primary"}
           iconName="external"
           isTrailingIcon={true}
+          target="_blank"
         >
           How to embed audio clips
           <OakScreenReader>{" (opens in a new tab)"}</OakScreenReader>

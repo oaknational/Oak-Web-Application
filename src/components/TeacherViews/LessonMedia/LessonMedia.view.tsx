@@ -14,7 +14,6 @@ import {
   OakGridArea,
 } from "@oaknational/oak-components";
 import { ActionsCamel } from "@oaknational/oak-curriculum-schema";
-import { useFeatureFlagEnabled } from "posthog-js/react";
 
 import VideoPlayer, {
   VideoEventCallbackArgs,
@@ -91,7 +90,6 @@ export const LessonMedia = (
     geoRestricted: lesson.geoRestricted,
   });
   const effectiveCopyrightState = copyrightState ?? clientCopyrightState;
-  const audioDownloadEnabled = useFeatureFlagEnabled("teachers-audio-download");
 
   const {
     contentBlockNotificationDisplayed,
@@ -433,7 +431,7 @@ export const LessonMedia = (
                 <OakBox $display={["block", "block", "none"]} $width={"100%"}>
                   <MediaClipInfo isMobile />
                 </OakBox>
-                {audioDownloadEnabled && isMFL && (
+                {isMFL && (
                   <OakBox
                     $maxWidth={"spacing-800"}
                     $display={["block", "block", "none"]}
@@ -483,20 +481,18 @@ export const LessonMedia = (
               />
             </OakBox>
           )}
-          {audioDownloadEnabled &&
-            isMFL &&
-            getMediaClipsContainMP3(listOfAllClips) && (
-              <OakBox
-                $maxWidth={"spacing-800"}
-                $display={["none", "none", "block"]}
-              >
-                <MediaClipDownloadCard
-                  lessonSlug={lessonSlug}
-                  programmeSlug={programmeSlug}
-                  unitSlug={unitSlug}
-                />
-              </OakBox>
-            )}
+          {isMFL && getMediaClipsContainMP3(listOfAllClips) && (
+            <OakBox
+              $maxWidth={"spacing-800"}
+              $display={["none", "none", "block"]}
+            >
+              <MediaClipDownloadCard
+                lessonSlug={lessonSlug}
+                programmeSlug={programmeSlug}
+                unitSlug={unitSlug}
+              />
+            </OakBox>
+          )}
         </>
       )}
     </OakMaxWidth>
