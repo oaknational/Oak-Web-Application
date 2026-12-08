@@ -63,7 +63,7 @@ const reshapedUnitData = z.object({
   learningThemes: z.array(learningThemesSchema).nullable(),
   subjectCategories: z.array(subjectCategorySchema).nullish(),
   groupUnitsAs: z.string().nullish(),
-  actions: actionsSchemaCamel.nullish(),
+  actions: z.nullish(actionsSchemaCamel),
 });
 
 export type ReshapedUnitData = z.infer<typeof reshapedUnitData>;

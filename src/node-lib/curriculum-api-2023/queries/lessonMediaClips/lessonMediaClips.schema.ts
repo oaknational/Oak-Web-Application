@@ -99,7 +99,7 @@ const baseLessonMediaClipsPageSchema = z.object({
   keyStageTitle: z.string(),
   mediaClips: mediaClipsRecordCamelSchema,
   lessonOutline: z.array(z.object({ lessonOutline: z.string() })),
-  actions: actionsSchemaCamel.nullish(),
+  actions: z.nullish(actionsSchemaCamel),
   lessonReleaseDate: z.string().nullable(),
   geoRestricted: z.boolean(),
   loginRequired: z.boolean(),
