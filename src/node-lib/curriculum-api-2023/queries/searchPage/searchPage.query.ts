@@ -13,23 +13,34 @@ const searchPageQuery = (sdk: Sdk) => async (): Promise<SearchPageData> => {
   }
 
   const parsed = searchPageMVSchema.parse(searchPage);
+  const availableExamBoardSlugs = new Set<string>();
 
   const validSubjects: SearchPageData["subjects"] = (res.subjects || []).filter(
-    (subject): subject is { title: string; slug: string } =>
-      Boolean(subject.title && subject.slug),
+    (subject): subject is { title: string; slug: string } => {
+      const isValid = Boolean(subject.title && subject.slug);
+      if (isValid) {
+        subject.ks4_options?.forEach(
+          (option: { slug: string; title: string }) => {
+            if (option.slug) {
+              availableExamBoardSlugs.add(option.slug);
+            }
+          },
+        );
+      }
+      return isValid;
+    },
   );
 
-  const sortedSubjects = validSubjects.toSorted((a, b) => {
-    return a.title.localeCompare(b.title, undefined, {
-      sensitivity: "base",
-    });
-  });
+  const filteredExamBoards = (parsed.examBoards || []).filter((examBoard) =>
+    availableExamBoardSlugs.has(examBoard.slug),
+  );
 
   return {
     ...parsed,
+    examBoards: filteredExamBoards,
     // Filter reception term times from year filters
     yearGroups: parsed.yearGroups.filter((y) => /^year-\d+$/.test(y.slug)),
-    subjects: sortedSubjects,
+    subjects: validSubjects,
   };
 };
 
