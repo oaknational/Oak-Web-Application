@@ -49,7 +49,7 @@ const DropdownFilterSection = ({
   return (
     <OakFieldset>
       <OakBasicAccordion
-        id={`${filterKey}-filter-section`}
+        id={`${filterKey}-filter-section:mobile:${isMobileFilter}`}
         header={
           <OakBox $ph="spacing-20" as="legend">
             <OakHeading tag="h3" $font="heading-7">
