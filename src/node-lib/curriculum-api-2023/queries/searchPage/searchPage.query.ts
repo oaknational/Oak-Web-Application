@@ -16,11 +16,7 @@ const searchPageQuery = (sdk: Sdk) => async (): Promise<SearchPageData> => {
 
   const validSubjects: SearchPageData["subjects"] = (res.subjects || []).filter(
     (subject): subject is { title: string; slug: string } =>
-      Boolean(
-        subject.title &&
-          subject.slug &&
-          subject.slug !== "foundational-learning",
-      ),
+      Boolean(subject.title && subject.slug),
   );
 
   const sortedSubjects = validSubjects.toSorted((a, b) => {
