@@ -1,6 +1,4 @@
 import { Cue, WebVTTParser } from "webvtt-parser";
-import { cacheLife, cacheTag } from "next/cache";
-import { cache } from "react";
 
 import { MediaClipListCamelCase } from "@/node-lib/curriculum-api-2023/queries/lessonMediaClips/lessonMediaClips.schema";
 import { getFileFromBucket } from "@/utils/gCloudStorage";
@@ -9,17 +7,8 @@ import type { TeachersLessonOverviewPageData } from "@/node-lib/curriculum-api-2
 
 const CAPTIONS_BUCKET_NAME = "oak-captions-2023-production";
 
-const getCachedCaptionFile = cache(
-  async (bucketName: string, fileName: string) => {
-    "use cache";
-    cacheLife("default");
-    cacheTag("lesson-caption-file");
-    return await getFileFromBucket(bucketName, fileName);
-  },
-);
-
 export const getCaptionsFromFile = async (fileName: string) => {
-  const file = await getCachedCaptionFile(CAPTIONS_BUCKET_NAME, fileName);
+  const file = await getFileFromBucket(CAPTIONS_BUCKET_NAME, fileName);
   if (file) {
     const parser = new WebVTTParser();
 
