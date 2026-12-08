@@ -1,92 +1,151 @@
+import { programmeFieldsFixture } from "@oaknational/oak-curriculum-schema";
+import { z } from "zod";
+
 import { Sdk } from "../../sdk";
 
 import searchPageQuery from "./searchPage.query";
+import { contentTypesSchema, searchPageMVSchema } from "./searchPage.schema";
 
 describe("searchPageQuery", () => {
-  const mockResponse = {
-    searchPage: [
-      {
-        keyStages: [
-          { slug: "ks1", title: "Key stage 1", shortCode: "KS1" },
-          { slug: "ks2", title: "Key stage 2", shortCode: "KS2" },
-        ],
-        contentTypes: [
-          { slug: "unit", title: "Units" },
-          { slug: "lesson", title: "Lessons" },
-        ],
-        examBoards: [
-          { slug: "aqa", title: "AQA" },
-          { slug: "ocr", title: "OCR" },
-        ],
-        yearGroups: [
-          { slug: "year-1", title: "Year 1" },
-          { slug: "year-2", title: "Year 2" },
-          { slug: "reception", title: "Reception" },
-        ],
+  const englishProgramme = {
+    programme_fields: programmeFieldsFixture({
+      overrides: {
+        subject: "English",
+        subject_slug: "english",
+        keystage: "KS4",
+        keystage_slug: "ks4",
+        keystage_description: "Key Stage 4",
+        examboard: "OCR",
+        examboard_slug: "ocr",
       },
-    ],
-    subjects: [
-      { slug: "english", title: "English" },
-      { slug: "maths", title: "Maths" },
+    }),
+    actions: {},
+  };
+
+  const contentTypes: z.infer<typeof contentTypesSchema>[] = [
+    { slug: "unit", title: "Units" },
+    { slug: "lesson", title: "Lessons" },
+  ];
+
+  const mockResponse: z.infer<typeof searchPageMVSchema> = {
+    searchPage: [{ contentTypes }],
+    programmes: [
+      englishProgramme,
+      { ...englishProgramme },
       {
-        slug: "science",
-        title: "Science",
-        ks4_options: [{ slug: "aqa", title: "AQA" }],
+        programme_fields: programmeFieldsFixture({
+          overrides: {
+            subject: "Biology",
+            subject_slug: "biology",
+            keystage: "KS4",
+            keystage_slug: "ks4",
+            keystage_description: "Key Stage 4",
+            examboard: "AQA",
+            examboard_slug: "aqa",
+          },
+        }),
+        actions: {
+          programme_field_overrides: {
+            subject: "Biology resources",
+          },
+        },
       },
-      { slug: "unknown", title: null },
-      { slug: undefined, title: "Undefined Slug" },
+      {
+        programme_fields: programmeFieldsFixture({
+          overrides: {
+            subject: "Literacy",
+            subject_slug: "literacy",
+            keystage: "EYFS",
+            keystage_slug: "early-years-foundation-stage",
+            examboard: null,
+            examboard_slug: null,
+          },
+        }),
+        actions: {},
+      },
     ],
   };
 
-  it("should handle subjects with null titles or undefined slugs", async () => {
-    const mockSdk = {
-      searchPage: jest.fn(() => Promise.resolve(mockResponse)),
-    } as unknown as Sdk;
+  const createMockSdk = () => {
+    const searchPageMock = jest.fn().mockResolvedValue(mockResponse);
 
-    const result = await searchPageQuery(mockSdk)();
+    return {
+      sdk: {
+        searchPage: searchPageMock,
+      } as unknown as Sdk,
+      searchPage: searchPageMock,
+    };
+  };
 
-    expect(result.subjects).toHaveLength(3);
-    expect(result.subjects[0]!.slug).toBe("english");
-    expect(result.subjects[1]!.slug).toBe("maths");
+  it("derives unique subjects, uses display overrides and excludes EYFS", async () => {
+    const { sdk } = createMockSdk();
+
+    const result = await searchPageQuery(sdk)();
+
+    expect(result.subjects).toEqual([
+      { slug: "biology", title: "Biology resources" },
+      { slug: "english", title: "English" },
+    ]);
   });
 
-  it("does not show exam boards with no content", async () => {
-    const mockSdk = {
-      searchPage: jest.fn(() => Promise.resolve(mockResponse)),
-    } as unknown as Sdk;
+  it("derives unique keystages and inferred years, excluding EYFS", async () => {
+    const { sdk } = createMockSdk();
 
-    const result = await searchPageQuery(mockSdk)();
+    const result = await searchPageQuery(sdk)();
 
-    expect(result.examBoards).toHaveLength(1);
-    expect(result.examBoards[0]!.slug).toBe("aqa");
-    expect(result.examBoards).not.toContainEqual(
-      expect.objectContaining({ slug: "ocr" }),
-    );
+    expect(result.keyStages).toEqual([
+      { slug: "ks4", title: "Key Stage 4", shortCode: "KS4" },
+    ]);
+    expect(result.yearGroups).toEqual([
+      { slug: "year-10", title: "Year 10" },
+      { slug: "year-11", title: "Year 11" },
+    ]);
   });
 
-  describe("error handling", () => {
-    it("should throw OakError when searchPage response is empty", async () => {
-      const mockSdk = {
-        searchPage: jest.fn(() =>
-          Promise.resolve({ searchPage: [], subjects: [] }),
-        ),
-      } as unknown as Sdk;
+  it("returns unique exam boards in alphabetical order", async () => {
+    const { sdk } = createMockSdk();
 
-      await expect(searchPageQuery(mockSdk)()).rejects.toThrow(
-        "Resource not found",
-      );
+    const result = await searchPageQuery(sdk)();
+
+    expect(result.examBoards).toEqual([
+      { slug: "aqa", title: "AQA" },
+      { slug: "ocr", title: "OCR" },
+    ]);
+  });
+
+  it("returns empty derived filters when there are no programmes", async () => {
+    const { sdk, searchPage } = createMockSdk();
+    searchPage.mockResolvedValue({
+      ...mockResponse,
+      programmes: [],
     });
 
-    it("should throw OakError when searchPage is null", async () => {
-      const mockSdk = {
-        searchPage: jest.fn(() =>
-          Promise.resolve({ searchPage: [null], subjects: [] }),
-        ),
-      } as unknown as Sdk;
+    const result = await searchPageQuery(sdk)();
 
-      await expect(searchPageQuery(mockSdk)()).rejects.toThrow(
-        "Resource not found",
-      );
+    expect(result).toEqual({
+      subjects: [],
+      keyStages: [],
+      examBoards: [],
+      yearGroups: [],
+      contentTypes,
     });
   });
+
+  it.each([
+    { description: "empty", response: [] },
+    { description: "null", response: [null] },
+  ])(
+    "throws OakError when the searchPage entry is $description",
+    async ({ response }) => {
+      const { sdk, searchPage } = createMockSdk();
+      searchPage.mockResolvedValue({
+        ...mockResponse,
+        searchPage: response,
+      });
+
+      await expect(searchPageQuery(sdk)()).rejects.toThrow(
+        "Resource not found",
+      );
+    },
+  );
 });

@@ -1,3 +1,5 @@
+import { programmeFieldsFixture } from "@oaknational/oak-curriculum-schema";
+
 import searchPageFixture from "./fixtures/searchPage.fixture";
 
 import curriculumApi from ".";
@@ -7,22 +9,29 @@ jest.unmock(".");
 const searchPage = jest.fn(() => ({
   searchPage: [
     {
-      ...searchPageFixture(),
-      yearGroups: [
-        ...searchPageFixture().yearGroups,
-        { slug: "autumn-1", title: "Autumn 1" },
-        { slug: "spring-2", title: "Spring 2" },
-        { slug: "summer-1", title: "Summer 1" },
-      ],
+      contentTypes: searchPageFixture().contentTypes,
     },
   ],
-  subjects: [
-    { slug: "art", title: "Art and design" },
-    { slug: "citizenship", title: "Citizenship" },
-    { slug: "computing", title: "Computing" },
-    { slug: "english", title: "English" },
-    { slug: "maths", title: "Maths" },
-  ],
+  programmes: (
+    [
+      { slug: "maths", title: "Maths" },
+      { slug: "english", title: "English" },
+      { slug: "art", title: "Art and design" },
+    ] as const
+  ).map(({ slug, title }) => ({
+    programme_fields: programmeFieldsFixture({
+      overrides: {
+        subject_slug: slug,
+        subject: title,
+        keystage_slug: "ks1",
+        keystage: "KS1",
+        keystage_description: "Key Stage 1",
+        examboard: null,
+        examboard_slug: null,
+      },
+    }),
+    actions: {},
+  })),
 }));
 
 jest.mock("./generated/sdk", () => ({
@@ -33,20 +42,27 @@ jest.mock("./generated/sdk", () => ({
 }));
 
 describe("curriculum-api", () => {
-  test("searchPage removes reception year groups", async () => {
-    const res = await curriculumApi.searchPage();
-    expect(searchPage).toHaveBeenCalled();
-    expect(res.yearGroups).toEqual(searchPageFixture().yearGroups);
+  beforeEach(() => {
+    jest.clearAllMocks();
   });
-  test("searchPage returns subjects in alphabetical order", async () => {
+
+  test("searchPage infers years from programme keystages", async () => {
     const res = await curriculumApi.searchPage();
-    expect(searchPage).toHaveBeenCalled();
-    expect(res.subjects.map((s) => s.title)).toEqual([
-      "Art and design",
-      "Citizenship",
-      "Computing",
-      "English",
-      "Maths",
+
+    expect(searchPage).toHaveBeenCalledTimes(1);
+    expect(res.yearGroups).toEqual([
+      { slug: "year-1", title: "Year 1" },
+      { slug: "year-2", title: "Year 2" },
+    ]);
+  });
+
+  test("searchPage returns programme subjects in alphabetical order", async () => {
+    const res = await curriculumApi.searchPage();
+
+    expect(res.subjects).toEqual([
+      { slug: "art", title: "Art and design" },
+      { slug: "english", title: "English" },
+      { slug: "maths", title: "Maths" },
     ]);
   });
 });

@@ -6,41 +6,84 @@ import { searchPageMVSchema } from "./searchPage.schema";
 import OakError from "@/errors/OakError";
 
 const searchPageQuery = (sdk: Sdk) => async (): Promise<SearchPageData> => {
-  const res = await sdk.searchPage();
-  const [searchPage] = res.searchPage;
+  const searchResponse = await sdk.searchPage();
+  const parsed = searchPageMVSchema.parse(searchResponse);
+  const {
+    searchPage: [searchPage],
+    programmes,
+  } = parsed;
+
   if (!searchPage) {
     throw new OakError({ code: "curriculum-api/not-found" });
   }
 
-  const parsed = searchPageMVSchema.parse(searchPage);
-  const availableExamBoardSlugs = new Set<string>();
+  const subjectsBySlug = new Map<string, SearchPageData["subjects"][number]>();
+  const keystagesBySlug = new Map<
+    string,
+    SearchPageData["keyStages"][number]
+  >();
+  const examBoardsBySlug = new Map<
+    string,
+    SearchPageData["examBoards"][number]
+  >();
 
-  const validSubjects: SearchPageData["subjects"] = (res.subjects || []).filter(
-    (subject): subject is { title: string; slug: string } => {
-      const isValid = Boolean(subject.title && subject.slug);
-      if (isValid) {
-        subject.ks4_options?.forEach(
-          (option: { slug: string; title: string }) => {
-            if (option.slug) {
-              availableExamBoardSlugs.add(option.slug);
-            }
-          },
-        );
-      }
-      return isValid;
-    },
+  const yearsByKeystage: Record<string, readonly number[] | undefined> = {
+    ks1: [1, 2],
+    ks2: [3, 4, 5, 6],
+    ks3: [7, 8, 9],
+    ks4: [10, 11],
+  };
+
+  for (const { programme_fields: fields, actions } of programmes) {
+    if (fields.keystage_slug === "early-years-foundation-stage") {
+      continue;
+    }
+
+    subjectsBySlug.set(fields.subject_slug, {
+      slug: fields.subject_slug,
+      title: actions?.programme_field_overrides?.subject ?? fields.subject,
+    });
+
+    keystagesBySlug.set(fields.keystage_slug, {
+      slug: fields.keystage_slug,
+      title: fields.keystage_description,
+      shortCode: fields.keystage,
+    });
+
+    if (fields.examboard_slug && fields.examboard) {
+      examBoardsBySlug.set(fields.examboard_slug, {
+        slug: fields.examboard_slug,
+        title: fields.examboard,
+      });
+    }
+  }
+
+  const subjects = [...subjectsBySlug.values()].sort((a, b) =>
+    a.title.localeCompare(b.title),
   );
 
-  const filteredExamBoards = (parsed.examBoards || []).filter((examBoard) =>
-    availableExamBoardSlugs.has(examBoard.slug),
+  const keyStages = [...keystagesBySlug.values()].sort((a, b) =>
+    a.slug.localeCompare(b.slug),
   );
+
+  const examBoards = [...examBoardsBySlug.values()].sort((a, b) =>
+    a.title.localeCompare(b.title),
+  );
+
+  const yearGroups = [...keystagesBySlug.keys()]
+    .flatMap((keystage) => yearsByKeystage[keystage] ?? [])
+    .sort((a, b) => a - b)
+    .map((year) => ({
+      slug: `year-${year}`,
+      title: `Year ${year}`,
+    }));
 
   return {
-    ...parsed,
-    examBoards: filteredExamBoards,
-    // Filter reception term times from year filters
-    yearGroups: parsed.yearGroups.filter((y) => /^year-\d+$/.test(y.slug)),
-    subjects: validSubjects,
+    contentTypes: searchPage.contentTypes,
+    yearGroups,
+    subjects,
+    keyStages,
+    examBoards,
   };
 };
 

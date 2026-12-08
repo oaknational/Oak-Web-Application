@@ -1,3 +1,4 @@
+import { programmeFieldsSchema } from "@oaknational/oak-curriculum-schema";
 import { z } from "zod";
 
 export const keyStageSchema = z.object({
@@ -25,10 +26,27 @@ export const contentTypesSchema = z.object({
 });
 
 export const searchPageMVSchema = z.object({
-  keyStages: z.array(keyStageSchema),
-  contentTypes: z.array(contentTypesSchema),
-  examBoards: z.array(genericFilteringGroup),
-  yearGroups: z.array(genericFilteringGroup),
+  searchPage: z.array(
+    z
+      .object({
+        contentTypes: z.array(contentTypesSchema),
+      })
+      .nullable(),
+  ),
+  programmes: z.array(
+    z.object({
+      programme_fields: programmeFieldsSchema,
+      actions: z
+        .object({
+          programme_field_overrides: z
+            .object({
+              subject: z.string().optional(),
+            })
+            .nullish(),
+        })
+        .nullish(),
+    }),
+  ),
 });
 
 export const searchPageResponseSchema = z.object({

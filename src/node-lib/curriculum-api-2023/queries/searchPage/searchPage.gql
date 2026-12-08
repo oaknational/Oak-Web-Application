@@ -1,15 +1,11 @@
 query searchPage {
   searchPage: published_mv_search_page_10_0_0 {
     contentTypes: content_type
-    keyStages: key_stages
-    yearGroups: year_groups
-    examBoards: exam_boards
   }
-  subjects: published_mv_curriculum_phase_options_0_4(
-    order_by: { title: asc }
+  programmes: published_mv_synthetic_unitvariants_with_lesson_ids_by_keystage_18_0_0(
+    distinct_on: programme_slug
   ) {
-    title
-    slug
-    ks4_options
+    programme_fields
+    actions
   }
 }
