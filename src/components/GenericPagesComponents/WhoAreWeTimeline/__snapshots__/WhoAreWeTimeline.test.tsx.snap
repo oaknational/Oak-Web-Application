@@ -82,7 +82,7 @@ exports[`WhoAreWeTimeline renders correctly 1`] = `
                       class="sc-bdvwhi sc-jRQBiJ bjpPrD cBpORs"
                     >
                       <p
-                        class="sc-fKVoIy sc-82983132-0 fGUYFF WxNyd"
+                        class="sc-fKVoIy sc-e21fddd5-0 fGUYFF heFjM"
                       >
                         ITEM_TEXT_1
                       </p>
@@ -124,7 +124,7 @@ exports[`WhoAreWeTimeline renders correctly 1`] = `
                       class="sc-bdvwhi sc-jRQBiJ bjpPrD cBpORs"
                     >
                       <p
-                        class="sc-fKVoIy sc-82983132-0 fGUYFF WxNyd"
+                        class="sc-fKVoIy sc-e21fddd5-0 fGUYFF heFjM"
                       >
                         ITEM_TEXT_2
                       </p>
@@ -166,7 +166,7 @@ exports[`WhoAreWeTimeline renders correctly 1`] = `
                       class="sc-bdvwhi sc-jRQBiJ bjpPrD cBpORs"
                     >
                       <p
-                        class="sc-fKVoIy sc-82983132-0 fGUYFF WxNyd"
+                        class="sc-fKVoIy sc-e21fddd5-0 fGUYFF heFjM"
                       >
                         ITEM_TEXT_3
                         <a
