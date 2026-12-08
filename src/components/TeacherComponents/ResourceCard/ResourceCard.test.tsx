@@ -15,7 +15,7 @@ describe("ResourceCard", () => {
         id="unique-123"
         name="downloadResources"
         label={label}
-        subtitle={ext}
+        description={ext}
         checked
         onChange={jest.fn()}
         resourceType={type}
@@ -43,7 +43,7 @@ describe("ResourceCard", () => {
         checked={value}
         name="downloadResources"
         label="Worksheet"
-        subtitle="PDF"
+        description="PDF"
         onChange={() => toggleValue()}
         resourceType="worksheet-pdf"
         useDownloadPageLayout
@@ -64,7 +64,7 @@ describe("ResourceCard", () => {
         checked={value}
         name="downloadResources"
         label="Worksheet"
-        subtitle="PDF"
+        description="PDF"
         onChange={() => toggleValue()}
         resourceType="worksheet-pdf"
         useDownloadPageLayout
@@ -80,7 +80,7 @@ describe("ResourceCard", () => {
         id="unique-123"
         name="downloadResources"
         label="Worksheet"
-        subtitle="PDF"
+        description="PDF"
         checked
         onChange={jest.fn()}
         resourceType="worksheet-pdf"
@@ -98,7 +98,7 @@ describe("ResourceCard", () => {
         id="unique-123"
         name="downloadResources"
         label="Worksheet"
-        subtitle="PDF"
+        description="PDF"
         checked={false}
         onChange={jest.fn()}
         resourceType="worksheet-pdf"

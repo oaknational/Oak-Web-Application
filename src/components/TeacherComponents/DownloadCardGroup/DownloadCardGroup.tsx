@@ -51,7 +51,7 @@ const DownloadCard: FC<DownloadCardProps> = ({
         const formattedSize = download.size
           ? `${formatBytes(download.size)} `
           : "";
-        const subtitle = `${formattedSize}(${download.ext.toUpperCase()})`;
+        const description = `${formattedSize}(${download.ext.toUpperCase()})`;
         const isEditable = ["docx", "pptx", "ppt", "doc"].includes(
           download.ext.toLowerCase(),
         );
@@ -60,7 +60,7 @@ const DownloadCard: FC<DownloadCardProps> = ({
             id={downloadType}
             name={name}
             label={download.label}
-            subtitle={subtitle}
+            description={description}
             resourceType={download.type}
             onChange={onChangeHandler}
             checked={fieldValue.includes(downloadType)}

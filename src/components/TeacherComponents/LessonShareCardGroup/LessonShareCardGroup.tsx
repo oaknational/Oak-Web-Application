@@ -143,7 +143,7 @@ const LessonShareCardGroup: FC<LessonShareCardGroupProps> = (props) => {
                       id={resource.type}
                       name={name}
                       label={resource.label}
-                      subtitle={resource.metadata!}
+                      description={resource.metadata!}
                       resourceType={resource.type}
                       onChange={(e) => {
                         checkboxOnChangeHandler(
