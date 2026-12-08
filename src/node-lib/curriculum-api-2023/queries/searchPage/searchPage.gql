@@ -3,7 +3,12 @@ query searchPage {
     contentTypes: content_type
     keyStages: key_stages
     yearGroups: year_groups
-    subjects
     examBoards: exam_boards
+  }
+  subjects: published_mv_curriculum_phase_options_0_4(
+    where: { non_curriculum: { _eq: false } }
+  ) {
+    title
+    slug
   }
 }
