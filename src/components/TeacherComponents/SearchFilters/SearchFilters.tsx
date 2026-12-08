@@ -65,7 +65,11 @@ const DropdownFilterSection = ({
           {filters.map((filter) => (
             <OakCheckBox
               name={`${title.toLowerCase()}Filters`}
-              displayValue={toSentenceCase(filter.title)}
+              displayValue={
+                filterKey === "keyStages"
+                  ? toSentenceCase(filter.title)
+                  : filter.title
+              }
               key={`search-filters-${title.toLowerCase()}-${filter.slug}`}
               aria-label={`${filter.title} filter`}
               id={`search-filters-${title.toLowerCase()}-${
