@@ -9,26 +9,19 @@ import withPageErrorHandling from "@/hocs/withPageErrorHandling";
 import { cacheData } from "@/node-lib/cache";
 import CMSClient from "@/node-lib/cms";
 
-const getCachedNcAlignmentCheckerCms = cache(
-  cacheData(
-    async ({ isPreviewMode }: { isPreviewMode?: boolean }) => {
-      const pageData = await CMSClient.ncAlignmentCheckerLandingPage({
-        previewMode: isPreviewMode,
-      });
-
-      return {
-        pageData,
-      };
-    },
-    ["nc-alignment-checker-cms"],
-    // TODO: Re-address in chat with teach squad
-    { revalidate: 300 },
-  ),
+const fetchNcAlignmentCheckerCms = cacheData(
+  (isPreviewMode: boolean) =>
+    CMSClient.ncAlignmentCheckerLandingPage({ previewMode: isPreviewMode }),
+  ["nc-alignment-checker-cms"],
+  // TODO: Re-address in chat with teach squad
+  { revalidate: 300 },
 );
+
+const getCachedNcAlignmentCheckerPageData = cache(fetchNcAlignmentCheckerCms);
 
 export async function generateMetadata(): Promise<Metadata> {
   const { isEnabled: isPreviewMode } = await draftMode();
-  const { pageData } = await getCachedNcAlignmentCheckerCms({ isPreviewMode });
+  const pageData = await getCachedNcAlignmentCheckerPageData(isPreviewMode);
 
   return {
     title: pageData?.seo?.title ?? "NC Alignment Checker",
@@ -42,9 +35,7 @@ export async function generateMetadata(): Promise<Metadata> {
 const NcAlignmentCheckerServerPage = async () => {
   const { isEnabled: isPreviewMode } = await draftMode();
 
-  const { pageData } = await getCachedNcAlignmentCheckerCms({
-    isPreviewMode: isPreviewMode,
-  });
+  const pageData = await getCachedNcAlignmentCheckerPageData(isPreviewMode);
 
   if (!pageData) {
     return notFound();
