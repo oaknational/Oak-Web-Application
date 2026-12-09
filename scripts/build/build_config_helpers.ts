@@ -110,7 +110,13 @@ export function getAppVersion(isProductionBuild: boolean): string {
       return version;
     }
 
-    // Couldn't figure out production version number, bail.
+    // Not a release commit, e.g. the merge commit built just before
+    // semantic-release's commit on main: fall back to the commit SHA.
+    const gitRef = getGitRef();
+    if (gitRef) {
+      return gitRef;
+    }
+
     throw new TypeError("Could not determine production version number.");
   } else {
     const gitRef = getGitRef();

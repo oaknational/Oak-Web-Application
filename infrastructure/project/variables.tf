@@ -47,7 +47,7 @@ variable "env_vars" {
   validation {
     condition = alltrue([
       for gk, gv in local.required_current_env : alltrue([
-        toset(keys({ for k, v in var.env_vars[gk] : k => v if v != null && v != "" })) == toset(gv)
+        length(setsubtract(toset(gv), keys({ for k, v in var.env_vars[gk] : k => v if v != null && v != "" }))) == 0
       ])
     ])
     error_message = "Environment variables don't match requirements for '${local.build_type}' build. Required: ${jsonencode(local.required_current_env)}"
