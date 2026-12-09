@@ -143,7 +143,7 @@ export const NationalCurriculumInsightsChanges = ({
           $width="100%"
         >
           <OakBox
-            $background="bg-decorative3-very-subdued"
+            $background="bg-decorative1-very-subdued"
             $ph="spacing-4"
             $maxWidth="100%"
           >

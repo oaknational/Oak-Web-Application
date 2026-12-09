@@ -26,7 +26,7 @@ export const NationalCurriculumInsightsFieldLabel = ({
       label={label}
       $background={invalid ? "bg-error" : "bg-decorative5-main"}
       $color={invalid ? "text-inverted" : "text-primary"}
-      $font="body-3-bold"
+      $font="heading-7"
       $borderRadius="border-radius-square"
     />
   </OakBox>
