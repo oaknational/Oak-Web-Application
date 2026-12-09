@@ -1,3 +1,16 @@
+# [1.1298.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1297.0...v1.1298.0) (2026-12-09)
+
+
+### Bug Fixes
+
+* use generateBioTitle(...) and support multiline quotes ([574a4ed](https://github.com/oaknational/Oak-Web-Application/commit/574a4ed0d009791ee5023723f6b3cda9d64e5920))
+
+
+### Features
+
+* added quotes to nc-alignment landing page ([bb9988e](https://github.com/oaknational/Oak-Web-Application/commit/bb9988e41dcdec2a3cf0a6615cccb8585fa95689))
+* bump oak-components to v3.32.1 ([3558122](https://github.com/oaknational/Oak-Web-Application/commit/3558122c935335b7ce2308b6ae29e91410d7d402))
+
 # [1.1297.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1296.0...v1.1297.0) (2026-12-08)
 
 
