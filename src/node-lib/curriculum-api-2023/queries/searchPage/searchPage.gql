@@ -1,4 +1,4 @@
-query searchPage {
+query searchPage @cached(ttl: 600) {
   searchPage: published_mv_search_page_10_0_0 {
     contentTypes: content_type
   }
