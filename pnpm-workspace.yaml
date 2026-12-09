@@ -32,7 +32,8 @@ overrides:
   basic-ftp: ">=6.2.4"
   ws: ">=8.23.0"
   undici: ">=8.12.2"
-  uuid: ">=11.1.1"
+  # Keep uuid on 11.x: v12+ is ESM-only and breaks CJS consumers (e.g. gaxios) on Vercel.
+  uuid: ^11.1.1
   qs: ">=6.16.1"
   sharp: ">=0.35.5"
   shell-quote: ">=1.11.0"
