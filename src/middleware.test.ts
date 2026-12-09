@@ -16,9 +16,24 @@ jest.mock("@/utils/posthogExperiments/experimentMiddleware", () => ({
   default: (...args: unknown[]) => mockExperimentMiddleware(...args),
 }));
 
-const buildRequest = (pathname: string) =>
+const mockIsFeatureFlagEnabledServer = jest.fn();
+jest.mock("./utils/featureFlagChecks/server", () => ({
+  isFeatureFlagEnabledServer: (...args: unknown[]) =>
+    mockIsFeatureFlagEnabledServer(...args),
+}));
+
+type MockCookies = Record<string, string>;
+
+const buildRequest = (pathname: string, cookies: MockCookies = {}) =>
   ({
+    url: `http://localhost${pathname}`,
     nextUrl: { pathname },
+    cookies: {
+      getAll: () =>
+        Object.entries(cookies).map(([name, value]) => ({ name, value })),
+      get: (name: string) =>
+        name in cookies ? { name, value: cookies[name] } : undefined,
+    },
   }) as unknown as NextRequest;
 
 const mockEvent = {} as NextFetchEvent;
@@ -52,4 +67,40 @@ describe("middleware", () => {
       );
     },
   );
+
+  it("passes request cookies to the feature flag check for /nc-alignment-checker", async () => {
+    mockIsFeatureFlagEnabledServer.mockResolvedValue(true);
+    const req = buildRequest("/nc-alignment-checker", {
+      ph_test_cookie: "some-value",
+    });
+
+    await middleware(req, mockEvent);
+
+    expect(mockIsFeatureFlagEnabledServer).toHaveBeenCalledWith(
+      { ph_test_cookie: "some-value" },
+      "nc-alignment-checker",
+    );
+    expect(mockClerkMiddleware).not.toHaveBeenCalled();
+  });
+
+  it("rewrites to /404 if feature flag not enabled for /nc-alignment-checker", async () => {
+    mockIsFeatureFlagEnabledServer.mockResolvedValue(false);
+    const req = buildRequest("/nc-alignment-checker");
+
+    const res = await middleware(req, mockEvent);
+
+    expect(res?.headers.get("x-middleware-rewrite")).toBe(
+      "http://localhost/404",
+    );
+  });
+
+  it("continues if feature flag enabled for /nc-alignment-checker", async () => {
+    mockIsFeatureFlagEnabledServer.mockResolvedValue(true);
+    const req = buildRequest("/nc-alignment-checker");
+
+    const res = await middleware(req, mockEvent);
+
+    expect(res?.headers.get("x-middleware-rewrite")).toBeNull();
+    expect(res?.headers.get("x-middleware-next")).toBe("1");
+  });
 });

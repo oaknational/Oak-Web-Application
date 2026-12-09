@@ -27,9 +27,9 @@ function DefaultComponent(
 }
 
 const pageComponents: {
-  [K in NcAlignmentCheckerLandingPageBlockType]: (
-    props: NcAlignmentCheckerLandingPageBlock<K>,
-  ) => React.ReactNode;
+  [K in NcAlignmentCheckerLandingPageBlockType]: React.ComponentType<
+    NcAlignmentCheckerLandingPageBlock<K>
+  >;
 } = {
   NcAlignmentCheckerLandingPageHeader: NcAlignmentCheckerLandingPageHeader,
   NcAlignmentCheckerLandingPageTextAndMedia: ImageTextSplitSection,
@@ -43,7 +43,10 @@ const pageComponents: {
 function renderBlock<K extends NcAlignmentCheckerLandingPageBlockType>(
   block: NcAlignmentCheckerLandingPageBlock<K>,
 ) {
-  return pageComponents[block.__typename](block);
+  const Component: React.ComponentType<NcAlignmentCheckerLandingPageBlock<K>> =
+    pageComponents[block.__typename];
+
+  return <Component {...block} />;
 }
 
 export function NcAlignmentCheckerLandingPage({
