@@ -31,10 +31,11 @@ import { NewGutterMaxWidth } from "@/components/GenericPagesComponents/NewGutter
 import { getLinkHref } from "@/utils/portableText/resolveInternalHref";
 
 const pageComponents: {
-  [K in JoinResearchPanelPageBlockType]: (
-    block: JoinResearchPanelPageBlock<K>,
-    blogs: SerializedBlogPostPreview[],
-  ) => React.ReactNode;
+  [K in JoinResearchPanelPageBlockType]: React.ComponentType<
+    JoinResearchPanelPageBlock<K> & {
+      blogs: SerializedBlogPostPreview[];
+    }
+  >;
 } = {
   JoinResearchPanelPageHeader: JoinResearchPanelPageHeader,
   JoinResearchPanelPageCallout: JoinResearchPanelCallout,
@@ -81,7 +82,13 @@ function renderBlock<K extends JoinResearchPanelPageBlockType>(
   block: JoinResearchPanelPageBlock<K>,
   blogs: SerializedBlogPostPreview[],
 ) {
-  return pageComponents[block.__typename](block, blogs);
+  const Component: React.ComponentType<
+    JoinResearchPanelPageBlock<K> & {
+      blogs: SerializedBlogPostPreview[];
+    }
+  > = pageComponents[block.__typename];
+
+  return <Component {...block} blogs={blogs} />;
 }
 
 export type AboutUsJoinResearchPanelPageProps = {
