@@ -1,3 +1,15 @@
+# [1.1299.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1298.0...v1.1299.0) (2026-12-09)
+
+
+### Bug Fixes
+
+* read totalFileSize from downloads API check-files response ([4516830](https://github.com/oaknational/Oak-Web-Application/commit/45168302ebe99363a444aea0644c898f149747d2))
+
+
+### Features
+
+* show file sizes and clip counts on lesson download cards ([292ec1b](https://github.com/oaknational/Oak-Web-Application/commit/292ec1b3c52fde67d6a82cd4f49f0747c3498905))
+
 # [1.1298.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1297.0...v1.1298.0) (2026-12-09)
 
 

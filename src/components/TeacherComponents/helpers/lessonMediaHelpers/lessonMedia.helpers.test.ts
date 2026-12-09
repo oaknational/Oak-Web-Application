@@ -1,3 +1,5 @@
+import type { MediaClipsRecordCamel } from "@oaknational/oak-curriculum-schema";
+
 import {
   getPlaybackId,
   getPlayingState,
@@ -5,6 +7,7 @@ import {
   joinTranscript,
   getValidMediaClips,
   getMediaClipsContainMP3,
+  addMediaClipDownloadStats,
 } from "./lessonMedia.helpers";
 
 import { MediaClip } from "@/node-lib/curriculum-api-2023/queries/lessonMediaClips/lessonMediaClips.schema";
@@ -159,6 +162,33 @@ describe("lessonMedia helpers", () => {
         },
       ] as MediaClip[];
       expect(getMediaClipsContainMP3(clips)).toBe(false);
+    });
+  });
+
+  describe("addMediaClipDownloadStats", () => {
+    it("adds clip count and total bytes to matching media clip downloads only", () => {
+      const clip = (bytes: number) => ({ mediaObject: { bytes } });
+      const mediaClips = {
+        intro: [clip(100)],
+        cycle1: [clip(1000), clip(2000), clip(500)],
+      } as unknown as MediaClipsRecordCamel;
+
+      expect(
+        addMediaClipDownloadStats(
+          [
+            { type: "intro" },
+            { type: "cycle-1" },
+            { type: "cycle-2" },
+            { type: "presentation" },
+          ],
+          mediaClips,
+        ),
+      ).toEqual([
+        { type: "intro", clipCount: 1, size: 100 },
+        { type: "cycle-1", clipCount: 3, size: 3500 },
+        { type: "cycle-2" },
+        { type: "presentation" },
+      ]);
     });
   });
 });

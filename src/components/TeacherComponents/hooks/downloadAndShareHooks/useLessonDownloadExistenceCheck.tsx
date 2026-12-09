@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
 
-import type { ResourcesToDownloadArrayType } from "@/components/TeacherComponents/types/downloadAndShare.types";
+import type {
+  DownloadResourceType,
+  ResourcesToDownloadArrayType,
+} from "@/components/TeacherComponents/types/downloadAndShare.types";
 import { getLessonDownloadResourcesExistence } from "@/components/SharedComponents/helpers/downloadAndShareHelpers/getDownloadResourcesExistence";
 import OakError from "@/errors/OakError";
 import errorReporter from "@/common-lib/error-reporter";
@@ -12,8 +15,13 @@ type UseDownloadExistenceCheckProps = {
   resourcesToCheck: ResourcesToDownloadArrayType;
   additionalFilesIdsToCheck: number[] | null;
   onComplete: (existenceResources: ResourcesToDownloadArrayType) => void;
+  onFileSizesLoaded?: (fileSizes: LessonDownloadFileSizes) => void;
   isLegacyDownload: boolean;
 };
+
+export type LessonDownloadFileSizes = Partial<
+  Record<DownloadResourceType, string>
+>;
 
 const useLessonDownloadExistenceCheck = (
   props: UseDownloadExistenceCheckProps,
@@ -23,6 +31,7 @@ const useLessonDownloadExistenceCheck = (
     resourcesToCheck,
     additionalFilesIdsToCheck,
     onComplete,
+    onFileSizesLoaded,
     lessonSlug,
     isLegacyDownload,
   } = props;
@@ -66,6 +75,14 @@ const useLessonDownloadExistenceCheck = (
         onComplete(
           filteredResourcesExistenceAsArray as ResourcesToDownloadArrayType,
         );
+
+        onFileSizesLoaded?.(
+          Object.fromEntries(
+            resourceExistence.flatMap(([type, { exists, totalFileSize }]) =>
+              exists && totalFileSize ? [[type, totalFileSize]] : [],
+            ),
+          ),
+        );
       } catch (error) {
         const oakError = new OakError({
           code: "downloads/failed-to-fetch",
@@ -80,6 +97,7 @@ const useLessonDownloadExistenceCheck = (
     resourcesToCheck,
     additionalFilesIdsToCheck,
     onComplete,
+    onFileSizesLoaded,
     isLegacyDownload,
   ]);
 };

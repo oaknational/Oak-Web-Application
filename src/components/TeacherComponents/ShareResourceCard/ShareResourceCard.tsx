@@ -19,7 +19,7 @@ export const CustomSizing = styled("div")<{
 export type ResourceCardProps = Omit<CheckboxProps, "checked"> & {
   label: string;
   resourceType: LessonShareResourceData["type"];
-  subtitle: string;
+  description: string;
   subjectIcon?: string;
   useDownloadPageLayout: boolean;
   asRadio?: boolean;
@@ -47,7 +47,7 @@ const ResourceCard: FC<ResourceCardProps> = (props) => {
     id,
     name,
     label,
-    subtitle,
+    description,
     onBlur,
     resourceType,
     subjectIcon,
@@ -72,14 +72,14 @@ const ResourceCard: FC<ResourceCardProps> = (props) => {
         value={id}
         name={name}
         title={label}
-        aria-label={getActivityDownloadCardAriaLabel(label, subtitle)}
+        aria-label={getActivityDownloadCardAriaLabel(label, description)}
         {...getDownloadCardFieldErrorAriaProps(hasError)}
         checked={checked}
         disabled={disabled}
         onChange={onChange}
         onBlur={onBlur}
         isRadio={asRadio}
-        description={subtitle}
+        description={description}
         iconName={iconName}
       />
     </CustomSizing>

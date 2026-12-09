@@ -14,7 +14,9 @@ import { getResourcesWithoutLegacyCopyright } from "../TeacherComponents/helpers
 import { useOnboardingStatus } from "../TeacherComponents/hooks/useOnboardingStatus";
 import { waitForLinkCallback } from "../SharedComponents/helpers/downloadAndShareHelpers/createAndClickHiddenDownloadLink";
 
-import useLessonDownloadExistenceCheck from "@/components/TeacherComponents/hooks/downloadAndShareHooks/useLessonDownloadExistenceCheck";
+import useLessonDownloadExistenceCheck, {
+  LessonDownloadFileSizes,
+} from "@/components/TeacherComponents/hooks/downloadAndShareHooks/useLessonDownloadExistenceCheck";
 import useLessonDownload from "@/components/TeacherComponents/hooks/downloadAndShareHooks/useLessonDownload";
 import {
   DownloadResourceType,
@@ -174,6 +176,8 @@ export function LessonDownloads(props: Readonly<LessonDownloadsProps>) {
 
   const [isDownloadSuccessful, setIsDownloadSuccessful] = useState(false);
 
+  const [fileSizes, setFileSizes] = useState<LessonDownloadFileSizes>({});
+
   let downloadButtonText = "Download .zip";
   if (isAttemptingDownload) {
     downloadButtonText = "Downloading...";
@@ -242,6 +246,7 @@ export function LessonDownloads(props: Readonly<LessonDownloadsProps>) {
     resourcesToCheck: activeResources as DownloadResourceType[],
     additionalFilesIdsToCheck: null, // replace later with data
     onComplete: setActiveResources,
+    onFileSizesLoaded: setFileSizes,
     isLegacyDownload: isLegacyDownload,
   });
 
@@ -316,6 +321,7 @@ export function LessonDownloads(props: Readonly<LessonDownloadsProps>) {
                   control={form.control}
                   downloads={downloadsFilteredByCopyright}
                   additionalFiles={additionalFiles}
+                  fileSizes={fileSizes}
                   hasError={Boolean(form.errors?.resources)}
                   triggerForm={form.trigger}
                 />
