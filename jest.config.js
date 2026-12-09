@@ -13,8 +13,8 @@ const customJestConfig = require("./jest.base.config");
 // oak-curriculum-schema v2 bundles ESM-only nested dependencies (camelcase-keys,
 // camelcase, map-obj, type-fest). Jest must transform the whole package tree.
 const esmPackages =
-  "@oaknational/oak-curriculum-schema|camelcase-keys|camelcase|map-obj|type-fest|quick-lru|zod-to-camel-case";
-const esmPackagesPnpm = String.raw`@oaknational\+oak-curriculum-schema|camelcase-keys|camelcase|map-obj|type-fest|quick-lru|zod-to-camel-case`;
+  "@oaknational/oak-curriculum-schema|camelcase-keys|camelcase|map-obj|type-fest|quick-lru|zod-to-camel-case|uuid";
+const esmPackagesPnpm = String.raw`@oaknational\+oak-curriculum-schema|camelcase-keys|camelcase|map-obj|type-fest|quick-lru|zod-to-camel-case|uuid`;
 
 const jestConfig = createJestConfig(customJestConfig);
 
