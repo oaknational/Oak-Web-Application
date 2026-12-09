@@ -2,34 +2,10 @@
  * @jest-environment node
  */
 import LessonDownloadsSuccessPage, { generateMetadata } from "./page";
+import { getSuccessData } from "./getSuccessData";
 
+import { LessonDownloadsPageData } from "@/node-lib/curriculum-api-2023/queries/lessonDownloads/lessonDownloads.schema";
 import teachersUnitOverviewFixture from "@/node-lib/curriculum-api-2023/fixtures/teachersUnitOverview.fixture";
-
-jest.mock("next/navigation", () => ({
-  __esModule: true,
-  notFound: () => {
-    throw new Error("NEXT_HTTP_ERROR_FALLBACK;404");
-  },
-  unstable_rethrow: jest.fn(),
-}));
-
-const mockTeachersUnitOverview = jest.fn();
-jest.mock("@/node-lib/curriculum-api-2023", () => ({
-  __esModule: true,
-  default: {
-    teachersUnitOverview: (...args: unknown[]) =>
-      mockTeachersUnitOverview(...args),
-  },
-}));
-
-const mockGetUnitDownloadFileExistence = jest.fn();
-jest.mock(
-  "@/components/SharedComponents/helpers/downloadAndShareHelpers/getDownloadResourcesExistence",
-  () => ({
-    getUnitDownloadFileExistence: (...args: unknown[]) =>
-      mockGetUnitDownloadFileExistence(...args),
-  }),
-);
 
 const unitFixture = {
   ...teachersUnitOverviewFixture(),
@@ -44,6 +20,42 @@ const unitFixture = {
     },
   ],
 };
+
+const lessonDownloadsFixture: Partial<LessonDownloadsPageData> = {
+  ...unitFixture,
+  lessonSlug: "solid-and-liquid-states",
+  lessonTitle: "Solid and liquid states",
+  downloads: [],
+};
+
+jest.mock("next/navigation", () => ({
+  __esModule: true,
+  notFound: () => {
+    throw new Error("NEXT_HTTP_ERROR_FALLBACK;404");
+  },
+  unstable_rethrow: jest.fn(),
+}));
+
+const mockTeachersUnitOverview = jest.fn();
+const mockLessonDownloads = jest.fn();
+jest.mock("@/node-lib/curriculum-api-2023", () => ({
+  __esModule: true,
+  default: {
+    teachersUnitOverview: (...args: unknown[]) =>
+      mockTeachersUnitOverview(...args),
+    lessonDownloads: () => mockLessonDownloads(),
+  },
+}));
+
+const mockGetUnitDownloadFileExistence = jest.fn();
+jest.mock(
+  "@/components/SharedComponents/helpers/downloadAndShareHelpers/getDownloadResourcesExistence",
+  () => ({
+    getUnitDownloadFileExistence: (...args: unknown[]) =>
+      mockGetUnitDownloadFileExistence(...args),
+  }),
+);
+
 const defaultParams = {
   slug: unitFixture.programmeSlug,
   unitSlug: unitFixture.unitSlug,
@@ -53,6 +65,7 @@ const defaultParams = {
 describe("LessonDownloadsSuccessPage", () => {
   beforeEach(() => {
     mockTeachersUnitOverview.mockResolvedValue(unitFixture);
+    mockLessonDownloads.mockResolvedValue(lessonDownloadsFixture);
     mockGetUnitDownloadFileExistence.mockResolvedValue({
       exists: true,
       fileSize: "1.2MB",
@@ -72,24 +85,62 @@ describe("LessonDownloadsSuccessPage", () => {
     });
     expect(result).toMatchSnapshot();
   });
-
-  it("renders 404 when lesson release date is missing", async () => {
-    mockTeachersUnitOverview.mockResolvedValue({
-      ...unitFixture,
-      lessons: [
-        {
-          ...unitFixture.lessons[0],
-          lessonReleaseDate: null,
-        },
-      ],
-    });
+  it("returns not found if curriculum api throws an error", async () => {
+    mockTeachersUnitOverview.mockRejectedValueOnce(new Error("Not found"));
 
     await expect(
       LessonDownloadsSuccessPage({
         params: Promise.resolve(defaultParams),
         searchParams: Promise.resolve({}),
       }),
-    ).rejects.toEqual(new Error("NEXT_HTTP_ERROR_FALLBACK;404"));
+    ).rejects.toThrow("NEXT_HTTP_ERROR_FALLBACK;404");
+  });
+  it("returns not found if unit data is not found", async () => {
+    mockTeachersUnitOverview.mockRejectedValueOnce(null);
+
+    await expect(
+      LessonDownloadsSuccessPage({
+        params: Promise.resolve(defaultParams),
+        searchParams: Promise.resolve({}),
+      }),
+    ).rejects.toThrow("NEXT_HTTP_ERROR_FALLBACK;404");
+  });
+  it("returns not found if lesson data is not found", async () => {
+    mockLessonDownloads.mockRejectedValueOnce(null);
+
+    await expect(
+      LessonDownloadsSuccessPage({
+        params: Promise.resolve(defaultParams),
+        searchParams: Promise.resolve({}),
+      }),
+    ).rejects.toThrow("NEXT_HTTP_ERROR_FALLBACK;404");
+  });
+});
+
+describe("getSuccessData", () => {
+  it("returns hasMediaClips false", async () => {
+    mockTeachersUnitOverview.mockResolvedValue(unitFixture);
+    mockLessonDownloads.mockResolvedValue(lessonDownloadsFixture);
+    const result = await getSuccessData(
+      "programme-slug",
+      "unit-slug",
+      "lesson-slug",
+    );
+    expect(result?.hasMediaClips).toBeFalsy();
+  });
+  it("returns hasMediaClips true", async () => {
+    mockTeachersUnitOverview.mockResolvedValue(unitFixture);
+    mockLessonDownloads.mockResolvedValue({
+      ...lessonDownloadsFixture,
+      downloads: [{ type: "cycle-1", exists: true }],
+    });
+
+    const result = await getSuccessData(
+      "programme-slug",
+      "unit-slug",
+      "lesson-slug",
+    );
+    expect(result?.hasMediaClips).toBeTruthy();
   });
 });
 

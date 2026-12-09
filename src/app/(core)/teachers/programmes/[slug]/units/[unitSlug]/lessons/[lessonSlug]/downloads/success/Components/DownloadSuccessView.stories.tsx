@@ -66,6 +66,7 @@ const lessonWithUnitList: DownloadSuccessViewProps["lesson"] = {
   lessonReleaseDate: "2025-09-29T14:00:00.000Z",
   lessons,
   unitvariantId: 1,
+  hasMediaClips: false,
 };
 
 const meta: Meta<typeof DownloadSuccessView> = {
