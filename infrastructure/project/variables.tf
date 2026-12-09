@@ -36,9 +36,8 @@ variable "env_vars" {
       NEXT_PUBLIC_BUGSNAG_ENABLED     = optional(string)
     }))
     prod = optional(object({
-      OAK_CONFIG_LOCATION  = optional(string)
-      OVERRIDE_APP_VERSION = optional(string)
-      OVERRIDE_URL         = optional(string)
+      OAK_CONFIG_LOCATION = optional(string)
+      OVERRIDE_URL        = optional(string)
     }))
     preview = optional(object({
       OAK_CONFIG_LOCATION = optional(string)
