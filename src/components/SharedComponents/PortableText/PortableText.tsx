@@ -75,7 +75,7 @@ export const PTInternalLink: PortableTextMarkComponent<{
       props,
     );
 
-    return null;
+    return <OakLink href={"/404"}>{props.children}</OakLink>;
   }
 
   let href: string | undefined;
@@ -87,7 +87,7 @@ export const PTInternalLink: PortableTextMarkComponent<{
   }
 
   if (!href) {
-    return null;
+    return <OakLink href={"/404"}>{props.children}</OakLink>;
   }
 
   href = getProxiedSanityAssetUrl(href);

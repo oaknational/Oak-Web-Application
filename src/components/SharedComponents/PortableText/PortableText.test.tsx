@@ -114,7 +114,7 @@ describe("PortableText", () => {
       expect(consoleWarnSpy).toHaveBeenCalled();
     });
 
-    it("renders nothing and warns when passed an un-resolved ref", () => {
+    it("404's and warns when passed an un-resolved ref", () => {
       const { container } = renderWithTheme(
         <PTInternalLink
           children={["Some internal link"]}
@@ -127,7 +127,9 @@ describe("PortableText", () => {
           renderNode={() => undefined}
         />,
       );
-      expect(container).toBeEmptyDOMElement();
+      const linkEl = container.querySelector("a");
+      expect(linkEl).toHaveTextContent("Some internal link");
+      expect(linkEl).toHaveAttribute("href", "/404");
 
       expect(consoleWarnSpy).toHaveBeenCalled();
       expect(reportError).toHaveBeenCalledWith(
@@ -138,7 +140,7 @@ describe("PortableText", () => {
       );
     });
 
-    it("renders nothing and warns when it can't resolve a href", () => {
+    it("404's and warns when it can't resolve a href", () => {
       const { container } = renderWithTheme(
         <PTInternalLink
           children={["Some internal link"]}
@@ -152,7 +154,9 @@ describe("PortableText", () => {
         />,
       );
 
-      expect(container).toBeEmptyDOMElement();
+      const linkEl = container.querySelector("a");
+      expect(linkEl).toHaveTextContent("Some internal link");
+      expect(linkEl).toHaveAttribute("href", "/404");
 
       expect(consoleWarnSpy).toHaveBeenCalled();
       expect(reportError).toHaveBeenCalledWith(

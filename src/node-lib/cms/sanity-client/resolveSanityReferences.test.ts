@@ -1,4 +1,3 @@
-import OakError from "../../../errors/OakError";
 import sanityGraphqlApi from "../../sanity-graphql";
 
 import { resolveSanityReferences } from "./resolveSanityReferences";
@@ -71,7 +70,7 @@ describe("resolveSanityReferences", () => {
   });
 });
 
-it("throws an OakError with metadata when it can't match refs to responses", async () => {
+it("doesn't throw an error when it can't match refs to responses", async () => {
   const mockErrorCausingResponse = [
     {
       contentType: "homepage",
@@ -84,17 +83,7 @@ it("throws an OakError with metadata when it can't match refs to responses", asy
     allDocument: mockErrorCausingResponse,
   });
 
-  const capturedError = await resolveSanityReferences(
-    mockObjWithReferences,
-  ).catch((err) => err);
+  const output = await resolveSanityReferences(mockObjWithReferences);
 
-  await expect(
-    async () => await resolveSanityReferences(mockObjWithReferences),
-  ).rejects.toThrow(new OakError({ code: "cms/invalid-reference-data" }));
-
-  expect(capturedError.meta).toEqual({
-    portableTextPath: ["foo", "bar", "post"],
-    portableTextRefId: "ref1",
-    queryResults: JSON.stringify(mockErrorCausingResponse),
-  });
+  expect(output).toBeDefined();
 });
