@@ -246,8 +246,8 @@ importers:
         specifier: ^18.3.1
         version: 18.3.1(react@18.3.1)
       react-focus-on:
-        specifier: ^3.9.4
-        version: 3.10.2(@types/react@18.2.79)(react@18.3.1)
+        specifier: ~3.9.4
+        version: 3.9.4(@types/react@18.2.79)(react@18.3.1)
       react-hook-form:
         specifier: ^7.53.1
         version: 7.71.2(react@18.3.1)
@@ -12262,6 +12262,16 @@ packages:
     peerDependencies:
       '@types/react': ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
       react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+
+  react-focus-on@3.9.4:
+    resolution: {integrity: sha512-NFKmeH6++wu8e7LJcbwV8TTd4L5w/U5LMXTMOdUcXhCcZ7F5VOvgeTHd4XN1PD7TNmdvldDu/ENROOykUQ4yQg==}
+    engines: {node: '>=8.5.0'}
+    peerDependencies:
+      '@types/react': ^16.8.0 || ^17.0.0 || ^18.0.0
+      react: ^16.8.0 || ^17.0.0 || ^18.0.0
     peerDependenciesMeta:
       '@types/react':
         optional: true
@@ -28470,6 +28480,18 @@ snapshots:
       '@types/react': 18.2.79
 
   react-focus-on@3.10.2(@types/react@18.2.79)(react@18.3.1):
+    dependencies:
+      aria-hidden: 1.2.6
+      react: 18.3.1
+      react-focus-lock: 2.13.7(@types/react@18.2.79)(react@18.3.1)
+      react-remove-scroll: 2.7.2(@types/react@18.2.79)(react@18.3.1)
+      react-style-singleton: 2.2.3(@types/react@18.2.79)(react@18.3.1)
+      tslib: 2.9.1
+      use-sidecar: 1.1.3(@types/react@18.2.79)(react@18.3.1)
+    optionalDependencies:
+      '@types/react': 18.2.79
+
+  react-focus-on@3.9.4(@types/react@18.2.79)(react@18.3.1):
     dependencies:
       aria-hidden: 1.2.6
       react: 18.3.1
