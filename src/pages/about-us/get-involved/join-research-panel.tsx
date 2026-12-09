@@ -42,10 +42,10 @@ const pageComponents: {
   JoinResearchPanelPageInfo: ImageTextSplitSection,
   JoinResearchPanelPageJourney: JoinResearchPanelJourney,
   JoinResearchPanelPagePeople: JoinResearchPanelPeople,
-  JoinResearchPanelPageBlogsPreview: (block, blogs) => (
+  JoinResearchPanelPageBlogsPreview: ({ title, label, blogs }) => (
     <BlogsPreview
-      title={block.title}
-      label={block.label}
+      title={title}
+      label={label}
       blogs={blogs}
       blogPostCategorySlug="research-and-insights"
       backgroundColor="bg-decorative3-very-subdued"
