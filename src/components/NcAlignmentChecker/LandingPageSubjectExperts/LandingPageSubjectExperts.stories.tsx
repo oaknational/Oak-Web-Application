@@ -6,7 +6,7 @@ import NcAlignmentCheckerLandingPageSubjectExperts from ".";
 
 const meta = {
   component: NcAlignmentCheckerLandingPageSubjectExperts,
-  title: "NcAlignmentChecker/LandingPageSubjectExpert",
+  title: "Components/NcAlignmentChecker/LandingPageSubjectExpert",
   tags: ["autodocs"],
 } satisfies Meta<typeof NcAlignmentCheckerLandingPageSubjectExperts>;
 
