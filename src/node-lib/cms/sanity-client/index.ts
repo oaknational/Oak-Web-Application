@@ -32,7 +32,13 @@ import { webinarsListingPageSchema } from "../../../common-lib/cms-types/webinar
 import getProxiedSanityAssetUrl from "../../../common-lib/urls/getProxiedSanityAssetUrl";
 import { getABTestSchema } from "../../../common-lib/cms-types/abTest";
 
-import { getSingleton, getBySlug, getList, type Params } from "./cmsMethods";
+import {
+  getSingleton,
+  getBySlug,
+  getList,
+  type Params,
+  getGroq,
+} from "./cmsMethods";
 import {
   getNationalCurriculumInsightsGuidancePage,
   getNationalCurriculumInsightsHub,
@@ -42,6 +48,7 @@ import {
 import { planALessonPageSchema } from "@/common-lib/cms-types/planALessonPage";
 import { campaignPageSchema } from "@/common-lib/cms-types/campaignPage";
 import { programmePageSchema } from "@/common-lib/cms-types/programmePage";
+import { ncAlignmentCheckerLandingPageQuery } from "@/node-lib/sanity-graphql/queries/ncAlignmentCheckerLandingPage.groq";
 
 const getSanityClient = () => ({
   webinarsListingPage: getSingleton(
@@ -113,10 +120,9 @@ const getSanityClient = () => ({
       blogs: result?.blogs,
     }),
   ),
-  ncAlignmentCheckerLandingPage: getSingleton(
-    sanityGraphqlApi.ncAlignmentCheckerLandingPage,
+  ncAlignmentCheckerLandingPage: getGroq(
+    ncAlignmentCheckerLandingPageQuery,
     ncAlignmentCheckerLandingPageSchema,
-    (result) => result?.allNcAlignmentCheckerLandingPage?.[0],
   ),
   contactPage: getSingleton(
     sanityGraphqlApi.contactCorePage,
