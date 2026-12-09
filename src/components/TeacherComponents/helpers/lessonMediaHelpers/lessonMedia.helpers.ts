@@ -1,3 +1,8 @@
+import {
+  FeaturesCamel,
+  MediaClipsRecordCamel,
+} from "@oaknational/oak-curriculum-schema";
+
 import type {
   MediaClip,
   MediaClipListCamelCase,
@@ -40,6 +45,12 @@ export const getInitialCurrentClip = (
   } else {
     return listOfAllClips[0];
   }
+};
+
+export const getMediaClipsContainMP3 = (clips: MediaClip[]) => {
+  return Object.values(clips).some(
+    (clip) => clip?.mediaObject?.format === "mp3",
+  );
 };
 
 type LearningCycleVideosTitleMap = {
@@ -88,4 +99,43 @@ export const createLearningCycleVideosTitleMap = ({
   });
 
   return learningCycleVideosTitleMap;
+};
+
+type FeaturesWithRestriciton = FeaturesCamel & {
+  agfRestrictedDownload?: boolean;
+};
+export const getMediaClipCylesForDownload = ({
+  features,
+  mediaClips,
+}: {
+  features?: FeaturesWithRestriciton | null;
+  mediaClips: MediaClipsRecordCamel | null;
+}) => {
+  const isRestrictedDownload = features?.agfRestrictedDownload;
+
+  return {
+    hasIntro: Boolean(mediaClips?.["intro"]?.length) && !isRestrictedDownload,
+    hasCycle1: Boolean(mediaClips?.["cycle1"]?.length) && !isRestrictedDownload,
+    hasCycle2: Boolean(mediaClips?.["cycle2"]?.length) && !isRestrictedDownload,
+    hasCycle3: Boolean(mediaClips?.["cycle3"]?.length) && !isRestrictedDownload,
+    hasCycle4: Boolean(mediaClips?.["cycle4"]?.length) && !isRestrictedDownload,
+  };
+};
+
+const getMp3MediaClips = (mediaClips: MediaClipsRecordCamel) => {
+  return Object.entries(mediaClips).reduce((acc, [cycle, clips]) => {
+    const mp3Clips = clips.filter((clip) => clip.mediaObject.format === "mp3");
+    acc[cycle] = mp3Clips;
+    return acc;
+  }, mediaClips);
+};
+
+export const getValidMediaClips = (
+  mediaClips: MediaClipsRecordCamel,
+  isMFL: boolean,
+) => {
+  const mflMediaClips = isMFL ? (mediaClips ?? {}) : {};
+  const mp3MediaClips = getMp3MediaClips(mflMediaClips);
+
+  return mp3MediaClips;
 };

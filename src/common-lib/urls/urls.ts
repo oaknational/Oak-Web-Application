@@ -237,6 +237,7 @@ type AboutUsCaseStudyLibraryLinkProps = { page: "about-case-study-library" };
 type CareersLinkProps = { page: "careers" };
 type ContactUsLinkProps = { page: "contact" };
 type FontHelpLinkProps = { page: "help-font" };
+type MediaClipHelpLinkProps = { page: "help-media-clips" };
 type HelpLinkProps = { page: "help" };
 type PupilHelpLinkProps = { page: "pupil-help" };
 type GuideToOakLinkProps = { page: "guide-to-oak" };
@@ -441,6 +442,7 @@ export type OakLinkProps =
   | EyfsPageLinkProps
   | GuideToOakLinkProps
   | FontHelpLinkProps
+  | MediaClipHelpLinkProps
   | TeachWithOakLinkProps
   | TeachWithOakDownloadLinkProps
   | TeachWithOakDownloadSuccessLinkProps
@@ -680,6 +682,12 @@ export const OAK_PAGES: {
     analyticsPageName: "[external] Help",
     configType: "external",
     pageType: "help-font",
+  }),
+  "help-media-clips": createOakPageConfig({
+    url: "https://support.thenational.academy/embed-audio-clips-in-slide-deck",
+    analyticsPageName: "[external] Help",
+    configType: "external",
+    pageType: "help-media-clips",
   }),
   home: createOakPageConfig({
     pathPattern: "/",

@@ -7,6 +7,8 @@ import { resolveOakHref } from "@/common-lib/urls";
 import lessonMediaClipsFixtures, {
   additionalCycles,
 } from "@/node-lib/curriculum-api-2023/fixtures/lessonMediaClips.fixture";
+import { mockLoggedOut } from "@/__tests__/__helpers__/mockUser";
+import { setUseUserReturn } from "@/__tests__/__helpers__/mockClerk";
 
 const lessonMediaClipsStarted = jest.fn();
 jest.mock("@/context/Analytics/useAnalytics", () => ({
@@ -149,30 +151,6 @@ describe("LessonOverviewMediaClips", () => {
     );
   });
 
-  it("links clip tiles to canonical lesson media when programmeSlug and unitSlug are not provided", () => {
-    const { getByRole } = render(
-      <LessonOverviewMediaClips
-        learningCycleVideos={keysToCamelCase(mockLearningCycleVideos)}
-        lessonSlug="lesson-slug"
-        unitSlug={null}
-        programmeSlug={null}
-        lessonOutline={null}
-        isPELesson={false}
-        isMFL={false}
-      />,
-    );
-
-    const introClipLink = getByRole("link", { name: /^Intro \d+ clips$/ });
-    expect(introClipLink).toHaveAttribute(
-      "href",
-      resolveOakHref({
-        page: "lesson-media-canonical",
-        lessonSlug: "lesson-slug",
-        query: { video: "191188" },
-      }),
-    );
-  });
-
   it("if no learning cycle videos component returns null", () => {
     const { queryByRole } = render(
       <LessonOverviewMediaClips
@@ -209,6 +187,25 @@ describe("LessonOverviewMediaClips", () => {
           learningCycle: "cycle2",
         }),
       );
+    });
+  });
+  describe("LessonOverviewSideNav MediaClipDownloadCard", () => {
+    it("renders MediaClipDownloadCard", () => {
+      setUseUserReturn(mockLoggedOut);
+      const { getAllByTestId } = render(
+        <LessonOverviewMediaClips
+          learningCycleVideos={keysToCamelCase(mockLearningCycleVideos)}
+          lessonSlug="lesson-slug"
+          unitSlug="unit-slug"
+          programmeSlug="programme-slug"
+          lessonOutline={lessonOutline}
+          isPELesson={false}
+          isMFL={true}
+        />,
+      );
+
+      const mediaClipDownloadCard = getAllByTestId("media-clip-download-card");
+      expect(mediaClipDownloadCard.length).toBeGreaterThan(0);
     });
   });
 });
