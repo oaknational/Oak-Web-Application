@@ -30,7 +30,9 @@ export const metadata: Metadata = {
 const reportError = errorReporter("search-page::app");
 
 async function SearchPage(props: Readonly<AppPageProps>) {
-  const curriculumData = await curriculumApi2023.searchPage();
+  const curriculumData = await curriculumApi2023.searchPage({
+    withCache: true,
+  });
   const searchParams = await props.searchParams;
   const validatedSearchParams = searchPageParamsSchema.safeParse(searchParams);
 
