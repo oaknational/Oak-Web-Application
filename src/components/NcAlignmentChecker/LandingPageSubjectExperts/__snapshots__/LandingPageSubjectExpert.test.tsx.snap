@@ -1,0 +1,57 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`renders snapshot with people 1`] = `
+<div>
+  <div
+    class="sc-bdvwhi iatEdD"
+  >
+    <div
+      class="sc-bdvwhi hPWTKU"
+    >
+      <div
+        class="sc-bdvwhi sc-cTAoCz hPWTKU hQobsZ"
+      >
+        <div
+          class="sc-bdvwhi sc-jRQBiJ sc-jObTYW hPWTKU heSanc jABMuo"
+        >
+          <h3
+            class="sc-hGPAwl fDQfjs"
+          >
+            Test Title
+          </h3>
+        </div>
+        <div
+          class="sc-bdvwhi sc-jRQBiJ sc-jObTYW hPWTKU heSanc tXPfX"
+        >
+          <ul
+            class="sc-bdvwhi sc-cTAoCz XVcjU ibaGAf"
+          >
+            <li
+              class="sc-bdvwhi sc-jRQBiJ sc-jObTYW hPWTKU heSanc gKcGz"
+            >
+              <div
+                class="sc-bdvwhi sc-jRQBiJ hPWTKU ksifIJ"
+              >
+                <div
+                  class="sc-bdvwhi sc-jRQBiJ hPWTKU cBpORs"
+                >
+                  <p
+                    class="sc-fKVoIy iGPSlO"
+                  >
+                    Luke Triton
+                  </p>
+                  <p
+                    class="sc-fKVoIy jpMNCD"
+                  >
+                    Expert
+                  </p>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;

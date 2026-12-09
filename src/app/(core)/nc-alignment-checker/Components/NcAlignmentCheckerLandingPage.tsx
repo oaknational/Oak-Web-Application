@@ -1,5 +1,5 @@
 "use client";
-import { OakBox, OakCodeRenderer, OakFlex } from "@oaknational/oak-components";
+import { OakBox, OakFlex } from "@oaknational/oak-components";
 import { Fragment } from "react";
 
 import NcAlignmentCheckerLandingPageQuotes from "@/components/NcAlignmentChecker/LandingPageHeaderQuotes";
@@ -9,22 +9,10 @@ import {
   NcAlignmentCheckerLandingPageBlockType,
 } from "@/common-lib/cms-types/ncAlignmentChecker";
 import NcAlignmentCheckerLandingPageHeader from "@/components/NcAlignmentChecker/LandingPageHeader";
+import NcAlignmentCheckerLandingPageSubjectExperts from "@/components/NcAlignmentChecker/LandingPageSubjectExperts";
 import ImageTextSplitSection from "@/components/GenericPagesComponents/ImageTextSplitSection";
-import { NewGutterMaxWidth } from "@/components/GenericPagesComponents/NewGutterMaxWidth";
 import FaqsSection from "@/components/GenericPagesComponents/FaqsSection";
 import LandingPageSubjectPickerCallout from "@/components/NcAlignmentChecker/LandingPageSubjectPickerCallout";
-
-function DefaultComponent(
-  block: NcAlignmentCheckerLandingPageBlock<NcAlignmentCheckerLandingPageBlockType>,
-) {
-  return (
-    <NewGutterMaxWidth>
-      <OakCodeRenderer
-        string={"```" + JSON.stringify(block, null, 2) + "```"}
-      />
-    </NewGutterMaxWidth>
-  );
-}
 
 const pageComponents: {
   [K in NcAlignmentCheckerLandingPageBlockType]: (
@@ -33,7 +21,8 @@ const pageComponents: {
 } = {
   NcAlignmentCheckerLandingPageHeader: NcAlignmentCheckerLandingPageHeader,
   NcAlignmentCheckerLandingPageTextAndMedia: ImageTextSplitSection,
-  NcAlignmentCheckerLandingPageSubjectExperts: DefaultComponent,
+  NcAlignmentCheckerLandingPageSubjectExperts:
+    NcAlignmentCheckerLandingPageSubjectExperts,
   NcAlignmentCheckerLandingPageQuotes: NcAlignmentCheckerLandingPageQuotes,
   NcAlignmentCheckerLandingPageFaqs: FaqsSection,
   NcAlignmentCheckerLandingPageSubjectPickerCallout:

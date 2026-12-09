@@ -65,7 +65,7 @@ exports[`NcAlignmentCheckerLandingPageQuotes it renders correct data 1`] = `
                               >
                                 <img
                                   alt=""
-                                  class="sc-gsDMPd ctfyuj"
+                                  class="sc-gsDMPd dtPFue"
                                   data-nimg="fill"
                                   decoding="async"
                                   loading="lazy"
@@ -139,7 +139,7 @@ exports[`NcAlignmentCheckerLandingPageQuotes it renders correct data 1`] = `
                               >
                                 <img
                                   alt=""
-                                  class="sc-gsDMPd ctfyuj"
+                                  class="sc-gsDMPd dtPFue"
                                   data-nimg="fill"
                                   decoding="async"
                                   loading="lazy"
