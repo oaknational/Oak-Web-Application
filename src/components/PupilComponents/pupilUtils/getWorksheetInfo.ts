@@ -21,7 +21,7 @@ export const getWorksheetInfo = async (lessonSlug: string) => {
       return {
         item: k,
         exists: v.exists,
-        fileSize: v.fileSize,
+        fileSize: v.totalFileSize,
         ext: v.ext,
       };
     });
