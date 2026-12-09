@@ -1,5 +1,4 @@
 import { keysToCamelCase } from "zod-to-camel-case";
-import { useFeatureFlagEnabled } from "posthog-js/react";
 
 import LessonOverviewMediaClips from "./LessonOverviewMediaClips";
 
@@ -10,10 +9,6 @@ import lessonMediaClipsFixtures, {
 } from "@/node-lib/curriculum-api-2023/fixtures/lessonMediaClips.fixture";
 import { mockLoggedOut } from "@/__tests__/__helpers__/mockUser";
 import { setUseUserReturn } from "@/__tests__/__helpers__/mockClerk";
-
-jest.mock("posthog-js/react", () => ({
-  useFeatureFlagEnabled: jest.fn(),
-}));
 
 const lessonMediaClipsStarted = jest.fn();
 jest.mock("@/context/Analytics/useAnalytics", () => ({
@@ -195,9 +190,8 @@ describe("LessonOverviewMediaClips", () => {
     });
   });
   describe("LessonOverviewSideNav MediaClipDownloadCard", () => {
-    it("renders MediaClipDownloadCard when feature flag is enabled", () => {
+    it("renders MediaClipDownloadCard", () => {
       setUseUserReturn(mockLoggedOut);
-      (useFeatureFlagEnabled as jest.Mock).mockReturnValue(true);
       const { getAllByTestId } = render(
         <LessonOverviewMediaClips
           learningCycleVideos={keysToCamelCase(mockLearningCycleVideos)}
@@ -212,27 +206,6 @@ describe("LessonOverviewMediaClips", () => {
 
       const mediaClipDownloadCard = getAllByTestId("media-clip-download-card");
       expect(mediaClipDownloadCard.length).toBeGreaterThan(0);
-    });
-
-    it("does not render MediaClipDownloadCard when feature flag is disabled", () => {
-      setUseUserReturn(mockLoggedOut);
-      (useFeatureFlagEnabled as jest.Mock).mockReturnValue(false);
-      const { queryAllByTestId } = render(
-        <LessonOverviewMediaClips
-          learningCycleVideos={keysToCamelCase(mockLearningCycleVideos)}
-          lessonSlug="lesson-slug"
-          unitSlug="unit-slug"
-          programmeSlug="programme-slug"
-          lessonOutline={lessonOutline}
-          isPELesson={false}
-          isMFL={true}
-        />,
-      );
-
-      const mediaClipDownloadCard = queryAllByTestId(
-        "media-clip-download-card",
-      );
-      expect(mediaClipDownloadCard).toHaveLength(0);
     });
   });
 });
