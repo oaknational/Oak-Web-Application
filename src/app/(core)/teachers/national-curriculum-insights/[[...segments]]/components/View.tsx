@@ -7,12 +7,21 @@ import {
   OakP,
   OakTabs,
 } from "@oaknational/oak-components";
+import { useMemo } from "react";
 
 import type { NationalCurriculumInsightsRouteData } from "../helpers/getRouteData";
+import { getAnalyticsPageProperties } from "../helpers/getAnalyticsPageProperties";
 
 import { NationalCurriculumInsightsHero } from "./Hero";
+import { NationalCurriculumInsightsHeader } from "./InsightHeader";
 import { NationalCurriculumInsightsDownload } from "./Download";
+import { NationalCurriculumInsightsArticle } from "./Article";
 import {
+  NationalCurriculumInsightsConfidence,
+  NationalCurriculumInsightsPreparation,
+  NationalCurriculumInsightsChanges,
+  NationalCurriculumInsightsUnchanged,
+  NationalCurriculumInsightsChecklist,
   NationalCurriculumInsightsFaq,
   NationalCurriculumInsightsGuidanceIntro,
   NationalCurriculumInsightsImageText,
@@ -24,16 +33,28 @@ import {
   NationalCurriculumInsightsQuote,
   NationalCurriculumInsightsRichText,
   NationalCurriculumInsightsSubjectNavigation,
+  NationalCurriculumInsightsSubjectLinks,
   NationalCurriculumInsightsTable,
   NationalCurriculumInsightsVideoCards,
 } from "./Sections";
 
 import type { NationalCurriculumInsightsModule } from "@/common-lib/cms-types/nationalCurriculumInsights";
+import { NationalCurriculumInsightsAnalyticsProvider } from "@/context/NationalCurriculumInsightsAnalytics/NationalCurriculumInsightsAnalyticsProvider";
+import { NationalCurriculumInsightsScrollMarker } from "@/context/NationalCurriculumInsightsAnalytics/NationalCurriculumInsightsScrollMarker";
+import {
+  insightsCtaSectionContext,
+  useNationalCurriculumInsightsAnalytics,
+} from "@/context/NationalCurriculumInsightsAnalytics/useNationalCurriculumInsightsAnalytics";
+import type {
+  CtaIdValueType,
+  SectionTypeValueType,
+} from "@/browser-lib/avo/Avo";
 import { nationalCurriculumInsightsKeyStageSlug } from "@/common-lib/cms-types/nationalCurriculumInsights";
 import {
   nationalCurriculumInsightsSubjectPhaseHref,
   nationalCurriculumInsightsSubjectPhaseKeyStageHref,
   nationalCurriculumInsightsTabHref,
+  nationalCurriculumInsightsRouteHref,
 } from "@/common-lib/urls/nationalCurriculumInsights";
 
 const assertNever = (value: never): never => {
@@ -46,7 +67,15 @@ type InsightTab = {
   label: string;
 };
 
-const ModuleView = ({
+const newsletterVariantByRoute = {
+  hub: "plain",
+  guidance: "plain",
+  subject: "subjectOverview",
+  subjectPhase: "highlighted",
+  subjectPhaseKeyStage: "highlighted",
+} as const;
+
+const ModuleViewContent = ({
   module,
   data,
 }: {
@@ -54,6 +83,8 @@ const ModuleView = ({
   data: NationalCurriculumInsightsRouteData;
 }) => {
   switch (module.__typename) {
+    case "NationalCurriculumInsightsHeaderSection":
+      return <NationalCurriculumInsightsHeader section={module} data={data} />;
     case "NationalCurriculumInsightsHeroSection":
       return <NationalCurriculumInsightsHero section={module} data={data} />;
     case "NationalCurriculumInsightsOverviewSection":
@@ -74,17 +105,94 @@ const ModuleView = ({
       return <InsightsTabs section={module} data={data} />;
     case "NationalCurriculumInsightsSubjectNavigationSection":
       return (
-        <NationalCurriculumInsightsSubjectNavigation
-          section={module}
-          data={data}
-        />
+        <div style={{ display: "none" }}>
+          <NationalCurriculumInsightsSubjectNavigation
+            section={module}
+            data={data}
+          />
+        </div>
+      );
+    case "NationalCurriculumInsightsSubjectLinksSection":
+      return (
+        <div style={{ display: "none" }}>
+          <NationalCurriculumInsightsSubjectLinks
+            section={module}
+            data={data}
+          />
+        </div>
       );
     case "NationalCurriculumInsightsNewsletterSection":
       return (
-        <NationalCurriculumInsightsNewsletter section={module} data={data} />
+        <NationalCurriculumInsightsNewsletter
+          section={module}
+          variant={newsletterVariantByRoute[data.route.kind]}
+        />
       );
     case "NationalCurriculumInsightsFaqSection":
-      return <NationalCurriculumInsightsFaq section={module} data={data} />;
+      return (
+        <div style={{ display: "none" }}>
+          <NationalCurriculumInsightsFaq section={module} data={data} />
+        </div>
+      );
+    case "NationalCurriculumInsightsChangesSection":
+      return <NationalCurriculumInsightsChanges section={module} />;
+    case "NationalCurriculumInsightsUnchangedSection":
+      return <NationalCurriculumInsightsUnchanged section={module} />;
+    case "NationalCurriculumInsightsChecklistSection":
+      return (
+        <NationalCurriculumInsightsChecklist
+          section={module}
+          variant={data.activeKeyStage ? "keyStage" : "phase"}
+        />
+      );
+    case "NationalCurriculumInsightsPreparationSection":
+      return (
+        <NationalCurriculumInsightsPreparation
+          section={module}
+          variant={data.activeKeyStage ? "keyStage" : "phase"}
+          headingMarker={
+            data.route.kind === "subjectPhaseKeyStage" ||
+            data.route.kind === "subjectPhase" ? (
+              <NationalCurriculumInsightsScrollMarker />
+            ) : null
+          }
+        />
+      );
+    case "NationalCurriculumInsightsConfidenceSection":
+      return <NationalCurriculumInsightsConfidence section={module} />;
+    case "NationalCurriculumInsightsArticleSection": {
+      const phase = data.subject?.tabs.find(
+        ({ kind }) => kind === data.activeTab,
+      )?.label;
+      const heading = [
+        data.activeKeyStage ?? phase,
+        data.subject?.title ?? data.page?.title,
+      ]
+        .filter(Boolean)
+        .join(" ");
+      // const hasDownload =
+      //   [...(data.page?.modules ?? []), ...(data.hub?.modules ?? [])].some(
+      //     ({ __typename }) =>
+      //       __typename === "NationalCurriculumInsightsDownloadSection",
+      //   ) && data.subjects.some(({ tabs }) => tabs.length > 0);
+      return (
+        <NationalCurriculumInsightsArticle
+          heading={heading}
+          hasDownload={false} //for now hardcode to false
+          sections={module.sections.map((section) => ({
+            id: `insights-${section.id}`,
+            label: section.navigationLabel ?? section.heading,
+            content: (
+              <ModuleView
+                module={section}
+                data={data}
+                sectionId={`insights-${section.id}`}
+              />
+            ),
+          }))}
+        />
+      );
+    }
     case "NationalCurriculumInsightsRichTextSection":
       return <NationalCurriculumInsightsRichText section={module} />;
     case "NationalCurriculumInsightsImageTextSection":
@@ -102,11 +210,73 @@ const ModuleView = ({
     case "NationalCurriculumInsightsDownloadSection":
       if (!data.subjects.some(({ tabs }) => tabs.length > 0)) return null;
       return (
-        <NationalCurriculumInsightsDownload section={module} data={data} />
+        <div style={{ display: "none" }}>
+          <NationalCurriculumInsightsDownload section={module} data={data} />
+        </div>
       );
     default:
       return assertNever(module);
   }
+};
+
+const sectionTypes: Record<
+  NationalCurriculumInsightsModule["__typename"],
+  SectionTypeValueType
+> = {
+  NationalCurriculumInsightsHeaderSection: "hero",
+  NationalCurriculumInsightsHeroSection: "hero",
+  NationalCurriculumInsightsOverviewSection: "overview",
+  NationalCurriculumInsightsPhaseCardsSection: "phase-cards",
+  NationalCurriculumInsightsKeyStageCardsSection: "key-stage-cards",
+  NationalCurriculumInsightsPhaseNavigationSection: "phase-tabs",
+  NationalCurriculumInsightsSubjectNavigationSection: "subject-phase-chips",
+  NationalCurriculumInsightsSubjectLinksSection: "subject-overview-links",
+  NationalCurriculumInsightsPromotionalHeadingSection: "promotional-heading",
+  NationalCurriculumInsightsTableSection: "table",
+  NationalCurriculumInsightsArticleSection: "article",
+  NationalCurriculumInsightsChecklistSection: "checklist",
+  NationalCurriculumInsightsChangesSection: "changes",
+  NationalCurriculumInsightsUnchangedSection: "unchanged",
+  NationalCurriculumInsightsPreparationSection: "preparation",
+  NationalCurriculumInsightsConfidenceSection: "confidence",
+  NationalCurriculumInsightsRichTextSection: "rich-text",
+  NationalCurriculumInsightsImageTextSection: "image-text",
+  NationalCurriculumInsightsGuidanceIntroSection: "guidance-introduction",
+  NationalCurriculumInsightsFaqSection: "faq",
+  NationalCurriculumInsightsNewsletterSection: "newsletter",
+  NationalCurriculumInsightsDownloadSection: "downloads",
+  NationalCurriculumInsightsVideoCardsSection: "guidance-conversations",
+  NationalCurriculumInsightsQuoteSection: "guidance-testimonial",
+};
+
+const ModuleView = ({
+  module,
+  data,
+  sectionId,
+}: {
+  module: NationalCurriculumInsightsModule;
+  data: NationalCurriculumInsightsRouteData;
+  sectionId?: string;
+}) => {
+  const sectionType = sectionTypes[module.__typename];
+  let defaultSectionId: string = sectionType;
+  if (module.__typename === "NationalCurriculumInsightsChecklistSection")
+    defaultSectionId = `${module.audience}-checklist`;
+  if (
+    module.__typename === "NationalCurriculumInsightsImageTextSection" &&
+    data.route.kind === "guidance"
+  )
+    defaultSectionId = "guidance-benefits";
+  const resolvedSectionId = sectionId ?? defaultSectionId;
+  const sectionContextValue = useMemo(
+    () => ({ sectionType, sectionId: resolvedSectionId }),
+    [sectionType, resolvedSectionId],
+  );
+  return (
+    <insightsCtaSectionContext.Provider value={sectionContextValue}>
+      <ModuleViewContent module={module} data={data} />
+    </insightsCtaSectionContext.Provider>
+  );
 };
 
 const ModuleList = ({
@@ -157,10 +327,19 @@ const PageModuleList = ({
   }
 
   const heroIndex = data.page.modules.findIndex(
-    ({ __typename }) => __typename === "NationalCurriculumInsightsHeroSection",
+    ({ __typename }) =>
+      __typename === "NationalCurriculumInsightsHeaderSection",
   );
   const hero = heroIndex >= 0 ? data.page.modules[heroIndex] : null;
   const modules = data.page.modules.filter((_, index) => index !== heroIndex);
+  const sharedDownload = data.hub?.modules.find(
+    ({ __typename }) =>
+      __typename === "NationalCurriculumInsightsDownloadSection",
+  );
+  const hasPageDownload = modules.some(
+    ({ __typename }) =>
+      __typename === "NationalCurriculumInsightsDownloadSection",
+  );
 
   return (
     <>
@@ -179,13 +358,18 @@ const PageModuleList = ({
           <OakP>{data.page.summary}</OakP>
         </OakBox>
       )}
-      {modules.map((module, index) => (
-        <ModuleView
-          key={`${module.__typename}-${index}`}
-          module={module}
-          data={data}
-        />
-      ))}
+      {modules.map((module, index) => {
+        return (
+          <ModuleView
+            key={`${module.__typename}-${index}`}
+            module={module}
+            data={data}
+          />
+        );
+      })}
+      {!hasPageDownload && sharedDownload ? (
+        <ModuleView module={sharedDownload} data={data} />
+      ) : null}
     </>
   );
 };
@@ -200,6 +384,8 @@ const InsightsTabs = ({
   >;
   data: NationalCurriculumInsightsRouteData;
 }) => {
+  const { trackCtaClicked, section: analyticsSection } =
+    useNationalCurriculumInsightsAnalytics();
   if (!data.subject || !data.activeTab) {
     return null;
   }
@@ -209,15 +395,15 @@ const InsightsTabs = ({
     ? null
     : data.subject.tabs.find(({ kind }) => kind === data.activeTab);
   let tabs: InsightTab[];
-  if (isSubjectOverview) {
+  if (isSubjectOverview || phaseTab?.page.keyStages.length === 0) {
     tabs = [
       {
-        active: true,
+        active: isSubjectOverview,
         href: nationalCurriculumInsightsTabHref(data.subject.slug, "overview"),
         label: `${data.subject.title} ${section.overviewLabel}`,
       },
       ...data.subject.tabs.map(({ kind }) => ({
-        active: false,
+        active: data.activeTab === kind,
         href: nationalCurriculumInsightsTabHref(data.subject!.slug, kind),
         label: `${data.subject!.title} ${
           kind === "primary" ? section.primaryLabel : section.secondaryLabel
@@ -256,18 +442,39 @@ const InsightsTabs = ({
   return (
     <OakBox
       $width="100%"
-      $maxWidth="100%"
+      $maxWidth="spacing-1280"
+      $boxSizing="border-box"
       $overflowX="auto"
       as="nav"
+      data-insights-module="phase-tabs"
       aria-label={`${data.subject.title} insights`}
       $mh="auto"
-      $ph={["spacing-16", "spacing-32"]}
+      $ph={["spacing-20", "spacing-0"]}
       $pv={["spacing-24", "spacing-64"]}
     >
       <OakTabs
         sizeVariant="default"
         colorVariant="black"
         activeTab={activeLabel}
+        onTabClick={(label) => {
+          const index = tabs.findIndex((tab) => tab.label === label);
+          let ctaId: CtaIdValueType = "key-stage-tab";
+          if (index === 0) ctaId = "overview-tab";
+          else if (isSubjectOverview || phaseTab?.page.keyStages.length === 0)
+            ctaId = "phase-tab";
+          trackCtaClicked({
+            sectionType: "phase-tabs",
+            sectionId: analyticsSection?.sectionId ?? "phase-tabs",
+            ctaAction: "navigate",
+
+            ctaId,
+            ctaText: label,
+            componentType:
+              ctaId === "key-stage-tab"
+                ? "keystage_keypad_button"
+                : "national_curriculum",
+          });
+        }}
         tabs={tabs.map(({ href, label }) => ({
           href,
           label,
@@ -278,7 +485,7 @@ const InsightsTabs = ({
   );
 };
 
-export const NationalCurriculumInsightsView = ({
+const NationalCurriculumInsightsContent = ({
   data,
 }: {
   data: NationalCurriculumInsightsRouteData;
@@ -317,5 +524,20 @@ export const NationalCurriculumInsightsView = ({
     <OakBox as="main" $color="text-primary">
       <PageModuleList data={data} />
     </OakBox>
+  );
+};
+
+export const NationalCurriculumInsightsView = ({
+  data,
+}: {
+  data: NationalCurriculumInsightsRouteData;
+}) => {
+  return (
+    <NationalCurriculumInsightsAnalyticsProvider
+      key={nationalCurriculumInsightsRouteHref(data.route)}
+      page={getAnalyticsPageProperties(data)}
+    >
+      <NationalCurriculumInsightsContent data={data} />
+    </NationalCurriculumInsightsAnalyticsProvider>
   );
 };
