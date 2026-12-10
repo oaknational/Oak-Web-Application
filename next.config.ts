@@ -437,9 +437,9 @@ export default async (phase: NextConfig["phase"]): Promise<NextConfig> => {
           destination: "/curriculum-change-explained/guidance",
           permanent: true,
         },
-        // Remove this temporary redirect when the Insights hub launches.
+        // Keep Insights pages hidden until launch, while allowing draft previews.
         {
-          source: "/curriculum-change-explained",
+          source: "/curriculum-change-explained/:path((?!guidance(?:/|$)).*)?",
           destination: "/curriculum-change-explained/guidance",
           permanent: false,
           has: [
@@ -448,6 +448,7 @@ export default async (phase: NextConfig["phase"]): Promise<NextConfig> => {
               value: String.raw`www\.thenational\.academy`,
             },
           ],
+          missing: [{ type: "cookie" as const, key: "__prerender_bypass" }],
         },
       ];
 
