@@ -55,6 +55,35 @@ describe("checkIfDownloadResourcesExist()", () => {
     expect(downloadResourcesExist).toEqual(data);
   });
 
+  it("should keep totalFileSize from the API response", async () => {
+    (global.fetch as jest.Mock).mockImplementationOnce(() =>
+      Promise.resolve({
+        json: () =>
+          Promise.resolve({
+            data: {
+              resources: [
+                [
+                  "presentation",
+                  { exists: true, errors: [], totalFileSize: "8 MB" },
+                ],
+              ],
+            },
+          }),
+        ok: true,
+      }),
+    );
+
+    const { resources } = await getLessonDownloadResourcesExistence({
+      lessonSlug: "lesson-slug",
+      resourceTypesString: "presentation",
+      isLegacyDownload: false,
+    });
+
+    expect(resources).toEqual([
+      ["presentation", { exists: true, errors: [], totalFileSize: "8 MB" }],
+    ]);
+  });
+
   it("should throw error if fetch throws", async () => {
     (global.fetch as jest.Mock).mockImplementationOnce(() =>
       Promise.reject("bad thing"),

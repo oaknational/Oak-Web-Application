@@ -103,4 +103,36 @@ describe("useLessonDownloadExistenceCheck", () => {
       expect(onComplete).toHaveBeenCalledWith(["worksheet-pdf"]);
     });
   });
+
+  test("it calls onFileSizesLoaded with the sizes of existing resources", async () => {
+    getDownloadResourcesExistenceMock.mockImplementationOnce(() => ({
+      resources: [
+        ["exit-quiz-answers", { exists: false, totalFileSize: "10 KB" }],
+        ["worksheet-pdf", { exists: true, totalFileSize: "836 KB" }],
+        ["presentation", { exists: true }],
+      ],
+    }));
+    const onFileSizesLoaded = jest.fn();
+
+    renderHook(() =>
+      useLessonDownloadExistenceCheck({
+        lessonSlug: "sampleLesson",
+        resourcesToCheck: [
+          "exit-quiz-answers",
+          "worksheet-pdf",
+          "presentation",
+        ],
+        additionalFilesIdsToCheck: null,
+        onComplete: jest.fn(),
+        onFileSizesLoaded,
+        isLegacyDownload: true,
+      }),
+    );
+
+    await waitFor(() => {
+      expect(onFileSizesLoaded).toHaveBeenCalledWith({
+        "worksheet-pdf": "836 KB",
+      });
+    });
+  });
 });
