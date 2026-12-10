@@ -6,6 +6,10 @@ import {
   lessonContentSchema,
   lessonBrowseDataSchema,
 } from "./pupilLesson.schema";
+import {
+  fetchPupilLessonSdkContent,
+  PupilLessonSdkContent,
+} from "./pupilLessonSdkContent";
 
 import errorReporter from "@/common-lib/error-reporter";
 import OakError from "@/errors/OakError";
@@ -20,9 +24,36 @@ import {
   Published_Mv_Synthetic_Unitvariant_Lessons_By_Year_12_0_0_Bool_Exp,
 } from "@/node-lib/curriculum-api-2023/generated/sdk";
 import { getIntersection } from "@/utils/getIntersection";
+import { getInternalCurriculumClient } from "@/node-lib/internal-curriculum-api/client";
+
+const reportError = errorReporter("curriculum-api-2023::pupilLesson");
+
+/**
+ * The lesson content the internal curriculum SDK serves, or null when the
+ * SDK is not configured, has no such lesson, or fails. Failures are
+ * reported, and the page falls back to curriculum-api-2023's content.
+ */
+const fetchSdkContent = async (
+  getCurriculumClient: typeof getInternalCurriculumClient,
+  lessonSlug: string,
+): Promise<PupilLessonSdkContent | null> => {
+  const client = getCurriculumClient();
+  if (!client) {
+    return null;
+  }
+  try {
+    return await fetchPupilLessonSdkContent(client, lessonSlug);
+  } catch (error) {
+    reportError(error, { severity: "warning", lessonSlug });
+    return null;
+  }
+};
 
 export const pupilLessonQuery =
-  (sdk: Sdk) =>
+  (
+    sdk: Sdk,
+    getCurriculumClient: typeof getInternalCurriculumClient = getInternalCurriculumClient,
+  ) =>
   async (args: {
     lessonSlug: string;
     unitSlug?: string;
@@ -49,10 +80,13 @@ export const pupilLessonQuery =
       browseDataWhere["is_legacy"] = { _eq: isLegacy };
     }
 
-    const res = await sdk.pupilLesson({
-      browseDataWhere,
-      lessonSlug,
-    });
+    const [res, sdkContent] = await Promise.all([
+      sdk.pupilLesson({
+        browseDataWhere,
+        lessonSlug,
+      }),
+      fetchSdkContent(getCurriculumClient, lessonSlug),
+    ]);
 
     if (res.browseData.length > 1 && unitSlug && programmeSlug) {
       const error = new OakError({
@@ -127,7 +161,11 @@ export const pupilLessonQuery =
 
     // We've already parsed this data with Zod so we can safely cast it to the correct type
     const browseData = keysToCamelCase(browseDataSnake) as LessonBrowseData;
-    const content = keysToCamelCase(contentSnake) as LessonContent;
+    const content = {
+      ...(keysToCamelCase(contentSnake) as LessonContent),
+      // Fields the internal curriculum SDK serves replace the old ones
+      ...sdkContent,
+    };
 
     return {
       browseData,
