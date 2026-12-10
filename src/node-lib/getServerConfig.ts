@@ -157,6 +157,23 @@ const envVars = satisfies<Record<string, EnvVar>>()({
     availableInBrowser: false,
     default: null,
   },
+  internalCurriculumApiUrl: {
+    value: process.env.INTERNAL_CURRICULUM_API_URL,
+    envName: "INTERNAL_CURRICULUM_API_URL",
+    required: false,
+    availableInBrowser: false,
+    default: "",
+    description:
+      "GraphQL endpoint of the internal curriculum API. When this and INTERNAL_CURRICULUM_API_KEY are set, pupil lessons read their content through @oaknational/internal-curriculum-sdk.",
+  },
+  internalCurriculumApiKey: {
+    value: process.env.INTERNAL_CURRICULUM_API_KEY,
+    envName: "INTERNAL_CURRICULUM_API_KEY",
+    required: false,
+    availableInBrowser: false,
+    default: "",
+    description: "API key for the internal curriculum API.",
+  },
   educatorApiUrl: {
     value: process.env.EDUCATOR_API_URL,
     envName: "EDUCATOR_API_URL",

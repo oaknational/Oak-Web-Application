@@ -112,6 +112,9 @@ importers:
       '@oaknational/google-classroom-addon':
         specifier: ^1.33.0
         version: 1.33.0(9ce571bd114acb12504f5d029f02bc9f)
+      '@oaknational/internal-curriculum-sdk':
+        specifier: 0.0.135-alpha
+        version: 0.0.135-alpha(drizzle-orm@0.45.4(@electric-sql/pglite@0.3.11)(@opentelemetry/api@1.9.1)(pg@8.16.3))(zod@4.3.6)
       '@oaknational/oak-components':
         specifier: ^3.33.0
         version: 3.33.0(@portabletext/react@4.0.3(react@18.3.1))(@tiptap/core@2.14.0(@tiptap/pm@2.14.0))(@tiptap/pm@2.14.0)(@types/react@18.2.79)(next-cloudinary@6.16.0(next@15.5.28(@babel/core@7.29.7)(@opentelemetry/api@1.9.1)(@playwright/test@1.61.1)(@types/node@22.19.17)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(sass@1.75.0))(react@18.3.1))(next@15.5.28(@babel/core@7.29.7)(@opentelemetry/api@1.9.1)(@playwright/test@1.61.1)(@types/node@22.19.17)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(sass@1.75.0))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-components@6.5.3(react-dom@18.3.1(react@18.3.1))(react@18.3.1))
@@ -3688,7 +3691,7 @@ packages:
 
   '@mux/mux-node@9.0.1':
     resolution: {integrity: sha512-+wSqwCkb3/RplJkhd35R44+Ov1pQTzXDJSCLF8yxBRodUL2uqG/ajCSix+miIiPNY+v/tx0rJ9+t6dxe2ZR/Dg==}
-    deprecated: '@mux/mux-node was renamed to @mux/ts. 15.5.0 is the final release under this name; install @mux/ts for all future releases. Migration guide: https://github.com/muxinc/mux-ts/blob/main/MIGRATION.md'
+    deprecated: '@mux/mux-node was renamed to @mux/ts and gets no further updates (15.5.1 only adds this notice to the README). Install @mux/ts. Migration guide: https://github.com/muxinc/mux-ts/blob/main/MIGRATION.md'
 
   '@mux/mux-player-react@3.10.2':
     resolution: {integrity: sha512-Grg9us93llxESHAPDxWZJKZiknTi0AtpqPLuyiqiLc7DYcJkgnUHG8pSHQ8i7A/gKC5tOhCyCoKm3p2Ei8vIrQ==}
@@ -3833,6 +3836,11 @@ packages:
       zod: '>=3.25.76'
       zustand: '>=5.0.9'
 
+  '@oaknational/internal-curriculum-sdk@0.0.135-alpha':
+    resolution: {integrity: sha512-20QQwYuX7CCzxj6U2dvT8o0ijGPC2SGYMrkmZrSNn/yPRwsFb6X/gVPUtLKAGZzJAR1zYInMo5yt8g9uJ35CRA==}
+    peerDependencies:
+      zod: ^4.3.6
+
   '@oaknational/oak-components@3.33.0':
     resolution: {integrity: sha512-p09YNPFEcIIP4wv8JOD4rlQGPH1g7Ft7bsHV6DporjEcrC3UgiLvYXRPssYMb3k7gUCML84vhO8yw4oknezS1Q==}
     engines: {node: '>=24.22.1 <25', pnpm: '>=11'}
@@ -3851,6 +3859,12 @@ packages:
       react: ^18 || ^19
       react-dom: ^18 || ^19
       zod: 4.x
+
+  '@oaknational/oak-curriculum-schema-v2@0.0.135-alpha':
+    resolution: {integrity: sha512-A1JXl3ptURHlrZLh9ZuMKeepuBjkUfD81Kcb/65Lwgw86/51xrVmM2cIOHsH7xNjg0iwKZKX2knJBz6KFsXVBg==}
+    peerDependencies:
+      drizzle-orm: '>=0.45.0'
+      zod: ^4.3.6
 
   '@oaknational/oak-curriculum-schema@2.14.1':
     resolution: {integrity: sha512-gxeYHwDLNSvGZpHXE7BgExqDl1x2qXsDtqI3G2iMaGGb2RMk1yVBsQKJHDYKVdRuV0ZoGoGfnuNDxG6p7pt8qQ==}
@@ -8807,6 +8821,107 @@ packages:
     resolution: {integrity: sha512-vyJTp8+mC+G+5dfgsY+r3ckxlz+QMX40VjPQsZc5gxVAxLmi64TBoVkP54A/pRAXMXsbu2GMMBrZPxNv23waMg==}
     engines: {node: '>=0.4.0'}
 
+  drizzle-orm@0.45.4:
+    resolution: {integrity: sha512-NiM1YZpJ2UxyeE67DpDDZ+Tsw4YLX3trSlkNT7Tm9eKoUNb1LvaAaQzXgYQsWs+AQ9TUmmwMmBOCXuqqxUWKKQ==}
+    peerDependencies:
+      '@aws-sdk/client-rds-data': '>=3'
+      '@cloudflare/workers-types': '>=4'
+      '@electric-sql/pglite': '>=0.2.0'
+      '@libsql/client': '>=0.10.0'
+      '@libsql/client-wasm': '>=0.10.0'
+      '@neondatabase/serverless': '>=0.10.0'
+      '@netlify/db': '>=0.4.0'
+      '@op-engineering/op-sqlite': '>=2'
+      '@opentelemetry/api': ^1.4.1
+      '@planetscale/database': '>=1.13'
+      '@prisma/client': '*'
+      '@tidbcloud/serverless': '*'
+      '@types/better-sqlite3': '*'
+      '@types/pg': '*'
+      '@types/sql.js': '*'
+      '@upstash/redis': '>=1.34.7'
+      '@vercel/postgres': '>=0.8.0'
+      '@xata.io/client': '*'
+      better-sqlite3: '>=7'
+      bun-types: '*'
+      expo-sqlite: '>=14.0.0'
+      gel: '>=2'
+      knex: '*'
+      kysely: '*'
+      mysql2: '>=2'
+      pg: '>=8'
+      postgres: '>=3'
+      prisma: '*'
+      sql.js: '>=1'
+      sqlite3: '>=5'
+    peerDependenciesMeta:
+      '@aws-sdk/client-rds-data':
+        optional: true
+      '@cloudflare/workers-types':
+        optional: true
+      '@electric-sql/pglite':
+        optional: true
+      '@libsql/client':
+        optional: true
+      '@libsql/client-wasm':
+        optional: true
+      '@neondatabase/serverless':
+        optional: true
+      '@netlify/db':
+        optional: true
+      '@op-engineering/op-sqlite':
+        optional: true
+      '@opentelemetry/api':
+        optional: true
+      '@planetscale/database':
+        optional: true
+      '@prisma/client':
+        optional: true
+      '@tidbcloud/serverless':
+        optional: true
+      '@types/better-sqlite3':
+        optional: true
+      '@types/pg':
+        optional: true
+      '@types/sql.js':
+        optional: true
+      '@upstash/redis':
+        optional: true
+      '@vercel/postgres':
+        optional: true
+      '@xata.io/client':
+        optional: true
+      better-sqlite3:
+        optional: true
+      bun-types:
+        optional: true
+      expo-sqlite:
+        optional: true
+      gel:
+        optional: true
+      knex:
+        optional: true
+      kysely:
+        optional: true
+      mysql2:
+        optional: true
+      pg:
+        optional: true
+      postgres:
+        optional: true
+      prisma:
+        optional: true
+      sql.js:
+        optional: true
+      sqlite3:
+        optional: true
+
+  drizzle-zod@0.8.3:
+    resolution: {integrity: sha512-66yVOuvGhKJnTdiqj1/Xaaz9/qzOdRJADpDa68enqS6g3t0kpNkwNYjUuaeXgZfO/UWuIM9HIhSlJ6C5ZraMww==}
+    peerDependencies:
+      drizzle-orm: '>=0.36.0'
+      zod: ^3.25.0 || ^4.0.0
+
   dset@3.1.4:
     resolution: {integrity: sha512-2QF/g9/zTaPDc3BjNcVTGoBbXBgYfMTTceLaYcFJ/W9kggFUkhxD/hMEeuLKbugyef9SqAx8cpgwlIP/jinUTA==}
     engines: {node: '>=4'}
@@ -9845,6 +9960,7 @@ packages:
   glob@13.0.6:
     resolution: {integrity: sha512-Wjlyrolmm8uDpm/ogGyXZXb1Z+Ca2B8NbJwqBVg0axK9GbBeoS7yGV6vjXnYdGm6X53iehEuxxbyiKp8QmN4Vw==}
     engines: {node: 18 || 20 || >=22}
+    deprecated: Old versions of glob are not supported, and contain widely publicized security vulnerabilities, which have been fixed in the current version. Please update. Support for old versions may be purchased (at exorbitant rates) by contacting i@izs.me
 
   glob@7.2.3:
     resolution: {integrity: sha512-nFR0zLpU2YCaRxwoCJvL6UvCH2JFyFVIvwTLsIf21AuHlMskA1hhTdk+LlYJtOlYt9v6dvszD2BGRqBL+iQK9Q==}
@@ -15660,6 +15776,12 @@ packages:
     peerDependencies:
       zod: ^4.3.6
 
+  zod-to-camel-case@0.9.0:
+    resolution: {integrity: sha512-Wyppmhbaz0ntBzD4fH+J9X58D3Ogw49eDTYyYemtEEDJRLxsSSR8K+WxTFlAzS2kHuBnNg1t/6QIcmznv0VIoA==}
+    engines: {node: '>=20.x', pnpm: '>=11'}
+    peerDependencies:
+      zod: ^4.3.6
+
   zod-to-json-schema@3.25.2:
     resolution: {integrity: sha512-O/PgfnpT1xKSDeQYSCfRI5Gy3hPf91mKVDuYLUHZJMiDFptvP41MSnWofm8dnCm0256ZNfZIM7DSzuSMAFnjHA==}
     peerDependencies:
@@ -19545,6 +19667,13 @@ snapshots:
       zod: 4.3.6
       zustand: 5.0.12(@types/react@18.2.79)(react@18.3.1)(use-sync-external-store@1.6.0(react@18.3.1))
 
+  '@oaknational/internal-curriculum-sdk@0.0.135-alpha(drizzle-orm@0.45.4(@electric-sql/pglite@0.3.11)(@opentelemetry/api@1.9.1)(pg@8.16.3))(zod@4.3.6)':
+    dependencies:
+      '@oaknational/oak-curriculum-schema-v2': 0.0.135-alpha(drizzle-orm@0.45.4(@electric-sql/pglite@0.3.11)(@opentelemetry/api@1.9.1)(pg@8.16.3))(zod@4.3.6)
+      zod: 4.3.6
+    transitivePeerDependencies:
+      - drizzle-orm
+
   '@oaknational/oak-components@3.33.0(@portabletext/react@4.0.3(react@18.3.1))(@tiptap/core@2.14.0(@tiptap/pm@2.14.0))(@tiptap/pm@2.14.0)(@types/react@18.2.79)(next-cloudinary@6.16.0(next@15.5.28(@babel/core@7.29.7)(@opentelemetry/api@1.9.1)(@playwright/test@1.61.1)(@types/node@22.19.17)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(sass@1.75.0))(react@18.3.1))(next@15.5.28(@babel/core@7.29.7)(@opentelemetry/api@1.9.1)(@playwright/test@1.61.1)(@types/node@22.19.17)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(sass@1.75.0))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(styled-components@6.5.3(react-dom@18.3.1(react@18.3.1))(react@18.3.1))':
     dependencies:
       '@dnd-kit/core': 6.3.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -19575,6 +19704,13 @@ snapshots:
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
       zod: 4.3.6
+
+  '@oaknational/oak-curriculum-schema-v2@0.0.135-alpha(drizzle-orm@0.45.4(@electric-sql/pglite@0.3.11)(@opentelemetry/api@1.9.1)(pg@8.16.3))(zod@4.3.6)':
+    dependencies:
+      drizzle-orm: 0.45.4(@electric-sql/pglite@0.3.11)(@opentelemetry/api@1.9.1)(pg@8.16.3)
+      drizzle-zod: 0.8.3(drizzle-orm@0.45.4(@electric-sql/pglite@0.3.11)(@opentelemetry/api@1.9.1)(pg@8.16.3))(zod@4.3.6)
+      zod: 4.3.6
+      zod-to-camel-case: 0.9.0(zod@4.3.6)
 
   '@oaknational/oak-curriculum-schema@2.14.1(zod@4.3.6)':
     dependencies:
@@ -25110,6 +25246,17 @@ snapshots:
   dreamopt@0.8.0:
     dependencies:
       wordwrap: 1.0.0
+
+  drizzle-orm@0.45.4(@electric-sql/pglite@0.3.11)(@opentelemetry/api@1.9.1)(pg@8.16.3):
+    optionalDependencies:
+      '@electric-sql/pglite': 0.3.11
+      '@opentelemetry/api': 1.9.1
+      pg: 8.16.3
+
+  drizzle-zod@0.8.3(drizzle-orm@0.45.4(@electric-sql/pglite@0.3.11)(@opentelemetry/api@1.9.1)(pg@8.16.3))(zod@4.3.6):
+    dependencies:
+      drizzle-orm: 0.45.4(@electric-sql/pglite@0.3.11)(@opentelemetry/api@1.9.1)(pg@8.16.3)
+      zod: 4.3.6
 
   dset@3.1.4: {}
 
@@ -33994,6 +34141,10 @@ snapshots:
       zod: 4.3.6
 
   zod-to-camel-case@0.7.0(zod@4.3.6):
+    dependencies:
+      zod: 4.3.6
+
+  zod-to-camel-case@0.9.0(zod@4.3.6):
     dependencies:
       zod: 4.3.6
 

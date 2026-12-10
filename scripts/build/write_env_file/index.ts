@@ -146,6 +146,9 @@ async function main() {
     CURRICULUM_API_AUTH_KEY_V2:
       process.env.CURRICULUM_API_AUTH_KEY_V2 ||
       secretsFromNetwork.CURRICULUM_API_AUTH_KEY_V2,
+    // Optional: pupil lesson content through the internal curriculum SDK
+    INTERNAL_CURRICULUM_API_URL: process.env.INTERNAL_CURRICULUM_API_URL,
+    INTERNAL_CURRICULUM_API_KEY: process.env.INTERNAL_CURRICULUM_API_KEY,
     NEXT_PUBLIC_VERCEL_API_URL:
       process.env.NEXT_PUBLIC_VERCEL_API_URL || oakConfig.oak.vercelApiUrl,
     NEXT_PUBLIC_DOWNLOAD_API_URL:
