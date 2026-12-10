@@ -27,7 +27,7 @@ export const pupilLessonSdkArgs = (lessonSlug: string) =>
       keywords: true,
     },
     include: {
-      video: {
+      lessonVideo: {
         select: {
           videoId: true,
           mainVideoMuxSecurePlaybackId: true,
@@ -113,11 +113,11 @@ export const toPupilLessonContent = (
         }))
       : null,
   supervisionLevel: strictestSupervisionLevel(lesson.contentGuidances),
-  videoId: lesson.video?.videoId ?? null,
-  videoMuxPlaybackId: lesson.video?.mainVideoMuxSecurePlaybackId ?? null,
+  videoId: lesson.lessonVideo?.videoId ?? null,
+  videoMuxPlaybackId: lesson.lessonVideo?.mainVideoMuxSecurePlaybackId ?? null,
   videoWithSignLanguageMuxPlaybackId:
-    lesson.video?.signLanguageVideoMuxSecurePlaybackId ?? null,
-  transcriptSentences: lesson.video?.videoCaptionsTranscript ?? [],
+    lesson.lessonVideo?.signLanguageVideoMuxSecurePlaybackId ?? null,
+  transcriptSentences: lesson.lessonVideo?.videoCaptionsTranscript ?? [],
   hasWorksheetAssetObject: lesson.documents.some(
     (document) => document.documentType === "worksheet",
   ),

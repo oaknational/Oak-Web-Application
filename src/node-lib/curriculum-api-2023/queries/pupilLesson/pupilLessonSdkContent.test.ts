@@ -37,10 +37,10 @@ describe("toPupilLessonContent()", () => {
     });
   });
 
-  test("maps the video edge to the old video columns", () => {
+  test("maps the lessonVideo edge to the old video columns", () => {
     const content = toPupilLessonContent(
       lessonFixture({
-        video: {
+        lessonVideo: {
           videoId: 7,
           mainVideoMuxSecurePlaybackId: "main-playback-id",
           signLanguageVideoMuxSecurePlaybackId: "bsl-playback-id",
@@ -58,7 +58,7 @@ describe("toPupilLessonContent()", () => {
   });
 
   test("leaves the video columns empty when the lesson has no video", () => {
-    const content = toPupilLessonContent(lessonFixture({ video: null }));
+    const content = toPupilLessonContent(lessonFixture({ lessonVideo: null }));
 
     expect(content).toMatchObject({
       videoId: null,
