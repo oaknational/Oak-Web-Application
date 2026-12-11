@@ -18,7 +18,7 @@ export const EDU_ROLES = [
   "Headteacher or principal",
   "Trust leader",
   "Teaching assistant or support staff",
-  "Trainee teacher",
+  "Trainee Teacher",
   "Not in a school",
   "Pupil",
   "Parent",

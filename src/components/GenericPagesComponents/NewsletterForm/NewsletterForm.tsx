@@ -49,7 +49,7 @@ const userTypeLabelMap: Record<EduRole, string> = {
   "Headteacher or principal": "Headteacher or principal",
   "Trust leader": "Trust leader",
   "Teaching assistant or support staff": "Teaching assistant or support staff",
-  "Trainee teacher": "Trainee Teacher",
+  "Trainee Teacher": "Trainee teacher",
   "Not in a school": "Not in a school",
   Pupil: "Pupil",
   Parent: "Parent",
