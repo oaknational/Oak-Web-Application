@@ -5212,21 +5212,63 @@ exports[`pages/about/get-involved.tsx renders 1`] = `
                               </option>
                               <option
                                 class="c154"
-                                value="Teacher"
+                                value="Classroom teacher"
                               >
-                                Teacher
+                                Classroom teacher
+                              </option>
+                              <option
+                                class="c154"
+                                value="Subject lead or head of department"
+                              >
+                                Subject lead or head of department
+                              </option>
+                              <option
+                                class="c154"
+                                value="Senior leader"
+                              >
+                                Senior leader
+                              </option>
+                              <option
+                                class="c154"
+                                value="Headteacher or principal"
+                              >
+                                Headteacher or principal
+                              </option>
+                              <option
+                                class="c154"
+                                value="Trust leader"
+                              >
+                                Trust leader
+                              </option>
+                              <option
+                                class="c154"
+                                value="Teaching assistant or support staff"
+                              >
+                                Teaching assistant or support staff
+                              </option>
+                              <option
+                                class="c154"
+                                value="Trainee Teacher"
+                              >
+                                Trainee teacher
+                              </option>
+                              <option
+                                class="c154"
+                                value="Not in a school"
+                              >
+                                Not in a school
+                              </option>
+                              <option
+                                class="c154"
+                                value="Pupil"
+                              >
+                                Pupil
                               </option>
                               <option
                                 class="c154"
                                 value="Parent"
                               >
                                 Parent
-                              </option>
-                              <option
-                                class="c154"
-                                value="Student"
-                              >
-                                Pupil
                               </option>
                               <option
                                 class="c154"

@@ -1437,21 +1437,63 @@ exports[`pages/about-us/case-studies/index.tsx renders content 1`] = `
                               </option>
                               <option
                                 class="sc-GEaMY iJzhNc"
-                                value="Teacher"
+                                value="Classroom teacher"
                               >
-                                Teacher
+                                Classroom teacher
+                              </option>
+                              <option
+                                class="sc-GEaMY iJzhNc"
+                                value="Subject lead or head of department"
+                              >
+                                Subject lead or head of department
+                              </option>
+                              <option
+                                class="sc-GEaMY iJzhNc"
+                                value="Senior leader"
+                              >
+                                Senior leader
+                              </option>
+                              <option
+                                class="sc-GEaMY iJzhNc"
+                                value="Headteacher or principal"
+                              >
+                                Headteacher or principal
+                              </option>
+                              <option
+                                class="sc-GEaMY iJzhNc"
+                                value="Trust leader"
+                              >
+                                Trust leader
+                              </option>
+                              <option
+                                class="sc-GEaMY iJzhNc"
+                                value="Teaching assistant or support staff"
+                              >
+                                Teaching assistant or support staff
+                              </option>
+                              <option
+                                class="sc-GEaMY iJzhNc"
+                                value="Trainee Teacher"
+                              >
+                                Trainee teacher
+                              </option>
+                              <option
+                                class="sc-GEaMY iJzhNc"
+                                value="Not in a school"
+                              >
+                                Not in a school
+                              </option>
+                              <option
+                                class="sc-GEaMY iJzhNc"
+                                value="Pupil"
+                              >
+                                Pupil
                               </option>
                               <option
                                 class="sc-GEaMY iJzhNc"
                                 value="Parent"
                               >
                                 Parent
-                              </option>
-                              <option
-                                class="sc-GEaMY iJzhNc"
-                                value="Student"
-                              >
-                                Pupil
                               </option>
                               <option
                                 class="sc-GEaMY iJzhNc"
