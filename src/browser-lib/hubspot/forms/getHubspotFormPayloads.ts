@@ -11,7 +11,6 @@ import {
 import { extractUrnAndSchool } from "@/components/TeacherComponents/helpers/downloadAndShareHelpers/getFormattedDetailsForTracking";
 import { oakSupportMap } from "@/components/TeacherViews/Onboarding/HowCanOakSupport/HowCanOakSupport.view";
 
-export const USER_ROLES = ["Teacher", "Parent", "Student", "Other"] as const;
 export const EDU_ROLES = [
   "Classroom teacher",
   "Subject lead or head of department",
@@ -19,12 +18,12 @@ export const EDU_ROLES = [
   "Headteacher or principal",
   "Trust leader",
   "Teaching assistant or support staff",
-  "Trainee teacher",
+  "Trainee Teacher",
   "Not in a school",
   "Pupil",
+  "Parent",
   "Other",
 ];
-export type UserRole = (typeof USER_ROLES)[number];
 export type EduRole = (typeof EDU_ROLES)[number];
 export type NewsletterHubspotFormData = {
   // when sending email to 'fallback' form
@@ -36,7 +35,6 @@ export type NewsletterHubspotFormData = {
    * allow "" for userRole as it's easier [than null/undefined] to use as a
    * form value. It is stripped out in getHubspotFormPayload.
    */
-  userRole: UserRole | "";
   eduRole?: EduRole;
 } & UtmParams;
 
@@ -62,7 +60,6 @@ export const getSnakeCaseData = (
     email: data.email,
     email_text_only: data.emailTextOnly,
     full_name: data.name,
-    user_type: data.userRole,
     oak_user_id: data.oakUserId,
     edu_user_role_type: data.eduRole,
     contact_school_name: "schoolName" in data ? data.schoolName : undefined,
