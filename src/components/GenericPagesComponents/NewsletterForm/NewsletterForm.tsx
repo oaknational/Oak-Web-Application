@@ -19,8 +19,8 @@ import OakError from "@/errors/OakError";
 import errorReporter from "@/common-lib/error-reporter";
 import { createEmailSchema } from "@/common-lib/forms/emailSchema";
 import {
-  USER_ROLES,
-  UserRole,
+  EDU_ROLES,
+  EduRole,
 } from "@/browser-lib/hubspot/forms/getHubspotFormPayloads";
 import { OakInputWithLabel } from "@/components/SharedComponents/OakInputWithLabel/OakInputWithLabel";
 
@@ -39,20 +39,27 @@ const schema = z.object({
     })
     .max(60, "Name must contain fewer than 60 characters"),
   email: emailSchema,
-  userRole: z.union([z.enum(USER_ROLES), z.literal("")]),
+  userRole: z.union([z.enum(EDU_ROLES), z.literal("")]),
 });
 
-const userTypeLabelMap: Record<UserRole, string> = {
-  Teacher: "Teacher",
+const userTypeLabelMap: Record<EduRole, string> = {
+  "Classroom teacher": "Classroom teacher",
+  "Subject lead or head of department": "Subject lead or head of department",
+  "Senior leader": "Senior leader",
+  "Headteacher or principal": "Headteacher or principal",
+  "Trust leader": "Trust leader",
+  "Teaching assistant or support staff": "Teaching assistant or support staff",
+  "Trainee teacher": "Trainee Teacher",
+  "Not in a school": "Not in a school",
+  Pupil: "Pupil",
   Parent: "Parent",
-  Student: "Pupil",
   Other: "Other",
 };
 /**
  * The form endpoint only allows specific case-sensitive values for user-type:
  * Teacher, Parent, Pupil, Other
  */
-const userTypeOptions = USER_ROLES.map((userRole) => ({
+const userTypeOptions = EDU_ROLES.map((userRole) => ({
   value: userRole,
   label: userTypeLabelMap[userRole],
 }));
