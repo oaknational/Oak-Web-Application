@@ -48,7 +48,7 @@ describe("TeachWithOakNewsletterForm", () => {
       screen.getByRole("textbox", { name: "Email (required)" }),
       "ada@example.com",
     );
-    await user.selectOptions(screen.getByRole("combobox"), "Student");
+    await user.selectOptions(screen.getByRole("combobox"), "Pupil");
     await user.click(
       screen.getByRole("button", { name: "Sign up to the newsletter" }),
     );
@@ -58,7 +58,7 @@ describe("TeachWithOakNewsletterForm", () => {
       {
         name: "Ada Lovelace",
         email: "ada@example.com",
-        userRole: "Student",
+        userRole: "Pupil",
       },
     ]);
   });
