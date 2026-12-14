@@ -5,6 +5,8 @@ import {
   OakCheckBox,
   OakHeading,
   OakBasicAccordion,
+  OakFieldset,
+  OakScreenReader,
 } from "@oaknational/oak-components";
 
 import {
@@ -59,37 +61,40 @@ const DropdownFilterSection = ({
       $borderRadius="border-radius-m2"
       $borderColor="border-neutral-lighter"
     >
-      <OakFlex $gap="spacing-16" $flexDirection="column" $pa="spacing-20">
-        {filters.map((filter) => (
-          <OakCheckBox
-            name={`${title.toLowerCase()}Filters`}
-            displayValue={
-              filterKey === "keyStages"
-                ? toSentenceCase(filter.title)
-                : filter.title
-            }
-            key={`search-filters-${title.toLowerCase()}-${filter.slug}`}
-            aria-label={`${filter.title} filter`}
-            id={`search-filters-${title.toLowerCase()}-${
-              filter.slug
-            }:mobile:${isMobileFilter}`}
-            value={`${title} filter`}
-            checked={filter.checked}
-            onChange={() => {
-              trackSeachModified({
-                checked: filter.checked,
-                filterType,
-                filterValue: filter.title,
-                searchFilterMatchType: "default",
-              });
-              updateSearchFilters({
-                filterSlug: filter.slug,
-                filterType: filterKey,
-              });
-            }}
-          />
-        ))}
-      </OakFlex>
+      <OakFieldset>
+        <OakScreenReader as="legend">{title}</OakScreenReader>
+        <OakFlex $gap="spacing-16" $flexDirection="column" $pa="spacing-20">
+          {filters.map((filter) => (
+            <OakCheckBox
+              name={`${title.toLowerCase()}Filters`}
+              displayValue={
+                filterKey === "keyStages"
+                  ? toSentenceCase(filter.title)
+                  : filter.title
+              }
+              key={`search-filters-${title.toLowerCase()}-${filter.slug}`}
+              aria-label={`${filter.title} filter`}
+              id={`search-filters-${title.toLowerCase()}-${
+                filter.slug
+              }:mobile:${isMobileFilter}`}
+              value={`${title} filter`}
+              checked={filter.checked}
+              onChange={() => {
+                trackSeachModified({
+                  checked: filter.checked,
+                  filterType,
+                  filterValue: filter.title,
+                  searchFilterMatchType: "default",
+                });
+                updateSearchFilters({
+                  filterSlug: filter.slug,
+                  filterType: filterKey,
+                });
+              }}
+            />
+          ))}
+        </OakFlex>
+      </OakFieldset>
     </OakBasicAccordion>
   );
 };
