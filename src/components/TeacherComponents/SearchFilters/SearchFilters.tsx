@@ -136,7 +136,7 @@ const SearchFilters: FC<SearchFiltersProps> = (props) => {
         isMobileFilter={isMobileFilter}
       />
       <DropdownFilterSection
-        title="Exam Boards"
+        title="Exam boards"
         filterKey="examBoards"
         filters={examBoardFilters}
         trackSeachModified={trackSearchModified}
