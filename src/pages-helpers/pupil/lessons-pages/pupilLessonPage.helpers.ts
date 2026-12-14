@@ -14,7 +14,7 @@ import {
   LessonContent,
 } from "@/node-lib/curriculum-api-2023/queries/pupilLesson/pupilLesson.schema";
 import { LessonShareVariant } from "@/pages-helpers/pupil";
-import type { PupilLessonSdkLesson } from "@/node-lib/curriculum-api-2023/queries/pupilLesson/pupilLessonSdkLesson";
+import type { PupilLessonSdkLesson } from "@/node-lib/internal-curriculum-api/pupilLesson";
 
 export const isAvailablePupilLessonSection = (
   section: LessonSection,
@@ -61,7 +61,7 @@ export const hydrateLessonContentResources = async ({
 export const buildPupilLessonPageProps = async ({
   browseData,
   lessonContent,
-  sdkLesson = null,
+  sdkLesson,
   backUrl,
   initialSection,
   pageType,
@@ -70,7 +70,7 @@ export const buildPupilLessonPageProps = async ({
 }: {
   browseData: LessonBrowseData;
   lessonContent: LessonContent;
-  sdkLesson?: PupilLessonSdkLesson | null;
+  sdkLesson: PupilLessonSdkLesson | null;
   backUrl: string;
   initialSection: LessonSection;
   pageType: PupilLessonPageType;

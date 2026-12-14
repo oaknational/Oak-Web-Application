@@ -15,7 +15,7 @@ import {
   PupilLessonPageType,
 } from "@/pages-helpers/pupil/lessons-pages/pupilLessonPage.types";
 import { invariant } from "@/utils/invariant";
-import type { PupilLessonSdkLesson } from "@/node-lib/curriculum-api-2023/queries/pupilLesson/pupilLessonSdkLesson";
+import { fetchPupilLessonSdkLesson } from "@/node-lib/internal-curriculum-api/pupilLesson";
 import { getLessonShareVariant } from "@/pages-helpers/pupil";
 
 export type PupilLessonPageURLParams = {
@@ -51,6 +51,12 @@ export const getProps = ({
         notFound: true,
       };
     }
+    // Starts alongside the old query below. It never throws: it is null when
+    // the SDK is not configured, has no such lesson, or fails. Preview pages
+    // don't read through the SDK.
+    const sdkLessonRequest =
+      page === "preview" ? null : fetchPupilLessonSdkLesson(lessonSlug);
+
     let res;
     try {
       res = await (() => {
@@ -105,15 +111,7 @@ export const getProps = ({
     }
 
     const { browseData, content } = res;
-    // Only pupilLessonQuery reads through the internal curriculum SDK so far
-    const sdkLesson: PupilLessonSdkLesson | null =
-      page === "preview"
-        ? null
-        : (
-            res as Awaited<
-              ReturnType<typeof curriculumApi2023.pupilLessonQuery>
-            >
-          ).sdkLesson;
+    const sdkLesson = await sdkLessonRequest;
 
     // 404 if the lesson does not contain the given section
     if (

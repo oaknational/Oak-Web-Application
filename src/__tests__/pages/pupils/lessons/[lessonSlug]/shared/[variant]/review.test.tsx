@@ -63,6 +63,7 @@ const renderPage = () =>
       browseData={lessonBrowseDataFixture({})}
       lessonContent={lessonContentFixture({ starterQuiz: [], exitQuiz: [] })}
       backUrl="/back"
+      sdkLesson={null}
       hasWorksheet={false}
       worksheetInfo={null}
       hasAdditionalFiles={false}

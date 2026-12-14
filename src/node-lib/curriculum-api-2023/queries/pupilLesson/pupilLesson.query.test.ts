@@ -1,26 +1,11 @@
-/**
- * @jest-environment node
- */
 import {
   syntheticUnitvariantLessonsFixture,
   lessonContentFixture,
 } from "@oaknational/oak-curriculum-schema";
-import { fixtures } from "@oaknational/internal-curriculum-sdk/fixtures";
-import type { CurriculumSdkClient } from "@oaknational/internal-curriculum-sdk";
 
 import { pupilLessonQuery } from "./pupilLesson.query";
-import { pupilLessonSdkArgs } from "./pupilLessonSdkLesson";
 
 import sdk from "@/node-lib/curriculum-api-2023/sdk";
-
-jest.mock("@/common-lib/error-reporter", () => ({
-  __esModule: true,
-  default:
-    () =>
-    (...args: unknown[]) =>
-      mockReportError(...args),
-}));
-const mockReportError = jest.fn();
 
 describe("pupilLesson()", () => {
   test("throws a not found error if no lesson is found", async () => {
@@ -129,69 +114,5 @@ describe("pupilLesson()", () => {
     expect(lesson.content.lessonTitle).toEqual(
       _lessonContentFixture.lesson_title,
     );
-  });
-
-  describe("with the internal curriculum SDK configured", () => {
-    const sdkWithLesson = {
-      ...sdk,
-      pupilLesson: jest.fn(() =>
-        Promise.resolve({
-          browseData: [syntheticUnitvariantLessonsFixture()],
-          content: [
-            lessonContentFixture({
-              overrides: { lesson_title: "Old title" },
-            }),
-          ],
-        }),
-      ),
-    };
-
-    const clientWith = (get: jest.Mock) => () =>
-      ({ lessons: { get, list: jest.fn() } }) as CurriculumSdkClient;
-
-    test("returns the SDK lesson in its own shape, next to the old content", async () => {
-      const sdkLesson = fixtures.lessons.get(pupilLessonSdkArgs("lesson-slug"));
-      const get = jest.fn().mockResolvedValue(sdkLesson);
-
-      const lesson = await pupilLessonQuery(
-        sdkWithLesson,
-        clientWith(get),
-      )({ lessonSlug: "lesson-slug" });
-
-      expect(get).toHaveBeenCalledWith(
-        expect.objectContaining({ key: { slug: "lesson-slug" } }),
-      );
-      expect(lesson.sdkLesson).toEqual(sdkLesson);
-      expect(lesson.content.lessonTitle).toBe("Old title");
-    });
-
-    test("has no SDK lesson when the SDK has no such lesson", async () => {
-      const get = jest.fn().mockResolvedValue(null);
-
-      const lesson = await pupilLessonQuery(
-        sdkWithLesson,
-        clientWith(get),
-      )({ lessonSlug: "lesson-slug" });
-
-      expect(lesson.sdkLesson).toBeNull();
-      expect(lesson.content.lessonTitle).toBe("Old title");
-    });
-
-    test("has no SDK lesson and reports the error when the SDK fails", async () => {
-      const error = new Error("SDK request failed");
-      const get = jest.fn().mockRejectedValue(error);
-
-      const lesson = await pupilLessonQuery(
-        sdkWithLesson,
-        clientWith(get),
-      )({ lessonSlug: "lesson-slug" });
-
-      expect(lesson.sdkLesson).toBeNull();
-      expect(lesson.content.lessonTitle).toBe("Old title");
-      expect(mockReportError).toHaveBeenCalledWith(error, {
-        severity: "warning",
-        lessonSlug: "lesson-slug",
-      });
-    });
   });
 });

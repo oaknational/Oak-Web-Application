@@ -44,6 +44,7 @@ describe("pages/pupils/beta/previews/lessons/[lessonSlug]/exit-quiz", () => {
           browseData={lessonBrowseDataFixture({})}
           lessonContent={lessonContentFixture({})}
           backUrl={null}
+          sdkLesson={null}
           hasWorksheet={false}
           worksheetInfo={null}
           hasAdditionalFiles={false}

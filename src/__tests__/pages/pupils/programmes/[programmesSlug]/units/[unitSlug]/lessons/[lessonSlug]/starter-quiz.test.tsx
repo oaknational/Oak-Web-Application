@@ -44,6 +44,7 @@ describe("pages/pupils/programmes/[programmeSlug]/units/[unitSlug]/lessons/[less
           browseData={lessonBrowseDataFixture({})}
           lessonContent={lessonContentFixture({})}
           backUrl={null}
+          sdkLesson={null}
           hasWorksheet={false}
           worksheetInfo={null}
           hasAdditionalFiles={false}

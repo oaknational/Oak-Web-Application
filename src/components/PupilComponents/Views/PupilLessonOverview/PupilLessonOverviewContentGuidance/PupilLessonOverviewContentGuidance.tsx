@@ -7,7 +7,7 @@ import {
 
 import { formatContentGuidanceText } from "../helpers/formatContentGuidanceText";
 
-import type { PupilLessonSdkContentGuidance } from "@/node-lib/curriculum-api-2023/queries/pupilLesson/pupilLessonSdkLesson";
+import type { PupilLessonSdkContentGuidance } from "@/node-lib/internal-curriculum-api/pupilLesson";
 
 export type PupilLessonOverviewContentGuidanceProps = {
   /** The lesson's content guidance, in the internal curriculum SDK's shape. */

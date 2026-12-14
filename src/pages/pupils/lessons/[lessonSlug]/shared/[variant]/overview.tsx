@@ -16,8 +16,8 @@ import {
   PupilLessonOverviewContentGuidanceModal,
   PupilLessonOverviewOutcomes,
   PupilLessonOverviewView,
-  legacyContentGuidances,
 } from "@/components/PupilComponents/Views/PupilLessonOverview";
+import { selectContentGuidances } from "@/pages-helpers/pupil/lessons-pages/contentGuidances";
 import { getIsLessonExpiring } from "@/components/PupilComponents/Views/ViewHelpers";
 import { usePupilOverviewExperience } from "@/components/PupilComponents/Views/Hooks";
 import {
@@ -74,9 +74,7 @@ const OverviewPageContent = ({
   } = browseData;
 
   const { lessonTitle, contentGuidance, supervisionLevel } = lessonContent;
-  // Read through the internal curriculum SDK when it has the lesson
-  const contentGuidances =
-    sdkLesson?.contentGuidances ?? legacyContentGuidances(lessonContent);
+  const contentGuidances = selectContentGuidances({ sdkLesson, lessonContent });
 
   const hideYearGroup = variant?.hideYearGroup ?? false;
   const showSharedActivitiesBanner =

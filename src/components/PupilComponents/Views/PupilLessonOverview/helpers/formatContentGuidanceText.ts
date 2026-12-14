@@ -1,4 +1,4 @@
-import type { PupilLessonSdkContentGuidance } from "@/node-lib/curriculum-api-2023/queries/pupilLesson/pupilLessonSdkLesson";
+import type { PupilLessonSdkContentGuidance } from "@/node-lib/internal-curriculum-api/pupilLesson";
 
 const withFullStop = (text: string) => (text.endsWith(".") ? text : `${text}.`);
 

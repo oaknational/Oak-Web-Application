@@ -1,8 +1,13 @@
 import type {
   CurriculumGetArgs,
   CurriculumGetResult,
-  CurriculumSdkClient,
 } from "@oaknational/internal-curriculum-sdk";
+
+import { getInternalCurriculumClient } from "./client";
+
+import errorReporter from "@/common-lib/error-reporter";
+
+const reportError = errorReporter("internal-curriculum-api::pupilLesson");
 
 /**
  * What the pupil lesson pages read through the internal curriculum SDK.
@@ -49,10 +54,23 @@ export type PupilLessonSdkContentGuidance = Pick<
 
 /**
  * Fetches the pupil lesson through the internal curriculum SDK.
- * Null when the lesson is not published there.
+ *
+ * Null when the SDK is not configured, has no such lesson, or fails.
+ * Failures are reported as warnings, and the pages fall back to
+ * curriculum-api-2023's content.
  */
-export const fetchPupilLessonSdkLesson = (
-  client: CurriculumSdkClient,
+export const fetchPupilLessonSdkLesson = async (
   lessonSlug: string,
-): Promise<PupilLessonSdkLesson | null> =>
-  client.lessons.get(pupilLessonSdkArgs(lessonSlug));
+  getClient: typeof getInternalCurriculumClient = getInternalCurriculumClient,
+): Promise<PupilLessonSdkLesson | null> => {
+  const client = getClient();
+  if (!client) {
+    return null;
+  }
+  try {
+    return await client.lessons.get(pupilLessonSdkArgs(lessonSlug));
+  } catch (error) {
+    reportError(error, { severity: "warning", lessonSlug });
+    return null;
+  }
+};

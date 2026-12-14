@@ -4,7 +4,7 @@ import {
   LessonBrowseData,
   LessonContent,
 } from "@/node-lib/curriculum-api-2023/queries/pupilLesson/pupilLesson.schema";
-import type { PupilLessonSdkLesson } from "@/node-lib/curriculum-api-2023/queries/pupilLesson/pupilLessonSdkLesson";
+import type { PupilLessonSdkLesson } from "@/node-lib/internal-curriculum-api/pupilLesson";
 import { LessonShareVariant } from "@/pages-helpers/pupil";
 
 export type WorksheetInfo = {
@@ -24,7 +24,7 @@ export type PupilLessonPageProps = {
    * moved to it read from here and fall back to `lessonContent` when it is
    * null (SDK not configured, lesson missing there, or preview pages).
    */
-  sdkLesson?: PupilLessonSdkLesson | null;
+  sdkLesson: PupilLessonSdkLesson | null;
   hasWorksheet: boolean;
   backUrl?: string | null;
   initialSection: LessonSection;

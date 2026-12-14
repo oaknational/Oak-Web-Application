@@ -6,10 +6,6 @@ import {
   lessonContentSchema,
   lessonBrowseDataSchema,
 } from "./pupilLesson.schema";
-import {
-  fetchPupilLessonSdkLesson,
-  PupilLessonSdkLesson,
-} from "./pupilLessonSdkLesson";
 
 import errorReporter from "@/common-lib/error-reporter";
 import OakError from "@/errors/OakError";
@@ -24,36 +20,9 @@ import {
   Published_Mv_Synthetic_Unitvariant_Lessons_By_Year_12_0_0_Bool_Exp,
 } from "@/node-lib/curriculum-api-2023/generated/sdk";
 import { getIntersection } from "@/utils/getIntersection";
-import { getInternalCurriculumClient } from "@/node-lib/internal-curriculum-api/client";
-
-const reportError = errorReporter("curriculum-api-2023::pupilLesson");
-
-/**
- * The lesson as the internal curriculum SDK serves it, or null when the SDK
- * is not configured, has no such lesson, or fails. Failures are reported,
- * and components fall back to curriculum-api-2023's content.
- */
-const fetchSdkLesson = async (
-  getCurriculumClient: typeof getInternalCurriculumClient,
-  lessonSlug: string,
-): Promise<PupilLessonSdkLesson | null> => {
-  const client = getCurriculumClient();
-  if (!client) {
-    return null;
-  }
-  try {
-    return await fetchPupilLessonSdkLesson(client, lessonSlug);
-  } catch (error) {
-    reportError(error, { severity: "warning", lessonSlug });
-    return null;
-  }
-};
 
 export const pupilLessonQuery =
-  (
-    sdk: Sdk,
-    getCurriculumClient: typeof getInternalCurriculumClient = getInternalCurriculumClient,
-  ) =>
+  (sdk: Sdk) =>
   async (args: {
     lessonSlug: string;
     unitSlug?: string;
@@ -62,12 +31,6 @@ export const pupilLessonQuery =
   }): Promise<{
     content: LessonContent;
     browseData: LessonBrowseData;
-    /**
-     * The lesson in the internal curriculum SDK's shape, read alongside
-     * `content` while components move over to it. Null when the SDK is not
-     * configured, has no such lesson, or fails.
-     */
-    sdkLesson: PupilLessonSdkLesson | null;
   }> => {
     const { lessonSlug, unitSlug, programmeSlug, isLegacy } = args;
 
@@ -86,13 +49,10 @@ export const pupilLessonQuery =
       browseDataWhere["is_legacy"] = { _eq: isLegacy };
     }
 
-    const [res, sdkLesson] = await Promise.all([
-      sdk.pupilLesson({
-        browseDataWhere,
-        lessonSlug,
-      }),
-      fetchSdkLesson(getCurriculumClient, lessonSlug),
-    ]);
+    const res = await sdk.pupilLesson({
+      browseDataWhere,
+      lessonSlug,
+    });
 
     if (res.browseData.length > 1 && unitSlug && programmeSlug) {
       const error = new OakError({
@@ -172,6 +132,5 @@ export const pupilLessonQuery =
     return {
       browseData,
       content,
-      sdkLesson,
     };
   };
