@@ -88,12 +88,12 @@ export const Default: Story = {
     ),
     contentGuidanceSlot: (
       <PupilLessonOverviewContentGuidance
-        supervisionLevel="Adult supervision recommended."
-        contentGuidance={[
+        contentGuidances={[
           {
-            contentguidanceLabel: "Depiction",
-            contentguidanceArea: "Violence",
-            contentguidanceDescription: "Contains references to conflict.",
+            position: 1,
+            contentGuidanceLabel: "Depiction",
+            supervisionLevelsTitle: "Adult supervision recommended.",
+            supervisionLevelsSupervisionLevelRating: 2,
           },
         ]}
       />

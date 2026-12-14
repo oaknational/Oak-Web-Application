@@ -6,11 +6,10 @@ import {
   lessonContentFixture,
 } from "@oaknational/oak-curriculum-schema";
 import { fixtures } from "@oaknational/internal-curriculum-sdk/fixtures";
-import { keysToCamelCase } from "zod-to-camel-case";
 import type { CurriculumSdkClient } from "@oaknational/internal-curriculum-sdk";
 
 import { pupilLessonQuery } from "./pupilLesson.query";
-import { pupilLessonSdkArgs } from "./pupilLessonSdkContent";
+import { pupilLessonSdkArgs } from "./pupilLessonSdkLesson";
 
 import sdk from "@/node-lib/curriculum-api-2023/sdk";
 
@@ -140,10 +139,7 @@ describe("pupilLesson()", () => {
           browseData: [syntheticUnitvariantLessonsFixture()],
           content: [
             lessonContentFixture({
-              overrides: {
-                lesson_title: "Old title",
-                pupil_lesson_outcome: "Old outcome",
-              },
+              overrides: { lesson_title: "Old title" },
             }),
           ],
         }),
@@ -153,13 +149,9 @@ describe("pupilLesson()", () => {
     const clientWith = (get: jest.Mock) => () =>
       ({ lessons: { get, list: jest.fn() } }) as CurriculumSdkClient;
 
-    test("takes the fields the SDK serves from the SDK", async () => {
-      const get = jest.fn().mockResolvedValue(
-        fixtures.lessons.get(pupilLessonSdkArgs("lesson-slug"), {
-          title: "New title",
-          pupilLessonOutcome: "New outcome",
-        }),
-      );
+    test("returns the SDK lesson in its own shape, next to the old content", async () => {
+      const sdkLesson = fixtures.lessons.get(pupilLessonSdkArgs("lesson-slug"));
+      const get = jest.fn().mockResolvedValue(sdkLesson);
 
       const lesson = await pupilLessonQuery(
         sdkWithLesson,
@@ -169,38 +161,11 @@ describe("pupilLesson()", () => {
       expect(get).toHaveBeenCalledWith(
         expect.objectContaining({ key: { slug: "lesson-slug" } }),
       );
-      expect(lesson.content.lessonTitle).toBe("New title");
-      expect(lesson.content.pupilLessonOutcome).toBe("New outcome");
+      expect(lesson.sdkLesson).toEqual(sdkLesson);
+      expect(lesson.content.lessonTitle).toBe("Old title");
     });
 
-    test("keeps the fields the SDK does not serve yet", async () => {
-      const oldContent = lessonContentFixture();
-      const get = jest
-        .fn()
-        .mockResolvedValue(
-          fixtures.lessons.get(pupilLessonSdkArgs("lesson-slug")),
-        );
-
-      const lesson = await pupilLessonQuery(
-        {
-          ...sdkWithLesson,
-          pupilLesson: jest.fn(() =>
-            Promise.resolve({
-              browseData: [syntheticUnitvariantLessonsFixture()],
-              content: [oldContent],
-            }),
-          ),
-        },
-        clientWith(get),
-      )({ lessonSlug: "lesson-slug" });
-
-      const oldContentCamel = keysToCamelCase(oldContent);
-      expect(lesson.content.starterQuiz).toEqual(oldContentCamel.starterQuiz);
-      expect(lesson.content.exitQuiz).toEqual(oldContentCamel.exitQuiz);
-      expect(lesson.content.videoTitle).toEqual(oldContent.video_title);
-    });
-
-    test("keeps the old content when the SDK has no such lesson", async () => {
+    test("has no SDK lesson when the SDK has no such lesson", async () => {
       const get = jest.fn().mockResolvedValue(null);
 
       const lesson = await pupilLessonQuery(
@@ -208,10 +173,11 @@ describe("pupilLesson()", () => {
         clientWith(get),
       )({ lessonSlug: "lesson-slug" });
 
+      expect(lesson.sdkLesson).toBeNull();
       expect(lesson.content.lessonTitle).toBe("Old title");
     });
 
-    test("keeps the old content and reports the error when the SDK fails", async () => {
+    test("has no SDK lesson and reports the error when the SDK fails", async () => {
       const error = new Error("SDK request failed");
       const get = jest.fn().mockRejectedValue(error);
 
@@ -220,6 +186,7 @@ describe("pupilLesson()", () => {
         clientWith(get),
       )({ lessonSlug: "lesson-slug" });
 
+      expect(lesson.sdkLesson).toBeNull();
       expect(lesson.content.lessonTitle).toBe("Old title");
       expect(mockReportError).toHaveBeenCalledWith(error, {
         severity: "warning",

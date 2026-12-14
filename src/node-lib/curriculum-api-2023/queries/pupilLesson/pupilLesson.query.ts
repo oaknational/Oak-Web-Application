@@ -7,9 +7,9 @@ import {
   lessonBrowseDataSchema,
 } from "./pupilLesson.schema";
 import {
-  fetchPupilLessonSdkContent,
-  PupilLessonSdkContent,
-} from "./pupilLessonSdkContent";
+  fetchPupilLessonSdkLesson,
+  PupilLessonSdkLesson,
+} from "./pupilLessonSdkLesson";
 
 import errorReporter from "@/common-lib/error-reporter";
 import OakError from "@/errors/OakError";
@@ -29,20 +29,20 @@ import { getInternalCurriculumClient } from "@/node-lib/internal-curriculum-api/
 const reportError = errorReporter("curriculum-api-2023::pupilLesson");
 
 /**
- * The lesson content the internal curriculum SDK serves, or null when the
- * SDK is not configured, has no such lesson, or fails. Failures are
- * reported, and the page falls back to curriculum-api-2023's content.
+ * The lesson as the internal curriculum SDK serves it, or null when the SDK
+ * is not configured, has no such lesson, or fails. Failures are reported,
+ * and components fall back to curriculum-api-2023's content.
  */
-const fetchSdkContent = async (
+const fetchSdkLesson = async (
   getCurriculumClient: typeof getInternalCurriculumClient,
   lessonSlug: string,
-): Promise<PupilLessonSdkContent | null> => {
+): Promise<PupilLessonSdkLesson | null> => {
   const client = getCurriculumClient();
   if (!client) {
     return null;
   }
   try {
-    return await fetchPupilLessonSdkContent(client, lessonSlug);
+    return await fetchPupilLessonSdkLesson(client, lessonSlug);
   } catch (error) {
     reportError(error, { severity: "warning", lessonSlug });
     return null;
@@ -62,6 +62,12 @@ export const pupilLessonQuery =
   }): Promise<{
     content: LessonContent;
     browseData: LessonBrowseData;
+    /**
+     * The lesson in the internal curriculum SDK's shape, read alongside
+     * `content` while components move over to it. Null when the SDK is not
+     * configured, has no such lesson, or fails.
+     */
+    sdkLesson: PupilLessonSdkLesson | null;
   }> => {
     const { lessonSlug, unitSlug, programmeSlug, isLegacy } = args;
 
@@ -80,12 +86,12 @@ export const pupilLessonQuery =
       browseDataWhere["is_legacy"] = { _eq: isLegacy };
     }
 
-    const [res, sdkContent] = await Promise.all([
+    const [res, sdkLesson] = await Promise.all([
       sdk.pupilLesson({
         browseDataWhere,
         lessonSlug,
       }),
-      fetchSdkContent(getCurriculumClient, lessonSlug),
+      fetchSdkLesson(getCurriculumClient, lessonSlug),
     ]);
 
     if (res.browseData.length > 1 && unitSlug && programmeSlug) {
@@ -161,14 +167,11 @@ export const pupilLessonQuery =
 
     // We've already parsed this data with Zod so we can safely cast it to the correct type
     const browseData = keysToCamelCase(browseDataSnake) as LessonBrowseData;
-    const content = {
-      ...(keysToCamelCase(contentSnake) as LessonContent),
-      // Fields the internal curriculum SDK serves replace the old ones
-      ...sdkContent,
-    };
+    const content = keysToCamelCase(contentSnake) as LessonContent;
 
     return {
       browseData,
       content,
+      sdkLesson,
     };
   };

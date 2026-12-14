@@ -2,24 +2,24 @@ import {
   OakFlex,
   OakHeading,
   OakIcon,
-  OakPupilContentGuidance,
   OakSpan,
 } from "@oaknational/oak-components";
 
 import { formatContentGuidanceText } from "../helpers/formatContentGuidanceText";
 
+import type { PupilLessonSdkContentGuidance } from "@/node-lib/curriculum-api-2023/queries/pupilLesson/pupilLessonSdkLesson";
+
 export type PupilLessonOverviewContentGuidanceProps = {
-  contentGuidance: OakPupilContentGuidance[];
-  supervisionLevel?: string | null;
+  /** The lesson's content guidance, in the internal curriculum SDK's shape. */
+  contentGuidances: PupilLessonSdkContentGuidance[];
   heading?: string;
 };
 
 export const PupilLessonOverviewContentGuidance = ({
-  contentGuidance,
-  supervisionLevel,
+  contentGuidances,
   heading = "Content guidance",
 }: PupilLessonOverviewContentGuidanceProps) => {
-  if (contentGuidance.length === 0) {
+  if (contentGuidances.length === 0) {
     return null;
   }
 
@@ -38,7 +38,7 @@ export const PupilLessonOverviewContentGuidance = ({
       </OakFlex>
 
       <OakSpan $font="body-1">
-        {formatContentGuidanceText({ contentGuidance, supervisionLevel })}
+        {formatContentGuidanceText(contentGuidances)}
       </OakSpan>
     </>
   );

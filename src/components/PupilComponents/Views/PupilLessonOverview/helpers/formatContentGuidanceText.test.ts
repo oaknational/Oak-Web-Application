@@ -1,37 +1,60 @@
-import { formatContentGuidanceText } from "./formatContentGuidanceText";
+import {
+  formatContentGuidanceText,
+  getStrictestSupervisionLevel,
+} from "./formatContentGuidanceText";
+
+const guidance = (
+  position: number,
+  contentGuidanceLabel: string,
+  supervisionLevelsTitle: string,
+  supervisionLevelsSupervisionLevelRating: number,
+) => ({
+  position,
+  contentGuidanceLabel,
+  supervisionLevelsTitle,
+  supervisionLevelsSupervisionLevelRating,
+});
 
 describe("formatContentGuidanceText", () => {
-  it("adds punctuation and appends supervision level", () => {
+  it("adds punctuation and appends the supervision level", () => {
     expect(
-      formatContentGuidanceText({
-        contentGuidance: [
-          {
-            contentguidanceLabel: "Threat",
-            contentguidanceDescription: null,
-            contentguidanceArea: null,
-          },
-          {
-            contentguidanceLabel: "Mild violence.",
-            contentguidanceDescription: null,
-            contentguidanceArea: null,
-          },
-        ],
-        supervisionLevel: "Adult supervision recommended",
-      }),
+      formatContentGuidanceText([
+        guidance(1, "Threat", "Adult supervision recommended", 2),
+        guidance(2, "Mild violence.", "Adult supervision recommended", 2),
+      ]),
     ).toBe("Threat. Mild violence. Adult supervision recommended.");
   });
 
-  it("omits the supervision level when it is not provided", () => {
+  it("lists the labels in position order", () => {
     expect(
-      formatContentGuidanceText({
-        contentGuidance: [
-          {
-            contentguidanceLabel: "Scenes of conflict",
-            contentguidanceDescription: null,
-            contentguidanceArea: null,
-          },
-        ],
-      }),
+      formatContentGuidanceText([
+        guidance(2, "Mild violence", "Adult supervision recommended", 2),
+        guidance(1, "Threat", "Adult supervision recommended", 2),
+      ]),
+    ).toBe("Threat. Mild violence. Adult supervision recommended.");
+  });
+
+  it("shows only the strictest supervision level", () => {
+    expect(
+      formatContentGuidanceText([
+        guidance(1, "Contains conflict", "Adult supervision recommended", 2),
+        guidance(2, "Uses equipment", "Adult supervision required", 3),
+        guidance(3, "Mentions feelings", "Adult support advised", 1),
+      ]),
+    ).toBe(
+      "Contains conflict. Uses equipment. Mentions feelings. Adult supervision required.",
+    );
+  });
+
+  it("omits the supervision level when there is none", () => {
+    expect(
+      formatContentGuidanceText([guidance(1, "Scenes of conflict", "", 0)]),
     ).toBe("Scenes of conflict.");
+  });
+});
+
+describe("getStrictestSupervisionLevel", () => {
+  it("is null without content guidance", () => {
+    expect(getStrictestSupervisionLevel([])).toBeNull();
   });
 });

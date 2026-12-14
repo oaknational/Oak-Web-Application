@@ -15,6 +15,7 @@ import {
   PupilLessonPageType,
 } from "@/pages-helpers/pupil/lessons-pages/pupilLessonPage.types";
 import { invariant } from "@/utils/invariant";
+import type { PupilLessonSdkLesson } from "@/node-lib/curriculum-api-2023/queries/pupilLesson/pupilLessonSdkLesson";
 import { getLessonShareVariant } from "@/pages-helpers/pupil";
 
 export type PupilLessonPageURLParams = {
@@ -104,6 +105,15 @@ export const getProps = ({
     }
 
     const { browseData, content } = res;
+    // Only pupilLessonQuery reads through the internal curriculum SDK so far
+    const sdkLesson: PupilLessonSdkLesson | null =
+      page === "preview"
+        ? null
+        : (
+            res as Awaited<
+              ReturnType<typeof curriculumApi2023.pupilLessonQuery>
+            >
+          ).sdkLesson;
 
     // 404 if the lesson does not contain the given section
     if (
@@ -130,6 +140,7 @@ export const getProps = ({
     const props = await buildPupilLessonPageProps({
       browseData,
       lessonContent: content,
+      sdkLesson,
       backUrl,
       initialSection: section,
       pageType: page,

@@ -79,6 +79,7 @@ const curriculumApi: Pick<
       browseData: lessonBrowseDataFixture({}),
       content: lessonContentFixture({}),
       additionalFiles: null,
+      sdkLesson: null,
     };
   }),
   pupilPreviewLessonQuery: jest.fn(async () => {

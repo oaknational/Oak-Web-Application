@@ -8,3 +8,4 @@ export * from "./PupilLessonOverviewSectionsNav/PupilLessonOverviewSectionsNav";
 export * from "./helpers/getProceedLabel";
 export * from "./helpers/getSectionProgress";
 export * from "./helpers/formatContentGuidanceText";
+export * from "./helpers/legacyContentGuidances";

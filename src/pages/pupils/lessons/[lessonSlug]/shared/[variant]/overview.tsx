@@ -16,6 +16,7 @@ import {
   PupilLessonOverviewContentGuidanceModal,
   PupilLessonOverviewOutcomes,
   PupilLessonOverviewView,
+  legacyContentGuidances,
 } from "@/components/PupilComponents/Views/PupilLessonOverview";
 import { getIsLessonExpiring } from "@/components/PupilComponents/Views/ViewHelpers";
 import { usePupilOverviewExperience } from "@/components/PupilComponents/Views/Hooks";
@@ -35,11 +36,12 @@ type OverviewPageURLParams = {
 const OverviewPageContent = ({
   browseData,
   lessonContent,
+  sdkLesson,
   backUrl,
   variant,
 }: Pick<
   PupilLessonPageProps,
-  "browseData" | "lessonContent" | "backUrl" | "variant"
+  "browseData" | "lessonContent" | "sdkLesson" | "backUrl" | "variant"
 >) => {
   const {
     isClassroomAssignment,
@@ -72,6 +74,9 @@ const OverviewPageContent = ({
   } = browseData;
 
   const { lessonTitle, contentGuidance, supervisionLevel } = lessonContent;
+  // Read through the internal curriculum SDK when it has the lesson
+  const contentGuidances =
+    sdkLesson?.contentGuidances ?? legacyContentGuidances(lessonContent);
 
   const hideYearGroup = variant?.hideYearGroup ?? false;
   const showSharedActivitiesBanner =
@@ -136,10 +141,9 @@ const OverviewPageContent = ({
           ) : undefined
         }
         contentGuidanceSlot={
-          contentGuidance && contentGuidance.length > 0 ? (
+          contentGuidances.length > 0 ? (
             <PupilLessonOverviewContentGuidance
-              contentGuidance={contentGuidance}
-              supervisionLevel={supervisionLevel}
+              contentGuidances={contentGuidances}
             />
           ) : undefined
         }
@@ -160,7 +164,7 @@ const OverviewPageContent = ({
 };
 
 const PupilLessonOverviewNewPage = (props: PupilLessonPageProps) => {
-  const { browseData, lessonContent, backUrl, variant } = props;
+  const { browseData, lessonContent, sdkLesson, backUrl, variant } = props;
 
   return (
     <PupilLayout
@@ -176,6 +180,7 @@ const PupilLessonOverviewNewPage = (props: PupilLessonPageProps) => {
       <OverviewPageContent
         browseData={browseData}
         lessonContent={lessonContent}
+        sdkLesson={sdkLesson}
         backUrl={backUrl}
         variant={variant}
       />
