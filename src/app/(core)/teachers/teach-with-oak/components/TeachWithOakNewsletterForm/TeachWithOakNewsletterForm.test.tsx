@@ -58,7 +58,7 @@ describe("TeachWithOakNewsletterForm", () => {
       {
         name: "Ada Lovelace",
         email: "ada@example.com",
-        userRole: "Pupil",
+        eduRole: "Pupil",
       },
     ]);
   });

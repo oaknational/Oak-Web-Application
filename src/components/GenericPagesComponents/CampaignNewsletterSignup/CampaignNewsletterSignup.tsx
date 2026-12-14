@@ -176,7 +176,6 @@ const CampaignNewsletterSignup: FC<CampaignNewsletterSignupProps> = ({
         await onHubspotSubmit({
           ...schoolData,
           email: data.email,
-          userRole: "",
           eduRole: data.eduRole ?? "",
           name: data.name,
         });

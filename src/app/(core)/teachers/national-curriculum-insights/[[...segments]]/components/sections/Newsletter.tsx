@@ -105,7 +105,6 @@ export const NationalCurriculumInsightsNewsletter = ({
       await submitNewsletter({
         name,
         email,
-        userRole: "",
         eduRole: insightsNewsletterRoleValue(role),
         schoolName: schoolNotListed ? "notListed" : schoolPickerInputValue,
       });

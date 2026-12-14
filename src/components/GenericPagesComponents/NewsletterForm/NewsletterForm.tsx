@@ -39,10 +39,10 @@ const schema = z.object({
     })
     .max(60, "Name must contain fewer than 60 characters"),
   email: emailSchema,
-  userRole: z.union([z.enum(EDU_ROLES), z.literal("")]),
+  eduRole: z.union([z.enum(EDU_ROLES), z.literal("")]),
 });
 
-const userTypeLabelMap: Record<EduRole, string> = {
+const eduRoleTypeLabelMap: Record<EduRole, string> = {
   "Classroom teacher": "Classroom teacher",
   "Subject lead or head of department": "Subject lead or head of department",
   "Senior leader": "Senior leader",
@@ -55,13 +55,10 @@ const userTypeLabelMap: Record<EduRole, string> = {
   Parent: "Parent",
   Other: "Other",
 };
-/**
- * The form endpoint only allows specific case-sensitive values for user-type:
- * Teacher, Parent, Pupil, Other
- */
-const userTypeOptions = EDU_ROLES.map((userRole) => ({
-  value: userRole,
-  label: userTypeLabelMap[userRole],
+
+const eduRoleTypeOptions = EDU_ROLES.map((eduRole) => ({
+  value: eduRole,
+  label: eduRoleTypeLabelMap[eduRole],
 }));
 
 type NewsletterFormValues = z.infer<typeof schema>;
@@ -90,7 +87,7 @@ const NewsletterForm: FC<NewsletterFormProps> = ({
     resolver: zodResolver(schema),
     mode: "onSubmit",
     reValidateMode: "onSubmit",
-    defaultValues: { name: "", email: "", userRole: "" },
+    defaultValues: { name: "", email: "", eduRole: "" },
   });
 
   return (
@@ -165,7 +162,7 @@ const NewsletterForm: FC<NewsletterFormProps> = ({
         )}
       />
       <Controller
-        name="userRole"
+        name="eduRole"
         control={control}
         render={({ field, fieldState }) => (
           <OakBox
@@ -175,7 +172,7 @@ const NewsletterForm: FC<NewsletterFormProps> = ({
           >
             <OakJauntyAngleLabel
               id={`${id}-role-label`}
-              htmlFor={`${id}-newsletter-signup-userrole`}
+              htmlFor={`${id}-newsletter-signup-edu-role`}
               as="label"
               label="Role"
               $color={fieldState.error ? "text-inverted" : "text-primary"}
@@ -190,7 +187,7 @@ const NewsletterForm: FC<NewsletterFormProps> = ({
               $borderRadius="border-radius-square"
             />
             <OakSelect
-              id={`${id}-newsletter-signup-userrole`}
+              id={`${id}-newsletter-signup-edu-role`}
               name={field.name}
               aria-labelledby={`${id}-role-label`}
               aria-describedby={
@@ -206,7 +203,7 @@ const NewsletterForm: FC<NewsletterFormProps> = ({
               <OakOption asDefault value="" disabled>
                 What describes you best?
               </OakOption>
-              {userTypeOptions.map((option) => (
+              {eduRoleTypeOptions.map((option) => (
                 <OakOption key={option.value} value={option.value}>
                   {option.label}
                 </OakOption>

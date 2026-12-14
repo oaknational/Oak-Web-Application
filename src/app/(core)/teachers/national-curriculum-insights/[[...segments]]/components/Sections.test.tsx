@@ -542,7 +542,6 @@ describe("National Curriculum Insights sections", () => {
       expect(submitNewsletter).toHaveBeenCalledWith({
         name: "Jamie Maxwell",
         email: "jamie@example.com",
-        userRole: "",
         eduRole: "Subject Specialist",
         schoolName: "Example Primary School, Westminster, AB1 1CD",
       });

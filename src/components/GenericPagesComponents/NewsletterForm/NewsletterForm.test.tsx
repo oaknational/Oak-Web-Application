@@ -31,7 +31,7 @@ describe("NewsletterForm", () => {
     // tab => dropdown select
     await user.tab();
     const roleSelect = document.getElementById(
-      "1-newsletter-signup-userrole",
+      "1-newsletter-signup-edu-role",
     ) as HTMLSelectElement;
     await user.selectOptions(roleSelect, "Trainee teacher");
 
@@ -44,7 +44,7 @@ describe("NewsletterForm", () => {
     expect(onSubmit).toHaveBeenCalledWith({
       name: "a name",
       email: "email@example.com",
-      userRole: "Trainee Teacher",
+      eduRole: "Trainee Teacher",
     });
   });
   test("role select has an accessible name", () => {
