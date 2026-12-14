@@ -122,6 +122,37 @@ export const getMediaClipCylesForDownload = ({
   };
 };
 
+const mediaClipCycleKeysByDownloadType = {
+  intro: "intro",
+  "cycle-1": "cycle1",
+  "cycle-2": "cycle2",
+  "cycle-3": "cycle3",
+  "cycle-4": "cycle4",
+} as const;
+
+/**
+ * Adds the clip count and total bytes to media clip downloads
+ */
+export const addMediaClipDownloadStats = <T extends { type: string }>(
+  downloads: T[],
+  mediaClips: MediaClipsRecordCamel | null,
+): (T & { size?: number; clipCount?: number })[] =>
+  downloads.map((download) => {
+    const cycleKey =
+      mediaClipCycleKeysByDownloadType[
+        download.type as keyof typeof mediaClipCycleKeysByDownloadType
+      ];
+    const clips = cycleKey ? mediaClips?.[cycleKey] : undefined;
+    if (!clips?.length) {
+      return download;
+    }
+    return {
+      ...download,
+      clipCount: clips.length,
+      size: clips.reduce((total, clip) => total + clip.mediaObject.bytes, 0),
+    };
+  });
+
 const getMp3MediaClips = (mediaClips: MediaClipsRecordCamel) => {
   return Object.entries(mediaClips).reduce((acc, [cycle, clips]) => {
     const mp3Clips = clips.filter((clip) => clip.mediaObject.format === "mp3");

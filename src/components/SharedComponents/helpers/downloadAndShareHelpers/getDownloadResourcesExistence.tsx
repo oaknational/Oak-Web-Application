@@ -31,7 +31,7 @@ export const lessonDataSchema = z.object({
             }),
           )
           .optional(),
-        fileSize: z.string().optional(),
+        totalFileSize: z.string().optional(),
         ext: z.string().optional(),
       }),
     ]),

@@ -26,7 +26,8 @@ const CustomSizing = styled("div")<{
 export type ResourceCardProps = Omit<CheckboxProps, "checked"> & {
   label: string;
   resourceType: DownloadResourceType;
-  subtitle: string;
+  description: string;
+  subheading?: string;
   subjectIcon?: string;
   isEditable?: boolean;
   useDownloadPageLayout: boolean;
@@ -41,7 +42,8 @@ const ResourceCard: FC<ResourceCardProps> = (props) => {
     id,
     name,
     label,
-    subtitle,
+    description,
+    subheading,
     onBlur,
     resourceType,
     subjectIcon,
@@ -75,7 +77,8 @@ const ResourceCard: FC<ResourceCardProps> = (props) => {
         onChange={onChange}
         onBlur={onBlur}
         isRadio={asRadio}
-        description={subtitle}
+        description={description}
+        subheading={subheading}
         isEditable={isEditable}
         iconName={iconName}
       />
