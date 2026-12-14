@@ -5189,7 +5189,7 @@ exports[`pages/about/get-involved.tsx renders 1`] = `
                         >
                           <label
                             class="c148"
-                            for="react-use-id-test-result-newsletter-signup-userrole"
+                            for="react-use-id-test-result-newsletter-signup-edu-role"
                             id="react-use-id-test-result-role-label"
                             style="top: -1.25rem;"
                           >
@@ -5200,8 +5200,8 @@ exports[`pages/about/get-involved.tsx renders 1`] = `
                           >
                             <select
                               class="c152"
-                              id="react-use-id-test-result-newsletter-signup-userrole"
-                              name="userRole"
+                              id="react-use-id-test-result-newsletter-signup-edu-role"
+                              name="eduRole"
                             >
                               <option
                                 class="c153"

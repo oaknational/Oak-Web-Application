@@ -1414,7 +1414,7 @@ exports[`pages/about-us/case-studies/index.tsx renders content 1`] = `
                         >
                           <label
                             class="sc-bdvwhi jMFyqC"
-                            for="react-use-id-test-result-newsletter-signup-userrole"
+                            for="react-use-id-test-result-newsletter-signup-edu-role"
                             id="react-use-id-test-result-role-label"
                             style="top: -1.25rem;"
                           >
@@ -1425,8 +1425,8 @@ exports[`pages/about-us/case-studies/index.tsx renders content 1`] = `
                           >
                             <select
                               class="sc-cZMPup deKtQP"
-                              id="react-use-id-test-result-newsletter-signup-userrole"
-                              name="userRole"
+                              id="react-use-id-test-result-newsletter-signup-edu-role"
+                              name="eduRole"
                             >
                               <option
                                 class="sc-GEaMY dwaoMa"
