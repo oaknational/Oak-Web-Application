@@ -34,13 +34,15 @@ describe("SearchFilters", () => {
     );
     const user = userEvent.setup();
 
-    const subjectFilters = screen.getByText("Subjects");
+    const subjectFilters = screen.getByRole("heading", { name: "Subjects" });
     await user.click(subjectFilters);
-    const keystageFilters = screen.getByText("Key stages");
+    const keystageFilters = screen.getByRole("heading", { name: "Key stages" });
     await user.click(keystageFilters);
-    const examboardFilters = screen.getByText("Exam Boards");
+    const examboardFilters = screen.getByRole("heading", {
+      name: "Exam boards",
+    });
     await user.click(examboardFilters);
-    const yearFilters = screen.getByText("Years");
+    const yearFilters = screen.getByRole("heading", { name: "Years" });
     await user.click(yearFilters);
 
     const searchFilters = getAllByRole("checkbox");
@@ -67,13 +69,15 @@ describe("SearchFilters", () => {
     );
     const user = userEvent.setup();
 
-    const subjectFilters = screen.getByText("Subjects");
+    const subjectFilters = screen.getByRole("heading", { name: "Subjects" });
     await user.click(subjectFilters);
-    const keystageFilters = screen.getByText("Key stages");
+    const keystageFilters = screen.getByRole("heading", { name: "Key stages" });
     await user.click(keystageFilters);
-    const examboardFilters = screen.getByText("Exam Boards");
+    const examboardFilters = screen.getByRole("heading", {
+      name: "Exam boards",
+    });
     await user.click(examboardFilters);
-    const yearFilters = screen.getByText("Years");
+    const yearFilters = screen.getByRole("heading", { name: "Years" });
     await user.click(yearFilters);
 
     const ks2Filter = getByRole("checkbox", {
@@ -124,13 +128,15 @@ describe("SearchFilters", () => {
     );
 
     const user = userEvent.setup();
-    const subjectFilters = screen.getByText("Subjects");
+    const subjectFilters = screen.getByRole("heading", { name: "Subjects" });
     await user.click(subjectFilters);
-    const keystageFilters = screen.getByText("Key stages");
+    const keystageFilters = screen.getByRole("heading", { name: "Key stages" });
     await user.click(keystageFilters);
-    const examboardFilters = screen.getByText("Exam Boards");
+    const examboardFilters = screen.getByRole("heading", {
+      name: "Exam boards",
+    });
     await user.click(examboardFilters);
-    const yearFilters = screen.getByText("Years");
+    const yearFilters = screen.getByRole("heading", { name: "Years" });
     await user.click(yearFilters);
 
     const ks2Filter = getByRole("checkbox", {
@@ -181,13 +187,15 @@ describe("SearchFilters", () => {
     );
 
     const user = userEvent.setup();
-    const subjectFilters = screen.getByText("Subjects");
+    const subjectFilters = screen.getByRole("heading", { name: "Subjects" });
     await user.click(subjectFilters);
-    const keystageFilters = screen.getByText("Key stages");
+    const keystageFilters = screen.getByRole("heading", { name: "Key stages" });
     await user.click(keystageFilters);
-    const examboardFilters = screen.getByText("Exam Boards");
+    const examboardFilters = screen.getByRole("heading", {
+      name: "Exam boards",
+    });
     await user.click(examboardFilters);
-    const yearFilters = screen.getByText("Years");
+    const yearFilters = screen.getByRole("heading", { name: "Years" });
     await user.click(yearFilters);
 
     const ks2Filter = getByRole("checkbox", {
@@ -239,13 +247,15 @@ describe("SearchFilters", () => {
     );
 
     const user = userEvent.setup();
-    const subjectFilters = screen.getByText("Subjects");
+    const subjectFilters = screen.getByRole("heading", { name: "Subjects" });
     await user.click(subjectFilters);
-    const keystageFilters = screen.getByText("Key stages");
+    const keystageFilters = screen.getByRole("heading", { name: "Key stages" });
     await user.click(keystageFilters);
-    const examboardFilters = screen.getByText("Exam Boards");
+    const examboardFilters = screen.getByRole("heading", {
+      name: "Exam boards",
+    });
     await user.click(examboardFilters);
-    const yearFilters = screen.getByText("Years");
+    const yearFilters = screen.getByRole("heading", { name: "Years" });
     await user.click(yearFilters);
 
     const ks2Filter = getByRole("checkbox", {
