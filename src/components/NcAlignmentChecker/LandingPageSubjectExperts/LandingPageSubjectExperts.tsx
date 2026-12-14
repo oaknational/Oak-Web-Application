@@ -33,7 +33,7 @@ export default function NcAlignmentCheckerLandingPageSubjectExperts({
     <NewGutterMaxWidth>
       <OakBox>
         <OakGrid $rg="spacing-32">
-          <OakGridArea $colSpan={[12, 12, 5]} $colStart={1}>
+          <OakGridArea $colSpan={[12, 10, 5]} $colStart={[1, 2, 1]}>
             <OakHeading tag="h3" $font={["heading-3", "heading-3"]}>
               {title}
             </OakHeading>
@@ -42,7 +42,7 @@ export default function NcAlignmentCheckerLandingPageSubjectExperts({
               value={bodyRaw}
             />
           </OakGridArea>
-          <OakGridArea $colSpan={[12, 12, 7]} $colStart={[1, 1, 7]}>
+          <OakGridArea $colSpan={[12, 10, 7]} $colStart={[1, 2, 7]}>
             <OakGrid
               $rg={"spacing-32"}
               $cg={"spacing-16"}

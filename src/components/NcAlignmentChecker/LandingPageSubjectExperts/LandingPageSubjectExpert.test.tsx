@@ -1,43 +1,20 @@
-import { render } from "@testing-library/react";
+import { basic } from "./LandingPageSubjectExpert.fixtures";
 
 import NcAlignmentCheckerLandingPageSubjectExperts from ".";
 
-it("displays title and all people", () => {
-  const { getByText, getAllByRole } = render(
-    <NcAlignmentCheckerLandingPageSubjectExperts
-      title="Test Title"
-      bodyRaw={[]}
-      people={[
-        { name: "Mary Jane", role: "Expert", id: "1" },
-        { name: "Luke Triton", role: "Advisor", id: "2" },
-      ]}
-    />,
-  );
-  expect(getByText("Test Title")).toBeInTheDocument();
-  expect(getByText("Mary Jane")).toBeInTheDocument();
-  expect(getByText("Luke Triton")).toBeInTheDocument();
-  expect(getAllByRole("listitem")).toHaveLength(2);
-});
+import renderWithTheme from "@/__tests__/__helpers__/renderWithTheme";
 
-it("renders snapshot with people", () => {
-  const { container } = render(
-    <NcAlignmentCheckerLandingPageSubjectExperts
-      title="Test Title"
-      bodyRaw={[]}
-      people={[{ name: "Luke Triton", role: "Expert", id: "2" }]}
-    />,
-  );
-  expect(container).toMatchSnapshot();
-});
+describe("NcAlignmentCheckerLandingPageSubjectExperts", () => {
+  it("renders correct data", () => {
+    const { baseElement, getByRole, getAllByRole, getByText } = renderWithTheme(
+      <NcAlignmentCheckerLandingPageSubjectExperts {...basic} />,
+    );
 
-it("renders title as h3 with correct text", () => {
-  const { getByRole } = render(
-    <NcAlignmentCheckerLandingPageSubjectExperts
-      title="Test Title"
-      bodyRaw={[]}
-      people={[{ name: "Mary Jane", role: "Expert", id: "1" }]}
-    />,
-  );
-  const heading = getByRole("heading", { level: 3 });
-  expect(heading).toHaveTextContent("Test Title");
+    expect(baseElement).toMatchSnapshot();
+    expect(getByRole("heading", { level: 3 })).toHaveTextContent(basic.title);
+    expect(getAllByRole("listitem")).toHaveLength(basic.people.length);
+    basic.people.forEach((person) => {
+      expect(getByText(person.name)).toBeInTheDocument();
+    });
+  });
 });
