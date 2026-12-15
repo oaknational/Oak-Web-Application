@@ -14,6 +14,7 @@ import OakError from "@/errors/OakError";
 import { Sdk } from "@/node-lib/curriculum-api-2023/sdk";
 import { applyGenericOverridesAndExceptions } from "@/node-lib/curriculum-api-2023/helpers/overridesAndExceptions";
 import {
+  addMediaClipDownloadStats,
   createLearningCycleVideosTitleMap,
   getMediaClipCylesForDownload,
   getValidMediaClips,
@@ -131,7 +132,10 @@ const lessonDownloadsQuery =
       mediaClips: mediaClipDownloads,
     };
 
-    const downloads = constructDownloadsArray(downloadsData, cycleTitleMap);
+    const downloads = addMediaClipDownloadStats(
+      constructDownloadsArray(downloadsData, cycleTitleMap),
+      mediaClips,
+    );
 
     // Copyright content pre-parsed
     const currentLesson = modifiedBrowseData.find(

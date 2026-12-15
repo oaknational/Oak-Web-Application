@@ -1,3 +1,40 @@
+# [1.1299.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1298.0...v1.1299.0) (2026-12-09)
+
+
+### Bug Fixes
+
+* read totalFileSize from downloads API check-files response ([4516830](https://github.com/oaknational/Oak-Web-Application/commit/45168302ebe99363a444aea0644c898f149747d2))
+
+
+### Features
+
+* show file sizes and clip counts on lesson download cards ([292ec1b](https://github.com/oaknational/Oak-Web-Application/commit/292ec1b3c52fde67d6a82cd4f49f0747c3498905))
+
+# [1.1298.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1297.0...v1.1298.0) (2026-12-09)
+
+
+### Bug Fixes
+
+* use generateBioTitle(...) and support multiline quotes ([574a4ed](https://github.com/oaknational/Oak-Web-Application/commit/574a4ed0d009791ee5023723f6b3cda9d64e5920))
+
+
+### Features
+
+* added quotes to nc-alignment landing page ([bb9988e](https://github.com/oaknational/Oak-Web-Application/commit/bb9988e41dcdec2a3cf0a6615cccb8585fa95689))
+* bump oak-components to v3.32.1 ([3558122](https://github.com/oaknational/Oak-Web-Application/commit/3558122c935335b7ce2308b6ae29e91410d7d402))
+
+# [1.1297.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1296.0...v1.1297.0) (2026-12-08)
+
+
+### Bug Fixes
+
+* open help link in new tab on download card ([43265a1](https://github.com/oaknational/Oak-Web-Application/commit/43265a17f92c5bcc3a075311a34fa7a37429b712))
+
+
+### Features
+
+* remove feature flag gates for audio download ([d69b3e7](https://github.com/oaknational/Oak-Web-Application/commit/d69b3e773b3a86e600baafb3c43f6dc5c435f24c))
+
 # [1.1296.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1295.0...v1.1296.0) (2026-12-07)
 
 
