@@ -3,6 +3,7 @@ import {
   OakP,
   OakFlex,
   OakSmallPrimaryInvertedButton,
+  OakBox,
 } from "@oaknational/oak-components";
 
 import VideoPlayer from "@/components/SharedComponents/VideoPlayer";
@@ -92,9 +93,8 @@ export const LessonOverviewVideo: FC<LessonOverviewVideoProps> = ({
           </OakP>
         )}
       </OakFlex>
-      {transcriptSentences &&
-        transcriptSentences.length > 0 &&
-        transcriptOn && (
+      {transcriptSentences && transcriptSentences.length > 0 && (
+        <OakBox hidden={!transcriptOn}>
           <TranscriptViewer
             transcriptSentences={
               Array.isArray(transcriptSentences)
@@ -102,7 +102,8 @@ export const LessonOverviewVideo: FC<LessonOverviewVideoProps> = ({
                 : [transcriptSentences]
             }
           />
-        )}
+        </OakBox>
+      )}
     </OakFlex>
   );
 };
