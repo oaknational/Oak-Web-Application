@@ -13,7 +13,7 @@ import { isFeatureFlagEnabledServer } from "@/utils/featureFlagChecks/server";
 import curriculumApi2023 from "@/node-lib/curriculum-api-2023";
 import CMSClient from "@/node-lib/cms";
 
-const PAGE_KEY = "subject-page-test7";
+const PAGE_KEY = "subject-page";
 
 const getCachedSubjectCms = cache(
   cacheData(
