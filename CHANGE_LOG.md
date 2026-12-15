@@ -1,3 +1,14 @@
+# [1.1301.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1300.0...v1.1301.0) (2026-12-15)
+
+
+### Features
+
+* add caching to search page query ([8ca15dd](https://github.com/oaknational/Oak-Web-Application/commit/8ca15ddb223c065cfded4050a74b5c039583db5e))
+* create search page schema to avoid circular dependencies ([3628aa2](https://github.com/oaknational/Oak-Web-Application/commit/3628aa2affd242244cc081fc8a9a576043d2eafe))
+* update sdk with search page query ([7f15bb1](https://github.com/oaknational/Oak-Web-Application/commit/7f15bb1b5f89f916ae605384bd13777ce185d73e))
+* update search page query to include same subjects as top nav ([cfcd922](https://github.com/oaknational/Oak-Web-Application/commit/cfcd922285c3cc0c7da17f6b9e9f319a73a2e8cc))
+* update search page query to include sorted subjects ([84f55eb](https://github.com/oaknational/Oak-Web-Application/commit/84f55ebdaf802613ba69e34e19c5fb5e844f27c4))
+
 # [1.1300.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1299.0...v1.1300.0) (2026-12-15)
 
 
