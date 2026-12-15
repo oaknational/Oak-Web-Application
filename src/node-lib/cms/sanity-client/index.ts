@@ -122,10 +122,7 @@ const getSanityClient = () => ({
   subjectPage: getSingleton(
     sanityGraphqlApi.subjectPage,
     subjectPageSchema,
-    (result) => {
-      console.log(result);
-      return result?.allSubjectPage?.[0];
-    },
+    (result) => result?.allSubjectPage?.[0],
   ),
   contactPage: getSingleton(
     sanityGraphqlApi.contactCorePage,
