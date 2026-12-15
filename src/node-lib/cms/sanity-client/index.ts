@@ -27,6 +27,7 @@ import {
   implementationGuidesSchema,
   joinResearchPanelPageSchema,
   ncAlignmentCheckerLandingPageSchema,
+  subjectPageSchema,
 } from "../../../common-lib/cms-types";
 import { webinarsListingPageSchema } from "../../../common-lib/cms-types/webinarsListingPage";
 import getProxiedSanityAssetUrl from "../../../common-lib/urls/getProxiedSanityAssetUrl";
@@ -117,6 +118,14 @@ const getSanityClient = () => ({
     sanityGraphqlApi.ncAlignmentCheckerLandingPage,
     ncAlignmentCheckerLandingPageSchema,
     (result) => result?.allNcAlignmentCheckerLandingPage?.[0],
+  ),
+  subjectPage: getSingleton(
+    sanityGraphqlApi.subjectPage,
+    subjectPageSchema,
+    (result) => {
+      console.log(result);
+      return result?.allSubjectPage?.[0];
+    },
   ),
   contactPage: getSingleton(
     sanityGraphqlApi.contactCorePage,
