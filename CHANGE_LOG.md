@@ -1,3 +1,22 @@
+## [1.1302.1](https://github.com/oaknational/Oak-Web-Application/compare/v1.1302.0...v1.1302.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* use get page props helper ([925a6a3](https://github.com/oaknational/Oak-Web-Application/commit/925a6a3ce5d7136a7b9e1972680b5cbd7f0c4b3f))
+
+# [1.1302.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1301.0...v1.1302.0) (2026-12-15)
+
+
+### Bug Fixes
+
+* update filesize to subheading ([335e6e9](https://github.com/oaknational/Oak-Web-Application/commit/335e6e976bbde438ecfdec2f54a20745de31f187))
+
+
+### Features
+
+* create subject experts component ([478c3d9](https://github.com/oaknational/Oak-Web-Application/commit/478c3d97f7543c35e423b685b5223627f1b1c160))
+
 # [1.1301.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1300.0...v1.1301.0) (2026-12-15)
 
 
