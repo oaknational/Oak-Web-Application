@@ -1,6 +1,6 @@
 import z from "zod";
 
-import { seoSchema , videoSchema, imageSchema } from "./base";
+import { seoSchema, videoSchema, imageSchema } from "./base";
 import { portableTextSchema } from "./portableText";
 
 export const subjectPageBlockTypeSchema = z.enum([
