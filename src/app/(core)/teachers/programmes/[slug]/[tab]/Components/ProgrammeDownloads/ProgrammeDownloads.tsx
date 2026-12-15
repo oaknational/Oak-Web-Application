@@ -377,7 +377,7 @@ export const ProgrammeDownloads = ({
                                       name="curriculum-download"
                                       title={download.label}
                                       checked={fieldValue.includes(download.id)}
-                                      fileSize={
+                                      subheading={
                                         fileSize
                                           ? formatBytes(fileSize.size)
                                           : "—"
@@ -437,7 +437,7 @@ export const ProgrammeDownloads = ({
                                         checked={fieldValue.includes(
                                           download.id,
                                         )}
-                                        fileSize={
+                                        subheading={
                                           fileSize
                                             ? formatBytes(fileSize)
                                             : undefined
