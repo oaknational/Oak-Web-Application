@@ -9,7 +9,11 @@ import {
   SubjectPage as CmsSubjectPage,
 } from "@/common-lib/cms-types/subjectPage";
 
-function StubComponent({ name, content }: { name: string; content: unknown }) {
+type StubComponentProps = {
+  name: string;
+  content: unknown;
+};
+function StubComponent({ name, content }: Readonly<StubComponentProps>) {
   return (
     <OakFlex
       $maxWidth={"spacing-1280"}
