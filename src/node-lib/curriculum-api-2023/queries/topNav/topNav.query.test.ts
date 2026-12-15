@@ -10,6 +10,7 @@ jest.mock("@/node-lib/curriculum-api-2023/sdk", () => {});
 
 jest.mock("@/node-lib/cache", () => ({
   cacheData: jest.fn((fn) => fn),
+  CURRICULUM_API_CACHE_TAG: "curriculum-api",
 }));
 
 const mockCacheData = jest.mocked(cacheData);
@@ -59,10 +60,11 @@ describe("TopNavQuery", () => {
       withCache: true,
     });
 
-    expect(mockCacheData).toHaveBeenCalledWith(mockTopNav, [
-      "curriculum-api",
-      "top-nav-query",
-    ]);
+    expect(mockCacheData).toHaveBeenCalledWith(
+      mockTopNav,
+      ["curriculum-api", "top-nav-query"],
+      { tags: ["top-nav-query", "curriculum-api"] },
+    );
     expect(mockCachedTopNav).toHaveBeenCalled();
     expect(mockTopNav).not.toHaveBeenCalled();
     expect(res.teachers?.primary.keystages.children).toHaveLength(3);
