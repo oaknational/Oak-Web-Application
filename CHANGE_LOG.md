@@ -1,3 +1,43 @@
+# [1.1302.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1301.0...v1.1302.0) (2026-12-15)
+
+
+### Bug Fixes
+
+* update filesize to subheading ([335e6e9](https://github.com/oaknational/Oak-Web-Application/commit/335e6e976bbde438ecfdec2f54a20745de31f187))
+
+
+### Features
+
+* create subject experts component ([478c3d9](https://github.com/oaknational/Oak-Web-Application/commit/478c3d97f7543c35e423b685b5223627f1b1c160))
+
+# [1.1301.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1300.0...v1.1301.0) (2026-12-15)
+
+
+### Features
+
+* add caching to search page query ([8ca15dd](https://github.com/oaknational/Oak-Web-Application/commit/8ca15ddb223c065cfded4050a74b5c039583db5e))
+* create search page schema to avoid circular dependencies ([3628aa2](https://github.com/oaknational/Oak-Web-Application/commit/3628aa2affd242244cc081fc8a9a576043d2eafe))
+* update sdk with search page query ([7f15bb1](https://github.com/oaknational/Oak-Web-Application/commit/7f15bb1b5f89f916ae605384bd13777ce185d73e))
+* update search page query to include same subjects as top nav ([cfcd922](https://github.com/oaknational/Oak-Web-Application/commit/cfcd922285c3cc0c7da17f6b9e9f319a73a2e8cc))
+* update search page query to include sorted subjects ([84f55eb](https://github.com/oaknational/Oak-Web-Application/commit/84f55ebdaf802613ba69e34e19c5fb5e844f27c4))
+
+# [1.1300.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1299.0...v1.1300.0) (2026-12-15)
+
+
+### Bug Fixes
+
+* only make keystage filters sentence case ([b663484](https://github.com/oaknational/Oak-Web-Application/commit/b66348477ca48f906e32af1b348808f53a6b5b31))
+* reinstate fieldsets for filter groups ([092b22a](https://github.com/oaknational/Oak-Web-Application/commit/092b22aa206102aba1f6b25d640b3577e2d1dd11))
+* sentence casing ([275d2b1](https://github.com/oaknational/Oak-Web-Application/commit/275d2b15c69cda3fc91ff0d86344fda503a2b181))
+
+
+### Features
+
+* add filters heading in mobile view ([be5edd8](https://github.com/oaknational/Oak-Web-Application/commit/be5edd88f721e3e63c7419cd9b4d3cdd9ba10002))
+* don't hide filters when no results ([a024967](https://github.com/oaknational/Oak-Web-Application/commit/a0249677e60b14e44e8fc6ad98728bff6eab1f3f))
+* make accordion ids unique for mobile ([4f58f1d](https://github.com/oaknational/Oak-Web-Application/commit/4f58f1d7884df3ce9b5f71d1335eeeea13b999f9))
+* update search filters to use accordions ([ce19c3c](https://github.com/oaknational/Oak-Web-Application/commit/ce19c3c31d0120118a58e9e9091df4cca73df661))
+
 # [1.1299.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1298.0...v1.1299.0) (2026-12-09)
 
 
