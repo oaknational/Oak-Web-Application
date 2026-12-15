@@ -1,3 +1,17 @@
+# [1.1306.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1305.1...v1.1306.0) (2026-12-15)
+
+
+### Bug Fixes
+
+* removed debug logging ([543772e](https://github.com/oaknational/Oak-Web-Application/commit/543772eab1c65abb2dc9c1ca3882a56cd67f1174))
+* reverted page key from cache busted version ([c14e66e](https://github.com/oaknational/Oak-Web-Application/commit/c14e66e263df6a501cfbcfa3d85c52d90a8b9144))
+* type fix StubComponentProps as Readonly<...> ([7a85a11](https://github.com/oaknational/Oak-Web-Application/commit/7a85a1169f43e0265c28d5600de904449997ca50))
+
+
+### Features
+
+* added stub subject page data into page ([6bbb3d9](https://github.com/oaknational/Oak-Web-Application/commit/6bbb3d91431883fd21082608960f7c94d39b4471))
+
 ## [1.1305.1](https://github.com/oaknational/Oak-Web-Application/compare/v1.1305.0...v1.1305.1) (2026-12-15)
 
 
