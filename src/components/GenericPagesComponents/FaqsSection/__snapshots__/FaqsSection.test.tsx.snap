@@ -73,7 +73,7 @@ exports[`FaqsSection it renders correct data 1`] = `
                       class="sc-bdvwhi hoEmrg"
                     >
                       <p
-                        class="sc-fKVoIy sc-82983132-0 fGUYFF WxNyd"
+                        class="sc-fKVoIy sc-e21fddd5-0 fGUYFF heFjM"
                       >
                         Answer 1
                       </p>
@@ -152,7 +152,7 @@ exports[`FaqsSection it renders correct data 1`] = `
                       class="sc-bdvwhi hoEmrg"
                     >
                       <p
-                        class="sc-fKVoIy sc-82983132-0 fGUYFF WxNyd"
+                        class="sc-fKVoIy sc-e21fddd5-0 fGUYFF heFjM"
                       >
                         Answer 2
                       </p>
@@ -231,7 +231,7 @@ exports[`FaqsSection it renders correct data 1`] = `
                       class="sc-bdvwhi hoEmrg"
                     >
                       <p
-                        class="sc-fKVoIy sc-82983132-0 fGUYFF WxNyd"
+                        class="sc-fKVoIy sc-e21fddd5-0 fGUYFF heFjM"
                       >
                         Answer 3
                       </p>
