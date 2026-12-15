@@ -1,3 +1,15 @@
+# [1.1305.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1304.0...v1.1305.0) (2026-12-15)
+
+
+### Bug Fixes
+
+* change colour on roles and add roles field to story ([cbfc50c](https://github.com/oaknational/Oak-Web-Application/commit/cbfc50c6ec92d8020f168628aa6e81a74b2ebb6c))
+
+
+### Features
+
+* empty ([6ff8678](https://github.com/oaknational/Oak-Web-Application/commit/6ff8678816e0f1fca257398866bb4ed51d4658fc))
+
 # [1.1304.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1303.0...v1.1304.0) (2026-12-15)
 
 

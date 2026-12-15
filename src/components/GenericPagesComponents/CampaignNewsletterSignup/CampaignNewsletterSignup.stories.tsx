@@ -12,5 +12,7 @@ type Story = StoryObj<typeof Component>;
 
 export const Default: Story = {
   render: (args) => <Component {...args} />,
-  args: {},
+  args: {
+    enableRole: true,
+  },
 };
