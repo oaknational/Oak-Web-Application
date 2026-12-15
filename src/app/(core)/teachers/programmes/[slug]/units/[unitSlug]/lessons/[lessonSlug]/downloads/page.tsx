@@ -1,7 +1,8 @@
 import { Metadata } from "next";
-import { cache } from "react";
 
 import { Breadcrumbs } from "../../Components/Breadcrumbs/Breadcrumbs";
+
+import { getCachedLessonDownloadsData } from "./getCachedLessonDownloadsData";
 
 import { getOpenGraphMetadata, getTwitterMetadata } from "@/app/metadata";
 import { LessonDownloads } from "@/components/TeacherViews/LessonDownloads.view";
@@ -10,8 +11,6 @@ import withPageErrorHandling, {
 } from "@/hocs/withPageErrorHandling";
 import { resolveOakHref } from "@/common-lib/urls";
 import { getTeacherSubjectPhaseSlug } from "@/utils/curriculum/slugs";
-import { cacheData } from "@/node-lib/cache";
-import curriculumApi2023 from "@/node-lib/curriculum-api-2023";
 import { TeacherBrowseAnalyticsStoreProvider } from "@/context/TeacherBrowseAnalytics/TeacherBrowseAnalyticsProvider";
 import { getProgrammeStateForLesson } from "@/context/TeacherBrowseAnalytics/utils/getProgrammeState";
 
@@ -22,19 +21,6 @@ type LessonDownloadsPageParams = {
 };
 
 export const dynamic = "force-static";
-
-export const getCachedLessonDownloadsData = cache(
-  cacheData(
-    async (programmeSlug: string, unitSlug: string, lessonSlug: string) => {
-      return curriculumApi2023.lessonDownloads({
-        programmeSlug,
-        unitSlug,
-        lessonSlug,
-      });
-    },
-    ["lesson-downloads"],
-  ),
-);
 
 export async function generateMetadata(
   props: AppPageProps<LessonDownloadsPageParams>,

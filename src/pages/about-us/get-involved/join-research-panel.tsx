@@ -1,4 +1,4 @@
-import { GetStaticProps, NextPage } from "next";
+import { GetStaticProps, GetStaticPropsResult, NextPage } from "next";
 import {
   OakFlex,
   OakHeading,
@@ -29,6 +29,7 @@ import { BlogsPreview } from "@/components/GenericPagesComponents/BlogsPreview/B
 import { serializeDate } from "@/utils/serializeDate";
 import { NewGutterMaxWidth } from "@/components/GenericPagesComponents/NewGutterMaxWidth";
 import { getLinkHref } from "@/utils/portableText/resolveInternalHref";
+import getPageProps from "@/node-lib/getPageProps";
 
 const pageComponents: {
   [K in JoinResearchPanelPageBlockType]: (
@@ -126,28 +127,35 @@ export const AboutUsJoinResearchPanel: NextPage<
 export const getStaticProps: GetStaticProps<
   AboutUsJoinResearchPanelPageProps
 > = async (context) => {
-  const isPreviewMode = context.preview === true;
+  return getPageProps({
+    page: "about-join-research-panel::getStaticProps",
+    context,
+    getProps: async () => {
+      const isPreviewMode = context.preview === true;
 
-  const pageData = await CMSClient.joinResearchPanelPage({
-    previewMode: isPreviewMode,
-    blogCategorySlug: "research-and-insights",
-  });
+      const pageData = await CMSClient.joinResearchPanelPage({
+        previewMode: isPreviewMode,
+        blogCategorySlug: "research-and-insights",
+      });
 
-  if (!pageData) {
-    return { notFound: true };
-  }
+      if (!pageData) {
+        return { notFound: true };
+      }
 
-  const topNav = await curriculumApi2023.topNav();
+      const topNav = await curriculumApi2023.topNav();
 
-  return {
-    props: {
-      pageData: {
-        ...pageData,
-        blogs: pageData.blogs.map((blog) => serializeDate(blog)),
-      },
-      topNav,
+      const results: GetStaticPropsResult<AboutUsJoinResearchPanelPageProps> = {
+        props: {
+          pageData: {
+            ...pageData,
+            blogs: pageData.blogs.map((blog) => serializeDate(blog)),
+          },
+          topNav,
+        },
+      };
+      return results;
     },
-  };
+  });
 };
 
 export default AboutUsJoinResearchPanel;
