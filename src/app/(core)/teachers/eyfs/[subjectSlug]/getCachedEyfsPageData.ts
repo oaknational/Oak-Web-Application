@@ -7,11 +7,7 @@ const PAGE_KEY = "eyfs-page";
 export const getCachedEyfsPageData = cache(
   cacheData(
     async (subjectSlug: string) => {
-      const res = await curriculumApi2023.eyfsPage({ subjectSlug });
-      return {
-        ...res,
-        subjectTitle: "Financial education", // TODO: remove this before merging
-      };
+      return curriculumApi2023.eyfsPage({ subjectSlug });
     },
     [PAGE_KEY],
     {
