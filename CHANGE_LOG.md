@@ -1,3 +1,25 @@
+# [1.1304.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1303.0...v1.1304.0) (2026-12-15)
+
+
+### Bug Fixes
+
+* adjust hubspot form tests ([53864b7](https://github.com/oaknational/Oak-Web-Application/commit/53864b7b1c9a71e7b7143d80aa63174e8c71b091))
+* snaps ([bf2c8bb](https://github.com/oaknational/Oak-Web-Application/commit/bf2c8bbf88d7cc8494731ecadbc64ac48356b1fc))
+* snaps ([428c65a](https://github.com/oaknational/Oak-Web-Application/commit/428c65a188c9f530d3857621c1e7aa368bed5998))
+* switch capitals on hubspot vs mapper ([5fc4de3](https://github.com/oaknational/Oak-Web-Application/commit/5fc4de3673e4550554ea5c9c87dbeecf0d318e0a))
+* tests ([c76c383](https://github.com/oaknational/Oak-Web-Application/commit/c76c3836420a685aa5a1af8e7bc3025d93738ac6))
+* tests ([a5e2c89](https://github.com/oaknational/Oak-Web-Application/commit/a5e2c89212f6d2de647f5ea2a2dc74f4b6f2ab1a))
+* type checks ([48ebe87](https://github.com/oaknational/Oak-Web-Application/commit/48ebe87ac35bd661d44d2f344fd2928fa3391ee5))
+* update newsletter form tests to account for trainee teacher ([99d3860](https://github.com/oaknational/Oak-Web-Application/commit/99d386031dc8145f9dc7993b06b35b5b4272ddc3))
+* update userRole to eduRole across the board ([7e0c25c](https://github.com/oaknational/Oak-Web-Application/commit/7e0c25cc9ffa07b3a7ce6244136b1667922458bb))
+
+
+### Features
+
+* add new roles to homepage/about us newsletter only ([b7937b2](https://github.com/oaknational/Oak-Web-Application/commit/b7937b2c1c6df15b33b6730b18d46e945ad14519))
+* bump oc ([06b08f8](https://github.com/oaknational/Oak-Web-Application/commit/06b08f8648c608db926d7303f593f6761af7cfe4))
+* empty ([e27ff95](https://github.com/oaknational/Oak-Web-Application/commit/e27ff9533364dd412de5dfb655dcb4918654d0d5))
+
 # [1.1303.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1302.1...v1.1303.0) (2026-12-15)
 
 
