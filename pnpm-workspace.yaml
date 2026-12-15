@@ -1,9 +1,11 @@
 minimumReleaseAge: 10080
 minimumReleaseAgeExclude:
   - "@oaknational/google-classroom-addon"
+  - "@oaknational/internal-curriculum-sdk"
   - "@oaknational/oak-components"
   - "@oaknational/oak-consent-client"
   - "@oaknational/oak-curriculum-schema"
+  - "@oaknational/oak-curriculum-schema-v2"
 engineStrict: true
 allowBuilds:
   "@clerk/shared": true

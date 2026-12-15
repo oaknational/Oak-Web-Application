@@ -7,6 +7,7 @@ import {
   PupilLessonOverviewOutcomes,
   PupilLessonOverviewView,
 } from "@/components/PupilComponents/Views/PupilLessonOverview";
+import { selectContentGuidances } from "@/pages-helpers/pupil/lessons-pages/contentGuidances";
 import { getIsLessonExpiring } from "@/components/PupilComponents/Views/ViewHelpers";
 import { usePupilOverviewExperience } from "@/components/PupilComponents/Views/Hooks";
 import {
@@ -20,8 +21,12 @@ import { PupilRedirectedOverlay } from "@/components/PupilComponents/PupilRedire
 const OverviewContent = ({
   browseData,
   lessonContent,
+  sdkLesson,
   backUrl,
-}: Pick<PupilLessonPageProps, "browseData" | "lessonContent" | "backUrl">) => {
+}: Pick<
+  PupilLessonPageProps,
+  "browseData" | "lessonContent" | "sdkLesson" | "backUrl"
+>) => {
   const {
     isClassroomAssignment,
     classroomAssignmentChecked,
@@ -53,6 +58,7 @@ const OverviewContent = ({
   } = browseData;
 
   const { lessonTitle, contentGuidance, supervisionLevel } = lessonContent;
+  const contentGuidances = selectContentGuidances({ sdkLesson, lessonContent });
 
   return (
     <>
@@ -104,10 +110,9 @@ const OverviewContent = ({
           ) : undefined
         }
         contentGuidanceSlot={
-          contentGuidance && contentGuidance.length > 0 ? (
+          contentGuidances.length > 0 ? (
             <PupilLessonOverviewContentGuidance
-              contentGuidance={contentGuidance}
-              supervisionLevel={supervisionLevel}
+              contentGuidances={contentGuidances}
             />
           ) : undefined
         }
@@ -132,7 +137,7 @@ const OverviewContent = ({
  * routes.
  */
 const OverviewPageContent = (props: PupilLessonPageProps) => {
-  const { browseData, lessonContent, backUrl, variant } = props;
+  const { browseData, lessonContent, sdkLesson, backUrl, variant } = props;
 
   return (
     <PupilLayout
@@ -148,6 +153,7 @@ const OverviewPageContent = (props: PupilLessonPageProps) => {
       <OverviewContent
         browseData={browseData}
         lessonContent={lessonContent}
+        sdkLesson={sdkLesson}
         backUrl={backUrl}
       />
     </PupilLayout>

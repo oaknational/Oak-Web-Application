@@ -13,17 +13,18 @@ type Story = StoryObj<typeof meta>;
 export const Default: Story = {
   args: {
     heading: "Content guidance",
-    supervisionLevel: "Adult supervision recommended.",
-    contentGuidance: [
+    contentGuidances: [
       {
-        contentguidanceLabel: "Depiction",
-        contentguidanceArea: "Violence",
-        contentguidanceDescription: "Contains references to conflict.",
+        position: 1,
+        contentGuidanceLabel: "Depiction",
+        supervisionLevelsTitle: "Adult supervision recommended.",
+        supervisionLevelsSupervisionLevelRating: 2,
       },
       {
-        contentguidanceLabel: "Themes",
-        contentguidanceArea: "Loss",
-        contentguidanceDescription: "Discusses bereavement in context.",
+        position: 2,
+        contentGuidanceLabel: "Themes",
+        supervisionLevelsTitle: "Adult support advised.",
+        supervisionLevelsSupervisionLevelRating: 1,
       },
     ],
   },
@@ -31,6 +32,6 @@ export const Default: Story = {
 
 export const Empty: Story = {
   args: {
-    contentGuidance: [],
+    contentGuidances: [],
   },
 };

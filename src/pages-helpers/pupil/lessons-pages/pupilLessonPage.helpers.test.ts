@@ -105,6 +105,7 @@ describe("pupilLessonPage.helpers", () => {
       const props = await buildPupilLessonPageProps({
         browseData,
         lessonContent,
+        sdkLesson: null,
         backUrl: "/back",
         initialSection: "overview",
         pageType: "canonical",

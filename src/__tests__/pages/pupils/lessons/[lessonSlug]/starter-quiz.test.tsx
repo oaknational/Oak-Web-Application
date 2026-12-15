@@ -44,6 +44,7 @@ describe("pages/pupils/lessons/[lessonSlug]/starter-quiz", () => {
           browseData={lessonBrowseDataFixture({})}
           lessonContent={lessonContentFixture({})}
           backUrl={null}
+          sdkLesson={null}
           hasWorksheet={false}
           worksheetInfo={null}
           hasAdditionalFiles={false}

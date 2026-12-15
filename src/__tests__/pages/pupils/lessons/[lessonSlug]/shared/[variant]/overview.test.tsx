@@ -111,6 +111,7 @@ const renderPage = (
       browseData={lessonBrowseDataFixture({})}
       lessonContent={lessonContentFixture({})}
       backUrl={"backUrl" in overrides ? (overrides.backUrl ?? null) : "/back"}
+      sdkLesson={null}
       hasWorksheet={false}
       worksheetInfo={null}
       hasAdditionalFiles={false}

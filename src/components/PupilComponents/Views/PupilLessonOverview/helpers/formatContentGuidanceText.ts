@@ -1,26 +1,41 @@
-import { OakPupilContentGuidance } from "@oaknational/oak-components";
+import type { PupilLessonSdkContentGuidance } from "@/node-lib/internal-curriculum-api/pupilLesson";
 
-export const formatContentGuidanceText = ({
-  contentGuidance,
-  supervisionLevel,
-}: {
-  contentGuidance: OakPupilContentGuidance[];
-  supervisionLevel?: string | null;
-}) => {
-  const guidanceText = contentGuidance
-    .map((item) => item.contentguidanceLabel)
+const withFullStop = (text: string) => (text.endsWith(".") ? text : `${text}.`);
+
+/**
+ * The supervision level shown for the whole lesson. Each guidance item has
+ * its own level, so take the strictest (highest rating).
+ */
+export const getStrictestSupervisionLevel = (
+  contentGuidances: PupilLessonSdkContentGuidance[],
+): string | null =>
+  contentGuidances.reduce<PupilLessonSdkContentGuidance | undefined>(
+    (strictest, guidance) =>
+      !strictest ||
+      guidance.supervisionLevelsSupervisionLevelRating >
+        strictest.supervisionLevelsSupervisionLevelRating
+        ? guidance
+        : strictest,
+    undefined,
+  )?.supervisionLevelsTitle || null;
+
+/**
+ * The guidance labels in display order, followed by the strictest
+ * supervision level, e.g. "Threat. Mild violence. Adult supervision
+ * recommended."
+ */
+export const formatContentGuidanceText = (
+  contentGuidances: PupilLessonSdkContentGuidance[],
+) => {
+  const labels = [...contentGuidances]
+    .sort((a, b) => a.position - b.position)
+    .map((guidance) => guidance.contentGuidanceLabel)
     .filter(Boolean)
-    .map((label) => {
-      const hasFullStop = label?.endsWith(".");
-      return hasFullStop ? `${label} ` : `${label}. `;
-    })
-    .join("");
+    .map(withFullStop);
+  const supervisionLevel = getStrictestSupervisionLevel(contentGuidances);
 
-  if (!supervisionLevel) {
-    return guidanceText.trim();
-  }
-
-  const hasFullStop = supervisionLevel.endsWith(".");
-  const withFullStop = hasFullStop ? supervisionLevel : `${supervisionLevel}.`;
-  return `${guidanceText}${withFullStop}`;
+  return [
+    ...labels,
+    ...(supervisionLevel ? [withFullStop(supervisionLevel)] : []),
+  ].join(" ");
 };

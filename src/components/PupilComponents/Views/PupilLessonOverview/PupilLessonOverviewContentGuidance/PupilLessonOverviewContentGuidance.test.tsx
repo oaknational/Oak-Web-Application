@@ -9,14 +9,14 @@ describe("PupilLessonOverviewContentGuidance", () => {
     render(
       <PupilLessonOverviewContentGuidance
         heading="Guidance"
-        contentGuidance={[
+        contentGuidances={[
           {
-            contentguidanceLabel: "Scenes of conflict",
-            contentguidanceDescription: null,
-            contentguidanceArea: null,
+            position: 1,
+            contentGuidanceLabel: "Scenes of conflict",
+            supervisionLevelsTitle: "Adult supervision recommended",
+            supervisionLevelsSupervisionLevelRating: 2,
           },
         ]}
-        supervisionLevel="Adult supervision recommended"
       />,
     );
 
@@ -28,7 +28,7 @@ describe("PupilLessonOverviewContentGuidance", () => {
 
   it("does not render without content guidance", () => {
     const { container } = render(
-      <PupilLessonOverviewContentGuidance contentGuidance={[]} />,
+      <PupilLessonOverviewContentGuidance contentGuidances={[]} />,
     );
 
     expect(container).toBeEmptyDOMElement();

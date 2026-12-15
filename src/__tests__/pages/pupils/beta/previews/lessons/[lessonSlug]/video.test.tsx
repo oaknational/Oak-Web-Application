@@ -85,6 +85,7 @@ const renderPage = (
       browseData={lessonBrowseDataFixture({})}
       lessonContent={lessonContentFixture({})}
       backUrl={null}
+      sdkLesson={null}
       hasWorksheet={false}
       worksheetInfo={null}
       hasAdditionalFiles={false}
