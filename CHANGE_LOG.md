@@ -1,3 +1,10 @@
+## [1.1302.1](https://github.com/oaknational/Oak-Web-Application/compare/v1.1302.0...v1.1302.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* use get page props helper ([925a6a3](https://github.com/oaknational/Oak-Web-Application/commit/925a6a3ce5d7136a7b9e1972680b5cbd7f0c4b3f))
+
 # [1.1302.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1301.0...v1.1302.0) (2026-12-15)
 
 
