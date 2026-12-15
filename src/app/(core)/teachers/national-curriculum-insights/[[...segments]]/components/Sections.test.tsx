@@ -144,17 +144,34 @@ const moduleOf = <T extends NationalCurriculumInsightsModule["__typename"]>(
 
 describe("National Curriculum Insights sections", () => {
   it.each([
-    { segments: [], background: "#ffffff" },
-    { segments: ["guidance"], background: "#ffffff" },
-    { segments: ["science"], background: "#fff7cc" },
-    { segments: ["science", "primary"], background: "#ebfbeb" },
+    {
+      segments: [],
+      background: "#ffffff",
+      introductionStyle: { fontSize: "1.125rem", fontWeight: "500" },
+    },
+    {
+      segments: ["guidance"],
+      background: "#ffffff",
+      introductionStyle: { fontSize: "1.125rem", fontWeight: "500" },
+    },
+    {
+      segments: ["science"],
+      background: "#fff7cc",
+      introductionStyle: { fontSize: "1rem", fontWeight: "600" },
+    },
+    {
+      segments: ["science", "primary"],
+      background: "#ebfbeb",
+      introductionStyle: { fontSize: "1rem", fontWeight: "600" },
+    },
     {
       segments: ["science", "primary", "key-stage-1"],
       background: "#ebfbeb",
+      introductionStyle: { fontSize: "1rem", fontWeight: "600" },
     },
   ])(
     "uses the newsletter presentation for $segments",
-    async ({ segments, background }) => {
+    async ({ segments, background, introductionStyle }) => {
       const data = await getData(segments);
       const modules = [
         moduleOf({
@@ -183,10 +200,9 @@ describe("National Curriculum Insights sections", () => {
       expect(
         screen.getByRole("region", { name: "Keep up to date" }),
       ).toHaveStyle({ background });
-      expect(screen.getByText("Get curriculum updates by email.")).toHaveStyle({
-        fontSize: "1.125rem",
-        fontWeight: "300",
-      });
+      expect(screen.getByText("Get curriculum updates by email.")).toHaveStyle(
+        introductionStyle,
+      );
     },
   );
 

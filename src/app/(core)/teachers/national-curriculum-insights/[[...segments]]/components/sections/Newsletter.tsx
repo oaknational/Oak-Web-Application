@@ -189,7 +189,10 @@ export const NationalCurriculumInsightsNewsletter = ({
               </OakHeading>
             </OakFlex>
             <OakFlex $flexDirection="column" $gap="spacing-24">
-              <OakP $font="body-1" $mv="spacing-0">
+              <OakP
+                $font={variant === "plain" ? "body-1-bold" : "heading-7"}
+                $mv="spacing-0"
+              >
                 {section.introduction}
               </OakP>
               <OakP $font="body-1" $mv="spacing-0">

@@ -172,7 +172,7 @@ export const NationalCurriculumInsightsHero = ({
               ? "minmax(0, 5fr) minmax(0, 4fr)"
               : "repeat(3, minmax(0, 1fr))",
             pageKind === "guidance"
-              ? "minmax(0, 43rem) minmax(0, 29.125rem) minmax(0, 1fr)"
+              ? "minmax(0, 8fr) minmax(0, 5fr)"
               : "minmax(0, 2fr) minmax(0, 1fr)",
           ]}
           $alignItems={["stretch", hasEditorialImage ? "center" : "start"]}
@@ -187,7 +187,7 @@ export const NationalCurriculumInsightsHero = ({
           >
             <OakFlex
               $width="100%"
-              $maxWidth={pageKind === "guidance" ? "100%" : "spacing-640"}
+              $maxWidth="spacing-640"
               $flexDirection="column"
               $gap="spacing-24"
               $pb={[
