@@ -10,7 +10,7 @@ describe("getHubspotNewsletterPayload() outside the browser", () => {
       data: {
         email: "email value",
         name: "full_name value",
-        userRole: "Student",
+        eduRole: "edu_role value",
         oakUserId: "oak_user_id value",
       },
     });
