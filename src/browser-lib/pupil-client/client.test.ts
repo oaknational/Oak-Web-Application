@@ -290,7 +290,7 @@ describe("OakPupilClient", () => {
             inclusive: true,
             exact: true,
             path: [],
-            message: "Too big: expected string to have <=10 characters",
+            message: "Too big: expected string to have exactly 10 characters",
           },
         ]),
       );
@@ -309,7 +309,7 @@ describe("OakPupilClient", () => {
             inclusive: true,
             exact: true,
             path: [],
-            message: "Too small: expected string to have >=10 characters",
+            message: "Too small: expected string to have exactly 10 characters",
           },
         ]),
       );
