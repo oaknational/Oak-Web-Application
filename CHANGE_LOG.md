@@ -1,3 +1,10 @@
+## [1.1305.1](https://github.com/oaknational/Oak-Web-Application/compare/v1.1305.0...v1.1305.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* change dead links from sanity to /404 instead of crashing page ([add030b](https://github.com/oaknational/Oak-Web-Application/commit/add030bdb0afbd154cd77b11a806aff4fd918d32))
+
 # [1.1305.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1304.0...v1.1305.0) (2026-12-15)
 
 
