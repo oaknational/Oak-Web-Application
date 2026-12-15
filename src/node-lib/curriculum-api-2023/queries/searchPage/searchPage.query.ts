@@ -55,14 +55,14 @@ const searchPageQuery = (sdk: Sdk) => {
       ks4: [10, 11],
     };
 
-    for (const { programme_fields: fields, actions } of programmes) {
+    for (const { programme_fields: fields } of programmes) {
       if (fields.keystage_slug === "early-years-foundation-stage") {
         continue;
       }
 
       subjectsBySlug.set(fields.subject_slug, {
         slug: fields.subject_slug,
-        title: actions?.programme_field_overrides?.subject ?? fields.subject,
+        title: fields.subject,
       });
 
       keystagesBySlug.set(fields.keystage_slug, {

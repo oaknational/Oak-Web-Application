@@ -6,6 +6,5 @@ query searchPage @cached(ttl: 600) {
     distinct_on: programme_slug
   ) {
     programme_fields
-    actions
   }
 }

@@ -36,15 +36,6 @@ export const searchPageMVSchema = z.object({
   programmes: z.array(
     z.object({
       programme_fields: programmeFieldsSchema,
-      actions: z
-        .object({
-          programme_field_overrides: z
-            .object({
-              subject: z.string().optional(),
-            })
-            .nullish(),
-        })
-        .nullish(),
     }),
   ),
 });

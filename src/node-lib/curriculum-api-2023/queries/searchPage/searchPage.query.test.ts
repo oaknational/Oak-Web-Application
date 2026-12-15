@@ -19,7 +19,6 @@ describe("searchPageQuery", () => {
         examboard_slug: "ocr",
       },
     }),
-    actions: {},
   };
 
   const contentTypes: z.infer<typeof contentTypesSchema>[] = [
@@ -44,11 +43,6 @@ describe("searchPageQuery", () => {
             examboard_slug: "aqa",
           },
         }),
-        actions: {
-          programme_field_overrides: {
-            subject: "Biology resources",
-          },
-        },
       },
       {
         programme_fields: programmeFieldsFixture({
@@ -61,7 +55,6 @@ describe("searchPageQuery", () => {
             examboard_slug: null,
           },
         }),
-        actions: {},
       },
     ],
   };
@@ -76,17 +69,6 @@ describe("searchPageQuery", () => {
       searchPage: searchPageMock,
     };
   };
-
-  it("derives unique subjects, uses display overrides and excludes EYFS", async () => {
-    const { sdk } = createMockSdk();
-
-    const result = await searchPageQuery(sdk)();
-
-    expect(result.subjects).toEqual([
-      { slug: "biology", title: "Biology resources" },
-      { slug: "english", title: "English" },
-    ]);
-  });
 
   it("derives unique keystages and inferred years, excluding EYFS", async () => {
     const { sdk } = createMockSdk();
