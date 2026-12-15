@@ -2,6 +2,17 @@ import { GuidingPrinciples } from "./";
 
 import { renderWithProvidersByName } from "@/__tests__/__helpers__/renderWithProviders";
 
+jest.mock("@/image-data", () => ({
+  ...jest.requireActual("@/image-data"),
+  getIllustrationAsset: (slug: string) =>
+    slug === "curriculum-approach"
+      ? {
+          _id: "image-73a0714b6438ec67c40c0898e6d22db4ee3909cb-447x412-svg",
+          url: "https://cdn.sanity.io/images/cuvjke51/feat-national-curriculum-insights/73a0714b6438ec67c40c0898e6d22db4ee3909cb-447x412.svg",
+        }
+      : jest.requireActual("@/image-data").getIllustrationAsset(slug),
+}));
+
 const render = renderWithProvidersByName(["oakTheme"]);
 
 const testPrinciples = [

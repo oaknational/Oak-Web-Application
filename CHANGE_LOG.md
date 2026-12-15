@@ -1,3 +1,143 @@
+# [1.1305.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1304.0...v1.1305.0) (2026-12-15)
+
+
+### Bug Fixes
+
+* change colour on roles and add roles field to story ([cbfc50c](https://github.com/oaknational/Oak-Web-Application/commit/cbfc50c6ec92d8020f168628aa6e81a74b2ebb6c))
+
+
+### Features
+
+* empty ([6ff8678](https://github.com/oaknational/Oak-Web-Application/commit/6ff8678816e0f1fca257398866bb4ed51d4658fc))
+
+# [1.1304.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1303.0...v1.1304.0) (2026-12-15)
+
+
+### Bug Fixes
+
+* adjust hubspot form tests ([53864b7](https://github.com/oaknational/Oak-Web-Application/commit/53864b7b1c9a71e7b7143d80aa63174e8c71b091))
+* snaps ([bf2c8bb](https://github.com/oaknational/Oak-Web-Application/commit/bf2c8bbf88d7cc8494731ecadbc64ac48356b1fc))
+* snaps ([428c65a](https://github.com/oaknational/Oak-Web-Application/commit/428c65a188c9f530d3857621c1e7aa368bed5998))
+* switch capitals on hubspot vs mapper ([5fc4de3](https://github.com/oaknational/Oak-Web-Application/commit/5fc4de3673e4550554ea5c9c87dbeecf0d318e0a))
+* tests ([c76c383](https://github.com/oaknational/Oak-Web-Application/commit/c76c3836420a685aa5a1af8e7bc3025d93738ac6))
+* tests ([a5e2c89](https://github.com/oaknational/Oak-Web-Application/commit/a5e2c89212f6d2de647f5ea2a2dc74f4b6f2ab1a))
+* type checks ([48ebe87](https://github.com/oaknational/Oak-Web-Application/commit/48ebe87ac35bd661d44d2f344fd2928fa3391ee5))
+* update newsletter form tests to account for trainee teacher ([99d3860](https://github.com/oaknational/Oak-Web-Application/commit/99d386031dc8145f9dc7993b06b35b5b4272ddc3))
+* update userRole to eduRole across the board ([7e0c25c](https://github.com/oaknational/Oak-Web-Application/commit/7e0c25cc9ffa07b3a7ce6244136b1667922458bb))
+
+
+### Features
+
+* add new roles to homepage/about us newsletter only ([b7937b2](https://github.com/oaknational/Oak-Web-Application/commit/b7937b2c1c6df15b33b6730b18d46e945ad14519))
+* bump oc ([06b08f8](https://github.com/oaknational/Oak-Web-Application/commit/06b08f8648c608db926d7303f593f6761af7cfe4))
+* empty ([e27ff95](https://github.com/oaknational/Oak-Web-Application/commit/e27ff9533364dd412de5dfb655dcb4918654d0d5))
+
+# [1.1303.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1302.1...v1.1303.0) (2026-12-15)
+
+
+### Bug Fixes
+
+* address Insights content and download feedback ([0804069](https://github.com/oaknational/Oak-Web-Application/commit/0804069a7c24e38db5979c7daf0f7b9ef665688c))
+* align guidance signup and conversation cards ([c020dc3](https://github.com/oaknational/Oak-Web-Application/commit/c020dc3e41853eb52cd903736451f3991849602c))
+* align Insights FAQs with the page content ([a407082](https://github.com/oaknational/Oak-Web-Application/commit/a40708276c1e7fdce5eed5b00bd504cd28c9d48c))
+* align Insights FAQs with the page content ([bff6323](https://github.com/oaknational/Oak-Web-Application/commit/bff6323de14d7559a2962f5526d145846ab5a721))
+* background and font ([24e1896](https://github.com/oaknational/Oak-Web-Application/commit/24e1896ecc3f4a6e91fe5b7bca90f75ffc9ec570))
+* cover download filename fallbacks ([6e735ca](https://github.com/oaknational/Oak-Web-Application/commit/6e735ca0261bd391669c0bcb0f275e8c9cd99cdb))
+* cover preparation sections and downloads ([a209f49](https://github.com/oaknational/Oak-Web-Application/commit/a209f4903b4926010621689b7e677cf52a2826ee))
+* cover video content in Insights downloads ([bafc2f4](https://github.com/oaknational/Oak-Web-Application/commit/bafc2f419aaf6c317730812eb376e828ff9e92ec))
+* keep insights pages hidden and unblock previews ([9be3854](https://github.com/oaknational/Oak-Web-Application/commit/9be38544e013e3b1e6655d47678fda86f23a3538))
+* keep the mobile download controls clear of feedback ([f96c7e0](https://github.com/oaknational/Oak-Web-Application/commit/f96c7e0d6ac673113df836aa18cb1e000ba3ed06))
+* let the XML writer escape document links ([a1d2cfd](https://github.com/oaknational/Oak-Web-Application/commit/a1d2cfdfee8d30bc4ae7e44f25fff316353d7c68))
+* load the standard 404 client boundary for Insights ([6f774f8](https://github.com/oaknational/Oak-Web-Application/commit/6f774f8d203c8709f6458a49e46712b970536d41))
+* merge main ([2e498ed](https://github.com/oaknational/Oak-Web-Application/commit/2e498ed3dde0f86f4c01783ffd0380daf282fe9e))
+* merge main ([77ea6fd](https://github.com/oaknational/Oak-Web-Application/commit/77ea6fdb7ffaa16c5e622442319e65e2a6f8ac1a))
+* return to subject selection after downloading ([62affca](https://github.com/oaknational/Oak-Web-Application/commit/62affca1262cf81dc4d39b1bc020f8290a902f52))
+* return to subject selection after downloading ([91f5493](https://github.com/oaknational/Oak-Web-Application/commit/91f54937c9e9d61aaa41fc79b2f9f0895d0bd95d))
+* serve checklist artwork from Cloudinary ([28f88e9](https://github.com/oaknational/Oak-Web-Application/commit/28f88e96dd0d37e28a2c5cc11a3d3481f590bd07))
+* serve confidence confetti artwork from Cloudinary ([28f4f6c](https://github.com/oaknational/Oak-Web-Application/commit/28f4f6c9edf5866a0a8d0a97c63f89a6d924a0a2))
+* serve download confirmation artwork from Cloudinary ([c3f22e0](https://github.com/oaknational/Oak-Web-Application/commit/c3f22e0b4db8300e1bdea7ca3957afbbd57d18f0))
+* serve key-stage card artwork from Cloudinary ([c411b77](https://github.com/oaknational/Oak-Web-Application/commit/c411b77805f18cf37dada443dd388d846d12b6e4))
+* serve key-stage header artwork from Cloudinary ([83aa8f3](https://github.com/oaknational/Oak-Web-Application/commit/83aa8f338dda526a7a54d7c4b9311dbb29f02db9))
+* serve secondary curriculum illustration from Cloudinary ([f51b32a](https://github.com/oaknational/Oak-Web-Application/commit/f51b32afa1ac973d1b3f746cc5fd71e3cfe16ec7))
+* serve secondary phase card artwork from Cloudinary ([289b2a9](https://github.com/oaknational/Oak-Web-Application/commit/289b2a92d540c4a9e7a2873a10a454941827de2e))
+* simplify checklist document rendering ([7cd94e9](https://github.com/oaknational/Oak-Web-Application/commit/7cd94e9177ff54cbe02a89dc8b6201f471cc0e19))
+* simplify curriculum change document rendering ([a1511f4](https://github.com/oaknational/Oak-Web-Application/commit/a1511f4ba51ff560dc794f21abd2fcb0709449da))
+* simplify download focus lookup ([5e87066](https://github.com/oaknational/Oak-Web-Application/commit/5e87066aff19cb735732370af081fb96631181dc))
+* simplify Insights article rendering ([fe3bfa2](https://github.com/oaknational/Oak-Web-Application/commit/fe3bfa24e18a9ff7947f0e444bcb934d1fdd9dd5))
+* snap ([dea50d8](https://github.com/oaknational/Oak-Web-Application/commit/dea50d8440b725c353cc76aad55be9719e535551))
+* style regrssion fix ([88e0fc6](https://github.com/oaknational/Oak-Web-Application/commit/88e0fc64d5be7cf31676386646aebc98bfefc943))
+* subject page updates ([67a391e](https://github.com/oaknational/Oak-Web-Application/commit/67a391e903e1ec3e55dd92fd6122dd0f09304b65))
+* tidy Insights document generation ([53726e3](https://github.com/oaknational/Oak-Web-Application/commit/53726e395935ed234f08ebf04074878ad05f98eb))
+* tidy Insights navigation and confirmation icons ([e3a2783](https://github.com/oaknational/Oak-Web-Application/commit/e3a27836acd9c730e1b7d1c82b5e5f146f2880eb))
+* track the Oak links embedded in downloads ([401fa1e](https://github.com/oaknational/Oak-Web-Application/commit/401fa1e125d1e64b044b806ddf38c0cffe0f77b2))
+* update the mobile Insights download bar ([282ce57](https://github.com/oaknational/Oak-Web-Application/commit/282ce57428fbcc3728d121165631349a5de67079))
+* use sentence case in Insights document labels ([3174800](https://github.com/oaknational/Oak-Web-Application/commit/31748002c2f63df5cf692d17a16c09e3c87ce8f3))
+* use the shared confidence CTA in Word downloads ([ad84448](https://github.com/oaknational/Oak-Web-Application/commit/ad84448152e38a09dc1a166fa3dfbd59532abfaa))
+
+
+### Features
+
+* add curriculum change explained routes ([8ec8c93](https://github.com/oaknational/Oak-Web-Application/commit/8ec8c9358f20a58aa85f87d3a2efa2acd4848e0e))
+* add ks details to download chip ([eb79664](https://github.com/oaknational/Oak-Web-Application/commit/eb7966452dae7d23e633b539fa60d631dafdbbde))
+* add ks label to mobile ([7365b8a](https://github.com/oaknational/Oak-Web-Application/commit/7365b8aba6a48e01af2a614ab6dd22d0afd4d318))
+* add school urn to download event ([848bb09](https://github.com/oaknational/Oak-Web-Application/commit/848bb09b3df7ab0d882c7f0b7233f04a7e0b465a))
+* add tracking to insights ([333eb46](https://github.com/oaknational/Oak-Web-Application/commit/333eb46768db6f95b695745e9387a12558a8a938))
+* fix sonar cloud ([0205612](https://github.com/oaknational/Oak-Web-Application/commit/020561206c5f09fd222a6e64403d20bcd7057fe1))
+* merge main ([00f3137](https://github.com/oaknational/Oak-Web-Application/commit/00f3137423baafff0ccb41ef6522cc11e0c80ebf))
+* merge main ([5b4f830](https://github.com/oaknational/Oak-Web-Application/commit/5b4f830748567c9b079fa6345b847877f4b3a6c4))
+* move milestone scroll marker ([8098034](https://github.com/oaknational/Oak-Web-Application/commit/8098034edf44deb679a6893ecf60336f26f2fdd9))
+* preserve Insights download choices ([0ff1cee](https://github.com/oaknational/Oak-Web-Application/commit/0ff1ceed432f974e06b036adc032ff0bc907df6d))
+* pull seo details down from sanity ([d60a585](https://github.com/oaknational/Oak-Web-Application/commit/d60a58558d1de6727ca5c90831f90956a842b0ec))
+* shecdule survey ([55f1014](https://github.com/oaknational/Oak-Web-Application/commit/55f1014095b0e4532a29dd986ebea0e4509caddc))
+* shecdule survey ([35e0751](https://github.com/oaknational/Oak-Web-Application/commit/35e07519564b44ccd48f3dfd99686888b97eb75b))
+
+## [1.1302.1](https://github.com/oaknational/Oak-Web-Application/compare/v1.1302.0...v1.1302.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* use get page props helper ([925a6a3](https://github.com/oaknational/Oak-Web-Application/commit/925a6a3ce5d7136a7b9e1972680b5cbd7f0c4b3f))
+
+# [1.1302.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1301.0...v1.1302.0) (2026-12-15)
+
+
+### Bug Fixes
+
+* update filesize to subheading ([335e6e9](https://github.com/oaknational/Oak-Web-Application/commit/335e6e976bbde438ecfdec2f54a20745de31f187))
+
+
+### Features
+
+* create subject experts component ([478c3d9](https://github.com/oaknational/Oak-Web-Application/commit/478c3d97f7543c35e423b685b5223627f1b1c160))
+
+# [1.1301.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1300.0...v1.1301.0) (2026-12-15)
+
+
+### Features
+
+* add caching to search page query ([8ca15dd](https://github.com/oaknational/Oak-Web-Application/commit/8ca15ddb223c065cfded4050a74b5c039583db5e))
+* create search page schema to avoid circular dependencies ([3628aa2](https://github.com/oaknational/Oak-Web-Application/commit/3628aa2affd242244cc081fc8a9a576043d2eafe))
+* update sdk with search page query ([7f15bb1](https://github.com/oaknational/Oak-Web-Application/commit/7f15bb1b5f89f916ae605384bd13777ce185d73e))
+* update search page query to include same subjects as top nav ([cfcd922](https://github.com/oaknational/Oak-Web-Application/commit/cfcd922285c3cc0c7da17f6b9e9f319a73a2e8cc))
+* update search page query to include sorted subjects ([84f55eb](https://github.com/oaknational/Oak-Web-Application/commit/84f55ebdaf802613ba69e34e19c5fb5e844f27c4))
+
+# [1.1300.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1299.0...v1.1300.0) (2026-12-15)
+
+
+### Bug Fixes
+
+* only make keystage filters sentence case ([b663484](https://github.com/oaknational/Oak-Web-Application/commit/b66348477ca48f906e32af1b348808f53a6b5b31))
+* reinstate fieldsets for filter groups ([092b22a](https://github.com/oaknational/Oak-Web-Application/commit/092b22aa206102aba1f6b25d640b3577e2d1dd11))
+* sentence casing ([275d2b1](https://github.com/oaknational/Oak-Web-Application/commit/275d2b15c69cda3fc91ff0d86344fda503a2b181))
+
+
+### Features
+
+* add filters heading in mobile view ([be5edd8](https://github.com/oaknational/Oak-Web-Application/commit/be5edd88f721e3e63c7419cd9b4d3cdd9ba10002))
+* don't hide filters when no results ([a024967](https://github.com/oaknational/Oak-Web-Application/commit/a0249677e60b14e44e8fc6ad98728bff6eab1f3f))
+* make accordion ids unique for mobile ([4f58f1d](https://github.com/oaknational/Oak-Web-Application/commit/4f58f1d7884df3ce9b5f71d1335eeeea13b999f9))
+* update search filters to use accordions ([ce19c3c](https://github.com/oaknational/Oak-Web-Application/commit/ce19c3c31d0120118a58e9e9091df4cca73df661))
+
 # [1.1299.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1298.0...v1.1299.0) (2026-12-09)
 
 

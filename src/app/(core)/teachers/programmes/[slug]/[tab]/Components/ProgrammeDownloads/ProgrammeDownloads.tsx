@@ -11,8 +11,6 @@ import {
   OakPrimaryButton,
   OakPromoTag,
   OakTertiaryInvertedButton,
-  Subject,
-  Tier,
 } from "@oaknational/oak-components";
 import { mapKeys, camelCase } from "lodash";
 import {
@@ -26,7 +24,11 @@ import { Controller, ControllerRenderProps } from "react-hook-form";
 
 import { DownloadSuccessHeader } from "../../../units/[unitSlug]/lessons/[lessonSlug]/Components/DownloadSuccessHeader/DownloadSuccessHeader";
 
-import { ChildSubjectTierSelector } from "./ChildSubjectTierSelector/ChildSubjectTierSelector";
+import {
+  ChildSubjectTierSelector,
+  Subject,
+  Tier,
+} from "./ChildSubjectTierSelector/ChildSubjectTierSelector";
 import { useHubspotCurriculumDownloads } from "./useHubspotCurriculumDownloads";
 
 import {
