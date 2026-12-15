@@ -11,7 +11,7 @@ import { SearchQuery } from "../../search.types";
 import { getHighlightFromAllFields } from "@/app/(core)/teachers/search/helpers";
 import getBrowserConfig from "@/browser-lib/getBrowserConfig";
 import OakError from "@/errors/OakError";
-import { cacheData } from "@/node-lib/cache";
+import { cacheData, CURRICULUM_API_CACHE_TAG } from "@/node-lib/cache";
 
 export const transformAndParseSearchResponseData = (
   rawData: RawSearchResponseData,
@@ -89,4 +89,8 @@ async function fetchResults(query: SearchQuery) {
 
 // Cache results for queries with the same search params
 // "page" param excluded as pagination is done client side and this prevents duplicate requests for same query
-export const fetchResultsWithCache = cache(cacheData(fetchResults, ["search"]));
+export const fetchResultsWithCache = cache(
+  cacheData(fetchResults, ["search"], {
+    tags: ["search-page", CURRICULUM_API_CACHE_TAG],
+  }),
+);

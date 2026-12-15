@@ -6,7 +6,7 @@ import { CanonicalLessonHub } from "./CanonicalLessonHub";
 import { getSortedPathways } from "./getSortedPathways";
 
 import { AppPageProps } from "@/hocs/withPageErrorHandling";
-import { cacheData } from "@/node-lib/cache";
+import { cacheData, CURRICULUM_API_CACHE_TAG } from "@/node-lib/cache";
 import curriculumApi2023 from "@/node-lib/curriculum-api-2023";
 import { getOpenGraphMetadata, getTwitterMetadata } from "@/app/metadata";
 import { allowNotFoundError } from "@/pages-helpers/shared/lesson-pages/allowNotFoundError";
@@ -18,6 +18,9 @@ const getCachedCanonicalLesson = cache(
         lessonSlug,
       }),
     ["canonical-lesson"],
+    {
+      tags: ["canonical-lesson", CURRICULUM_API_CACHE_TAG],
+    },
   ),
 );
 
@@ -26,6 +29,9 @@ const getCachedCanonicalRedirect = cache(
     (url: string) =>
       curriculumApi2023.canonicalLessonRedirectQuery({ incomingPath: url }),
     ["canonical-redirect"],
+    {
+      tags: ["canonical-redirect", CURRICULUM_API_CACHE_TAG],
+    },
   ),
 );
 

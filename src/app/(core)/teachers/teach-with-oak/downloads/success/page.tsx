@@ -9,7 +9,7 @@ import withPageErrorHandling, {
   AppPageProps,
 } from "@/hocs/withPageErrorHandling";
 import { TeacherBrowseAnalyticsStoreProvider } from "@/context/TeacherBrowseAnalytics/TeacherBrowseAnalyticsProvider";
-import { cacheData } from "@/node-lib/cache";
+import { cacheData, CURRICULUM_API_CACHE_TAG } from "@/node-lib/cache";
 import { filterValidCurriculumPhaseOptions } from "@/pages-helpers/curriculum/docx/tab-helpers";
 import curriculumApi2023 from "@/node-lib/curriculum-api-2023";
 
@@ -26,6 +26,13 @@ const cachedCurriculumPhaseOptions = cache(
   cacheData(
     async () => curriculumApi2023.curriculumPhaseOptions(),
     ["teach-with-oak-download-success", "curriculum-phase-options"],
+    {
+      tags: [
+        "teach-with-oak-download-success",
+        "curriculum-phase-options",
+        CURRICULUM_API_CACHE_TAG,
+      ],
+    },
   ),
 );
 

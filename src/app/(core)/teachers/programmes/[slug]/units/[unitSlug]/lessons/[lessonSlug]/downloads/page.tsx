@@ -10,7 +10,7 @@ import withPageErrorHandling, {
 } from "@/hocs/withPageErrorHandling";
 import { resolveOakHref } from "@/common-lib/urls";
 import { getTeacherSubjectPhaseSlug } from "@/utils/curriculum/slugs";
-import { cacheData } from "@/node-lib/cache";
+import { cacheData, CURRICULUM_API_CACHE_TAG } from "@/node-lib/cache";
 import curriculumApi2023 from "@/node-lib/curriculum-api-2023";
 import { TeacherBrowseAnalyticsStoreProvider } from "@/context/TeacherBrowseAnalytics/TeacherBrowseAnalyticsProvider";
 import { getProgrammeStateForLesson } from "@/context/TeacherBrowseAnalytics/utils/getProgrammeState";
@@ -23,6 +23,8 @@ type LessonDownloadsPageParams = {
 
 export const dynamic = "force-static";
 
+const PAGE_KEY = "lesson-downloads";
+
 export const getCachedLessonDownloadsData = cache(
   cacheData(
     async (programmeSlug: string, unitSlug: string, lessonSlug: string) => {
@@ -32,7 +34,10 @@ export const getCachedLessonDownloadsData = cache(
         lessonSlug,
       });
     },
-    ["lesson-downloads"],
+    [PAGE_KEY],
+    {
+      tags: [PAGE_KEY, CURRICULUM_API_CACHE_TAG],
+    },
   ),
 );
 

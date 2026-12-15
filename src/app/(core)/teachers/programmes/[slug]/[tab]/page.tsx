@@ -91,6 +91,7 @@ const getCachedProgrammeCms = cache(
       };
     },
     ["programme-cms"],
+    { tags: ["programme-page", CURRICULUM_API_CACHE_TAG] },
   ),
 );
 

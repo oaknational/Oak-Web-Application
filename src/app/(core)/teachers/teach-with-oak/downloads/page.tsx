@@ -10,7 +10,7 @@ import withPageErrorHandling, {
 } from "@/hocs/withPageErrorHandling";
 import { TeacherBrowseAnalyticsStoreProvider } from "@/context/TeacherBrowseAnalytics/TeacherBrowseAnalyticsProvider";
 import { getTeachWithOakDownloadFileExistence } from "@/components/SharedComponents/helpers/downloadAndShareHelpers/getDownloadResourcesExistence";
-import { cacheData } from "@/node-lib/cache";
+import { cacheData, CURRICULUM_API_CACHE_TAG } from "@/node-lib/cache";
 
 export const metadata: Metadata = {
   title: "",
@@ -21,10 +21,15 @@ export const metadata: Metadata = {
   },
 };
 
+const PAGE_KEY = "teach-with-oak";
 const cachedFileExistence = cache(
-  cacheData(async () => {
-    return getTeachWithOakDownloadFileExistence();
-  }, ["teach-with-oak"]),
+  cacheData(
+    async () => {
+      return getTeachWithOakDownloadFileExistence();
+    },
+    [PAGE_KEY],
+    { tags: [PAGE_KEY, CURRICULUM_API_CACHE_TAG] },
+  ),
 );
 
 const InnerTeachWithOakDownloadPage = async ({
