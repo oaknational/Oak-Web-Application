@@ -29,13 +29,13 @@ export const TranscriptViewer: FC<TranscriptViewerProps> = ({
         $alignItems={"start"}
       >
         <OakBox $maxWidth={["spacing-640"]}>
-          {transcriptSentences?.map((transcriptSentence: string, index) => (
+          {transcriptSentences?.map((text, index) => (
             <OakP
               $mb={["spacing-24", "spacing-16"]}
               $font={"body-1"}
-              key={index}
+              key={`${text}-${index}`}
             >
-              {transcriptSentence}
+              {text}
             </OakP>
           ))}
         </OakBox>
