@@ -599,7 +599,6 @@ describe("National Curriculum Insights sections", () => {
       expect(submitNewsletter).toHaveBeenCalledWith({
         name: "Jamie Maxwell",
         email: "jamie@example.com",
-        userRole: "",
         eduRole: "Subject Specialist",
         schoolName: "Example Primary School, Westminster, AB1 1CD",
       });
@@ -652,9 +651,10 @@ describe("National Curriculum Insights sections", () => {
       "Headteacher or principal",
       "Trust leader",
       "Teaching assistant or support staff",
-      "Trainee teacher",
+      "Trainee Teacher",
       "Not in a school",
       "Pupil",
+      "Parent",
       "Other",
     ]);
     await user.type(screen.getByRole("textbox", { name: /Name/ }), "Jamie");
