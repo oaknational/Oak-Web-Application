@@ -40,6 +40,9 @@ import topNavQuery from "./queries/topNav/topNav.query";
 import eyfsPageQuery from "./queries/eyfs/eyfsPage.query";
 import teachersUnitOverviewQuery from "./queries/teachersUnitOverview/teachersUnitOverview.query";
 import teachersUnitProgrammeQuery from "./queries/teachersUnitOverview/teachersUnitProgramme.query";
+import searchPageResponseSchema, {
+  genericFilteringGroup,
+} from "./queries/searchPage/searchPage.schema";
 
 export const keyStageSchema = z.object({
   slug: z.string(),
@@ -52,25 +55,6 @@ const keyStagesData = z.object({
   keyStages: z.array(keyStageSchema),
 });
 
-const genericFilteringGroup = z.object({
-  title: z.string(),
-  slug: z.string(),
-  displayOrder: z.number().optional(),
-});
-
-const contentTypesSchema = z.object({
-  slug: z.union([z.literal("unit"), z.literal("lesson")]),
-  title: z.union([z.literal("Units"), z.literal("Lessons")]),
-});
-
-export const searchPageSchema = z.object({
-  keyStages: z.array(keyStageSchema),
-  subjects: z.array(genericFilteringGroup),
-  contentTypes: z.array(contentTypesSchema),
-  examBoards: z.array(genericFilteringGroup),
-  yearGroups: z.array(genericFilteringGroup),
-});
-
 export type Phase = z.infer<typeof genericFilteringGroup>;
 export type Subject = z.infer<typeof genericFilteringGroup>;
 export type KS4Option = z.infer<typeof genericFilteringGroup>;
@@ -80,7 +64,7 @@ export type CurriculumPhaseOptions = z.infer<
 export type CurriculumPhaseOption = CurriculumPhaseOptions[number];
 export type KeyStagesData = z.infer<typeof keyStagesData>;
 export type CurriculumOverviewMVData = z.infer<typeof curriculumOverviewSchema>;
-export type SearchPageData = z.infer<typeof searchPageSchema>;
+export type SearchPageData = z.infer<typeof searchPageResponseSchema>;
 
 export type CurriculumDownloadsTabData = { urls: string[] };
 
