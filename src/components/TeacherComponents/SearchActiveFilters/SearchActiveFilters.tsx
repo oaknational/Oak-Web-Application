@@ -1,9 +1,13 @@
 import { FC } from "react";
 import {
-  OakSpan,
   OakFlex,
   OakSmallTertiaryInvertedButton,
+  OakHeading,
+  parseColor,
+  parseSpacing,
+  OakLink,
 } from "@oaknational/oak-components";
+import styled from "styled-components";
 
 import { GetSearchFiltersReturnType } from "@/context/Search/search.types";
 import {
@@ -17,9 +21,18 @@ type SearchActiveFiltersProps = {
   trackSearchModified: (props: TrackSearchModifiedProps) => void;
 };
 
+const ActiveFilterButton = styled(OakSmallTertiaryInvertedButton)`
+  button {
+    background-color: ${parseColor("bg-btn-secondary")};
+    padding: ${parseSpacing("spacing-4")} ${parseSpacing("spacing-8")};
+    margin-right: ${parseSpacing("spacing-12")};
+    margin-bottom: ${parseSpacing("spacing-8")};
+  }
+`;
+
 const SearchActiveFilters: FC<SearchActiveFiltersProps> = (props) => {
   const { searchFilters, trackSearchModified } = props;
-  const { updateSearchFilters } = useUpdateSearchQuery();
+  const { updateSearchFilters, clearSearchFilters } = useUpdateSearchQuery();
   const {
     keyStageFilters,
     subjectFilters,
@@ -36,22 +49,21 @@ const SearchActiveFilters: FC<SearchActiveFiltersProps> = (props) => {
     ...examBoardFilters.filter((examBoard) => examBoard.checked),
   ];
 
-  const maxActiveFilters = 4;
-  const slicedActiveFilters = activeFilters.slice(0, maxActiveFilters);
-
   return (
     <OakFlex
-      $alignItems={"center"}
-      $flexDirection={"row"}
+      $flexDirection={"column"}
       $alignContent={"center"}
       $display={activeFilters.length ? "flex" : "none"}
+      $background="bg-neutral"
+      $pa="spacing-20"
+      $borderRadius={[null, "border-radius-m2", "border-radius-m2"]}
     >
-      <OakSpan $font="heading-light-7" $mr="spacing-16">
+      <OakHeading $font="heading-7" tag="h3" $mr="spacing-16" $mb="spacing-24">
         Active filters:
-      </OakSpan>
-      <OakFlex $flexWrap={"wrap"} $alignItems={"center"}>
-        {slicedActiveFilters.map(({ slug, title, filterKey, ...props }) => (
-          <OakSmallTertiaryInvertedButton
+      </OakHeading>
+      <OakFlex $flexWrap={"wrap"} $alignItems={"center"} $mb="spacing-20">
+        {activeFilters.map(({ slug, title, filterKey, ...props }) => (
+          <ActiveFilterButton
             $mr={["spacing-0", "spacing-12", "spacing-12"]}
             aria-label={`Remove ${title} filter`}
             key={`active-filter-${title}-${slug}`}
@@ -62,19 +74,22 @@ const SearchActiveFilters: FC<SearchActiveFiltersProps> = (props) => {
                 filterValue: title,
                 searchFilterMatchType: "default",
               });
-              updateSearchFilters({ filterType: filterKey, filterSlug: slug });
+              updateSearchFilters({
+                filterType: filterKey,
+                filterSlug: slug,
+              });
             }}
             iconName="cross"
             $font={"heading-7"}
             isTrailingIcon
           >
             {"shortCode" in props ? (props.shortCode as string) : title}{" "}
-          </OakSmallTertiaryInvertedButton>
+          </ActiveFilterButton>
         ))}
-        {activeFilters.length > maxActiveFilters && (
-          <OakSpan $font="body-1-bold">...</OakSpan>
-        )}
       </OakFlex>
+      <OakLink variant="secondary" onClick={() => clearSearchFilters()}>
+        Clear all filters
+      </OakLink>
     </OakFlex>
   );
 };
