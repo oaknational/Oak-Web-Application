@@ -1,3 +1,4 @@
+import { browserSessionIntegration } from "@sentry/browser";
 import * as Sentry from "@sentry/nextjs";
 import { BrowserOptions, ErrorEvent } from "@sentry/nextjs";
 
@@ -55,8 +56,7 @@ const getSentryConfig = ({
     sendDefaultPii: false,
     tracesSampleRate: 0.2,
     ...(typeof window !== "undefined" && {
-      // eslint-disable-next-line import/namespace -- Only exported by the browser SDK.
-      integrations: [Sentry.browserSessionIntegration({ lifecycle: "page" })],
+      integrations: [browserSessionIntegration({ lifecycle: "page" })],
     }),
     initialScope: {
       user: userId ? { id: userId } : undefined,

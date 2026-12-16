@@ -1,3 +1,4 @@
+import { browserSessionIntegration } from "@sentry/browser";
 import * as Sentry from "@sentry/nextjs";
 
 import { initialiseSentry, getSentryBeforeSend } from "./sentry";
@@ -9,6 +10,9 @@ import {
 
 jest.mock("@sentry/nextjs", () => ({
   init: jest.fn(),
+}));
+
+jest.mock("@sentry/browser", () => ({
   browserSessionIntegration: jest.fn(() => ({ name: "BrowserSession" })),
 }));
 
@@ -66,8 +70,7 @@ describe("common-lib/error-reporter/sentry", () => {
     it("should count browser sessions per page load", () => {
       initialiseSentry(null);
 
-      // eslint-disable-next-line import/namespace
-      expect(Sentry.browserSessionIntegration).toHaveBeenCalledWith({
+      expect(browserSessionIntegration).toHaveBeenCalledWith({
         lifecycle: "page",
       });
       expect(Sentry.init).toHaveBeenCalledWith(
