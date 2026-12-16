@@ -4,6 +4,8 @@ import {
   OakHeading,
   OakImage,
   OakP,
+  OakGrid,
+  OakGridArea,
 } from "@oaknational/oak-components";
 import { PortableTextComponents } from "@portabletext/react";
 
@@ -32,10 +34,11 @@ const portableTextComponents: PortableTextComponents = {
 };
 
 const SubComponent = (phase: string, body) => (
-  <OakBox
+  <OakGridArea
     $background="bg-decorative1-main"
     $pa="spacing-24"
     $borderRadius="border-radius-m2"
+    $colSpan={[12, 12, 6]}
   >
     <OakImage
       src={getCloudinaryImageUrl(
@@ -54,10 +57,10 @@ const SubComponent = (phase: string, body) => (
       components={portableTextComponents}
       value={body}
     />
-  </OakBox>
+  </OakGridArea>
 );
 
-// account for if no primary or secondary??
+// account for if no primary AND no secondary??
 export default function ExploreTheSubjectCurriculum({
   // subject,
   bodyRaw,
@@ -85,10 +88,10 @@ export default function ExploreTheSubjectCurriculum({
             value={bodyRaw}
           />
         </OakFlex>
-        <OakFlex $flexDirection={["column", "row"]} $gap="spacing-24">
+        <OakGrid $cg="spacing-16" row-gap="spacing-32">
           {enablePrimaryBody && SubComponent("Primary", primaryBodyRaw)}
           {enableSecondaryBody && SubComponent("Secondary", secondaryBodyRaw)}
-        </OakFlex>
+        </OakGrid>
       </NewGutterMaxWidth>
     </OakBox>
   );
