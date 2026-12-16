@@ -9,7 +9,7 @@ import renderWithTheme from "@/__tests__/__helpers__/renderWithTheme";
 
 describe("ExploreTheSubjectCurriculum", () => {
   it("renders correctly for both phases", () => {
-    const { baseElement, getAllByRole } = renderWithTheme(
+    const { baseElement, getAllByRole, queryByText } = renderWithTheme(
       <ExploreTheSubjectCurriculum
         {...exploreTheSubjectCurriculumFixtureBothPhases}
       />,
@@ -17,10 +17,12 @@ describe("ExploreTheSubjectCurriculum", () => {
 
     expect(baseElement).toMatchSnapshot();
     expect(getAllByRole("heading", { level: 3 })).toHaveLength(2);
+    expect(queryByText("Primary")).toBeInTheDocument();
+    expect(queryByText("Secondary")).toBeInTheDocument();
   });
 
-  it("renders correctly for one phase", () => {
-    const { baseElement, getAllByRole } = renderWithTheme(
+  it("renders correctly for only one phase", () => {
+    const { baseElement, getAllByRole, queryByText } = renderWithTheme(
       <ExploreTheSubjectCurriculum
         {...exploreTheSubjectCurriculumFixtureOnePhase}
       />,
@@ -28,6 +30,8 @@ describe("ExploreTheSubjectCurriculum", () => {
 
     expect(baseElement).toMatchSnapshot();
     expect(getAllByRole("heading", { level: 3 })).toHaveLength(1);
+    expect(queryByText("Primary")).toBeInTheDocument();
+    expect(queryByText("Secondary")).not.toBeInTheDocument();
   });
 
   it("renders subject title in lowercase correctly", () => {

@@ -129,7 +129,7 @@ exports[`ExploreTheSubjectCurriculum renders correctly for both phases 1`] = `
 </body>
 `;
 
-exports[`ExploreTheSubjectCurriculum renders correctly for one phase 1`] = `
+exports[`ExploreTheSubjectCurriculum renders correctly for only one phase 1`] = `
 <body>
   <div>
     <div
