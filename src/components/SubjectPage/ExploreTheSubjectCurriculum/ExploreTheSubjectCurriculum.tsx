@@ -77,8 +77,3 @@ export default function ExploreTheSubjectCurriculum({
     </NewGutterMaxWidth>
   );
 }
-
-// TO DO
-// - tests
-// - check spacing/font sizes
-// story controls?
