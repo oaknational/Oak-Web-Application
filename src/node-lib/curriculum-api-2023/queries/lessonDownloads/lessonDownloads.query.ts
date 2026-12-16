@@ -14,8 +14,10 @@ import OakError from "@/errors/OakError";
 import { Sdk } from "@/node-lib/curriculum-api-2023/sdk";
 import { applyGenericOverridesAndExceptions } from "@/node-lib/curriculum-api-2023/helpers/overridesAndExceptions";
 import {
+  addMediaClipDownloadStats,
   createLearningCycleVideosTitleMap,
   getMediaClipCylesForDownload,
+  getValidMediaClips,
 } from "@/components/TeacherComponents/helpers/lessonMediaHelpers/lessonMedia.helpers";
 
 const lessonDownloadsQuery =
@@ -95,9 +97,10 @@ const lessonDownloadsQuery =
       parsedBrowseData[0]?.programme_fields.subject_slug ===
       "physical-education";
 
-    const mediaClips = isMFL
-      ? (parsedBrowseData[0]?.lesson_data.media_clips ?? {})
-      : {};
+    const mediaClips = getValidMediaClips(
+      keysToCamelCase(parsedBrowseData[0]?.lesson_data.media_clips ?? {}),
+      isMFL,
+    );
 
     const lessonOutlines =
       parsedBrowseData[0]?.lesson_data.lesson_outline ?? null;
@@ -105,12 +108,12 @@ const lessonDownloadsQuery =
     const cycleTitleMap = createLearningCycleVideosTitleMap({
       isMFL,
       isPELesson,
-      learningCycleVideos: keysToCamelCase(mediaClips),
+      learningCycleVideos: mediaClips,
       lessonOutlines: keysToCamelCase(lessonOutlines),
     });
 
     const mediaClipDownloads = getMediaClipCylesForDownload({
-      mediaClips: keysToCamelCase(mediaClips),
+      mediaClips,
       features: keysToCamelCase(parsedBrowseData?.[0]?.features),
     });
 
@@ -129,7 +132,10 @@ const lessonDownloadsQuery =
       mediaClips: mediaClipDownloads,
     };
 
-    const downloads = constructDownloadsArray(downloadsData, cycleTitleMap);
+    const downloads = addMediaClipDownloadStats(
+      constructDownloadsArray(downloadsData, cycleTitleMap),
+      mediaClips,
+    );
 
     // Copyright content pre-parsed
     const currentLesson = modifiedBrowseData.find(

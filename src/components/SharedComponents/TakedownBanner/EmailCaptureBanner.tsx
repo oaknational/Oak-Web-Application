@@ -31,7 +31,7 @@ export const EmailCaptureBanner = ({
         }
         return newsletterFormProps.onSubmit({
           email,
-          userRole: "Teacher",
+          eduRole: "Teacher",
         });
       }}
     />

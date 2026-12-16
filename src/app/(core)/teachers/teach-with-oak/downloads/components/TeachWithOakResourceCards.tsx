@@ -41,7 +41,7 @@ export const TeachWithOakResourceCards = ({
                   description="PDF"
                   iconName={`lc-${shortRead.type}`}
                   showSelectionControl={false}
-                  fileSize={shortRead.fileSize}
+                  subheading={shortRead.fileSize}
                 />
               </OakFlex>
             </OakGridArea>

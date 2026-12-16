@@ -1,0 +1,49 @@
+
+query subjectPage($isDraftFilter: Sanity_DocumentFilter) {
+  allSubjectPage(
+    where: {
+      _: $isDraftFilter
+    }
+  ) {
+    id: _id
+    subjectSlug,
+    blocks {
+      __typename
+      ... on SubjectPageHeader {
+        _key
+        bodyRaw
+        video {
+          ...Video
+        }
+        videoDescription
+      }
+      ... on SubjectPageIntroducingOurSubjectCurriculum {
+        _key
+        bodyRaw
+        image {
+          ...ImageWithAltText
+        }
+        logo {
+          ...ImageWithAltText
+        }
+      }
+      ... on SubjectPageExploreTheSubjectCurriculum {
+        _key
+        bodyRaw
+        enablePrimaryBody
+        primaryBodyRaw
+        enableSecondaryBody
+        secondaryBodyRaw
+      }
+      ... on SubjectPageCaseStudies {
+        _key
+      }
+      ... on SubjectPageFeaturedBlogs {
+        _key
+      }
+    }
+    seo {
+      ...Seo
+    }
+  }
+}

@@ -445,7 +445,7 @@ exports[`pages/about-us/case-studies/[slug].tsx renders a case study with video 
               >
                 <a
                   aria-label="My library"
-                  class="sc-furwPO sc-dkqRie ldrLRx dvJbLP"
+                  class="sc-furwPO sc-hJZIGr ldrLRx jBZeAX"
                   href="/teachers/my-library"
                 >
                   <div
@@ -2436,7 +2436,7 @@ exports[`pages/about-us/case-studies/[slug].tsx renders a case study with writte
               >
                 <a
                   aria-label="My library"
-                  class="sc-furwPO sc-dkqRie ldrLRx dvJbLP"
+                  class="sc-furwPO sc-hJZIGr ldrLRx jBZeAX"
                   href="/teachers/my-library"
                 >
                   <div
@@ -2793,7 +2793,7 @@ exports[`pages/about-us/case-studies/[slug].tsx renders a case study with writte
                           >
                             <a
                               aria-current="true"
-                              class="sc-DtpbB jeRDna sc-dwFTru eqHfIo"
+                              class="sc-itWONV eQKdUb sc-dcgwbM elARey"
                               href="#test-anchor-slug-1"
                             >
                               <div
@@ -2842,7 +2842,7 @@ exports[`pages/about-us/case-studies/[slug].tsx renders a case study with writte
                             class="sc-bdvwhi hKHXmg"
                           >
                             <a
-                              class="sc-DtpbB jOlsDZ sc-dwFTru eqHfIo"
+                              class="sc-itWONV jHaHJE sc-dcgwbM elARey"
                               href="#test-anchor-slug-2"
                             >
                               <div
@@ -3046,7 +3046,7 @@ exports[`pages/about-us/case-studies/[slug].tsx renders a case study with writte
                         </span>
                       </h2>
                       <p
-                        class="sc-fKVoIy sc-82983132-0 fGUYFF WxNyd"
+                        class="sc-fKVoIy sc-e21fddd5-0 fGUYFF heFjM"
                       >
                         TEST_CONTENT_1
                       </p>
@@ -3074,7 +3074,7 @@ exports[`pages/about-us/case-studies/[slug].tsx renders a case study with writte
                         </span>
                       </h2>
                       <p
-                        class="sc-fKVoIy sc-82983132-0 fGUYFF WxNyd"
+                        class="sc-fKVoIy sc-e21fddd5-0 fGUYFF heFjM"
                       >
                         Text alongside media
                       </p>
@@ -4892,7 +4892,7 @@ exports[`pages/about-us/case-studies/[slug].tsx renders the other case studies 1
               >
                 <a
                   aria-label="My library"
-                  class="sc-furwPO sc-dkqRie ldrLRx dvJbLP"
+                  class="sc-furwPO sc-hJZIGr ldrLRx jBZeAX"
                   href="/teachers/my-library"
                 >
                   <div
@@ -5249,7 +5249,7 @@ exports[`pages/about-us/case-studies/[slug].tsx renders the other case studies 1
                           >
                             <a
                               aria-current="true"
-                              class="sc-DtpbB jeRDna sc-dwFTru eqHfIo"
+                              class="sc-itWONV eQKdUb sc-dcgwbM elARey"
                               href="#test-anchor-slug-1"
                             >
                               <div
@@ -5298,7 +5298,7 @@ exports[`pages/about-us/case-studies/[slug].tsx renders the other case studies 1
                             class="sc-bdvwhi hKHXmg"
                           >
                             <a
-                              class="sc-DtpbB jOlsDZ sc-dwFTru eqHfIo"
+                              class="sc-itWONV jHaHJE sc-dcgwbM elARey"
                               href="#test-anchor-slug-2"
                             >
                               <div
@@ -5502,7 +5502,7 @@ exports[`pages/about-us/case-studies/[slug].tsx renders the other case studies 1
                         </span>
                       </h2>
                       <p
-                        class="sc-fKVoIy sc-82983132-0 fGUYFF WxNyd"
+                        class="sc-fKVoIy sc-e21fddd5-0 fGUYFF heFjM"
                       >
                         TEST_CONTENT_1
                       </p>
@@ -5530,7 +5530,7 @@ exports[`pages/about-us/case-studies/[slug].tsx renders the other case studies 1
                         </span>
                       </h2>
                       <p
-                        class="sc-fKVoIy sc-82983132-0 fGUYFF WxNyd"
+                        class="sc-fKVoIy sc-e21fddd5-0 fGUYFF heFjM"
                       >
                         Text alongside media
                       </p>

@@ -78,7 +78,7 @@ jest.mock("../../../common-lib/error-reporter", () => ({
 const data: NewsletterHubspotFormData = {
   email: "email value",
   name: "full_name value",
-  userRole: "Student",
+  eduRole: "Pupil",
   oakUserId: "oak_user_id value",
 };
 
@@ -205,10 +205,10 @@ describe("hubspotSubmitForm", () => {
               pageUri: "http://localhost/",
             },
             fields: [
+              { name: "edu_user_role_type", value: "Pupil" },
               { name: "email", value: "email value" },
               { name: "full_name", value: "full_name value" },
               { name: "oak_user_id", value: "oak_user_id value" },
-              { name: "user_type", value: "Student" },
               { name: "emailTextOnly", value: "email value" },
             ],
           },
@@ -220,10 +220,10 @@ describe("hubspotSubmitForm", () => {
                 pageUri: "http://localhost/",
               },
               fields: [
+                { name: "edu_user_role_type", value: "Pupil" },
                 { name: "email", value: "email value" },
                 { name: "full_name", value: "full_name value" },
                 { name: "oak_user_id", value: "oak_user_id value" },
-                { name: "user_type", value: "Student" },
                 { name: "emailTextOnly", value: "email value" },
               ],
             },
@@ -309,10 +309,10 @@ describe("hubspotSubmitForm", () => {
               pageUri: "http://localhost/",
             },
             fields: [
+              { name: "edu_user_role_type", value: "Pupil" },
               { name: "email", value: "email value" },
               { name: "full_name", value: "full_name value" },
               { name: "oak_user_id", value: "oak_user_id value" },
-              { name: "user_type", value: "Student" },
             ],
           },
           props: {
@@ -323,10 +323,10 @@ describe("hubspotSubmitForm", () => {
                 pageUri: "http://localhost/",
               },
               fields: [
+                { name: "edu_user_role_type", value: "Pupil" },
                 { name: "email", value: "email value" },
                 { name: "full_name", value: "full_name value" },
                 { name: "oak_user_id", value: "oak_user_id value" },
-                { name: "user_type", value: "Student" },
               ],
             },
             hubspotFormId: "hubspot-test-form",

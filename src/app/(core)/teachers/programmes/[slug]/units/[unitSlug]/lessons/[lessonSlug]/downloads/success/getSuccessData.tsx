@@ -1,5 +1,5 @@
 import { getCachedUnitData } from "../../../getCachedUnitData";
-import { getCachedLessonDownloadsData } from "../page";
+import { getCachedLessonDownloadsData } from "../getCachedLessonDownloadsData";
 
 export const getSuccessData = async (
   programmeSlug: string,

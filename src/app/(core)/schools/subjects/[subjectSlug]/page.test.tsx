@@ -1,10 +1,13 @@
 import type { ReactElement } from "react";
 
 import SubjectPage from "./page";
+import { fixture } from "./fixture";
 
 import "@/__tests__/__helpers__/ResizeObserverMock";
 import { isFeatureFlagEnabledServer } from "@/utils/featureFlagChecks/server";
 import renderWithProviders from "@/__tests__/__helpers__/renderWithProviders";
+import CMSClient from "@/node-lib/cms";
+import { SubjectPage as CMSSubjectPage } from "@/common-lib/cms-types";
 
 const render = renderWithProviders();
 
@@ -30,6 +33,13 @@ jest.mock("@/utils/featureFlagChecks/server", () => ({
   isFeatureFlagEnabledServer: jest.fn(),
 }));
 
+jest.mock("@/node-lib/cms", () => ({
+  __esModule: true,
+  default: {
+    subjectPage: jest.fn(),
+  },
+}));
+
 /**
  * The default export returns `<SubjectPage />`, an async server component,
  * which React 18 can't render client-side, so resolve it manually.
@@ -49,8 +59,11 @@ describe("/schools/subjects/[subjectSlug]", () => {
 
   it("renders when the feature flag is enabled", async () => {
     jest.mocked(isFeatureFlagEnabledServer).mockResolvedValue(true);
-    const { container } = render(await renderPage({ subjectSlug: "english" }));
-    expect(container).toHaveTextContent(/Subject page: english/);
+    jest
+      .mocked(CMSClient.subjectPage)
+      .mockResolvedValue(fixture as CMSSubjectPage);
+    const { container } = render(await renderPage({ subjectSlug: "maths" }));
+    expect(container).toHaveTextContent(/subjectPhaseOptions slug=maths/);
   });
 
   it("returns not found when the feature flag is disabled", async () => {

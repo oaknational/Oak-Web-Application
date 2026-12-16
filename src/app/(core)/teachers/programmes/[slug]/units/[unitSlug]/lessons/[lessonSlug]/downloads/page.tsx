@@ -1,7 +1,8 @@
 import { Metadata } from "next";
-import { cache } from "react";
 
 import { Breadcrumbs } from "../../Components/Breadcrumbs/Breadcrumbs";
+
+import { getCachedLessonDownloadsData } from "./getCachedLessonDownloadsData";
 
 import { getOpenGraphMetadata, getTwitterMetadata } from "@/app/metadata";
 import { LessonDownloads } from "@/components/TeacherViews/LessonDownloads.view";
@@ -10,7 +11,6 @@ import withPageErrorHandling, {
 } from "@/hocs/withPageErrorHandling";
 import { resolveOakHref } from "@/common-lib/urls";
 import { getTeacherSubjectPhaseSlug } from "@/utils/curriculum/slugs";
-import { curriculumApiWithCache } from "@/node-lib/cache";
 import { TeacherBrowseAnalyticsStoreProvider } from "@/context/TeacherBrowseAnalytics/TeacherBrowseAnalyticsProvider";
 import { getProgrammeStateForLesson } from "@/context/TeacherBrowseAnalytics/utils/getProgrammeState";
 
@@ -22,15 +22,6 @@ type LessonDownloadsPageParams = {
   unitSlug: string;
   lessonSlug: string;
 };
-
-export const getCachedLessonDownloadsData = cache(
-  async (programmeSlug: string, unitSlug: string, lessonSlug: string) => {
-    return curriculumApiWithCache({
-      queryKey: "lessonDownloads",
-      args: [{ programmeSlug, unitSlug, lessonSlug }],
-    });
-  },
-);
 
 export async function generateMetadata(
   props: AppPageProps<LessonDownloadsPageParams>,

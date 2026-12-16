@@ -445,7 +445,7 @@ exports[`pages/about-us/oaks-impact.tsx renders title 1`] = `
               >
                 <a
                   aria-label="My library"
-                  class="sc-furwPO sc-dkqRie ldrLRx dvJbLP"
+                  class="sc-furwPO sc-hJZIGr ldrLRx jBZeAX"
                   href="/teachers/my-library"
                 >
                   <div
@@ -1600,7 +1600,7 @@ exports[`pages/about-us/oaks-impact.tsx renders title 1`] = `
                         >
                           <label
                             class="sc-bdvwhi jMFyqC"
-                            for="react-use-id-test-result-newsletter-signup-userrole"
+                            for="react-use-id-test-result-newsletter-signup-edu-role"
                             id="react-use-id-test-result-role-label"
                             style="top: -1.25rem;"
                           >
@@ -1610,37 +1610,79 @@ exports[`pages/about-us/oaks-impact.tsx renders title 1`] = `
                             class="sc-bdvwhi sc-jRQBiJ sc-fvxxdC wiZya GWfUG bPtZyp"
                           >
                             <select
-                              class="sc-cZMPup deKtQP"
-                              id="react-use-id-test-result-newsletter-signup-userrole"
-                              name="userRole"
+                              class="sc-cZMPup fdirYQ"
+                              id="react-use-id-test-result-newsletter-signup-edu-role"
+                              name="eduRole"
                             >
                               <option
-                                class="sc-GEaMY dwaoMa"
+                                class="sc-GEaMY kEJfGs"
                                 disabled=""
                                 value=""
                               >
                                 What describes you best?
                               </option>
                               <option
-                                class="sc-GEaMY iJzhNc"
-                                value="Teacher"
+                                class="sc-GEaMY cCmrkm"
+                                value="Classroom teacher"
                               >
-                                Teacher
+                                Classroom teacher
                               </option>
                               <option
-                                class="sc-GEaMY iJzhNc"
+                                class="sc-GEaMY cCmrkm"
+                                value="Subject lead or head of department"
+                              >
+                                Subject lead or head of department
+                              </option>
+                              <option
+                                class="sc-GEaMY cCmrkm"
+                                value="Senior leader"
+                              >
+                                Senior leader
+                              </option>
+                              <option
+                                class="sc-GEaMY cCmrkm"
+                                value="Headteacher or principal"
+                              >
+                                Headteacher or principal
+                              </option>
+                              <option
+                                class="sc-GEaMY cCmrkm"
+                                value="Trust leader"
+                              >
+                                Trust leader
+                              </option>
+                              <option
+                                class="sc-GEaMY cCmrkm"
+                                value="Teaching assistant or support staff"
+                              >
+                                Teaching assistant or support staff
+                              </option>
+                              <option
+                                class="sc-GEaMY cCmrkm"
+                                value="Trainee Teacher"
+                              >
+                                Trainee teacher
+                              </option>
+                              <option
+                                class="sc-GEaMY cCmrkm"
+                                value="Not in a school"
+                              >
+                                Not in a school
+                              </option>
+                              <option
+                                class="sc-GEaMY cCmrkm"
+                                value="Pupil"
+                              >
+                                Pupil
+                              </option>
+                              <option
+                                class="sc-GEaMY cCmrkm"
                                 value="Parent"
                               >
                                 Parent
                               </option>
                               <option
-                                class="sc-GEaMY iJzhNc"
-                                value="Student"
-                              >
-                                Pupil
-                              </option>
-                              <option
-                                class="sc-GEaMY iJzhNc"
+                                class="sc-GEaMY cCmrkm"
                                 value="Other"
                               >
                                 Other

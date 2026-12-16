@@ -269,6 +269,7 @@ export const lessonDownloadsListSchema = z.array(
     ]),
     assetId: z.number().optional(),
     size: z.number().optional(),
+    clipCount: z.number().optional(),
   }),
 );
 
