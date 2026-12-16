@@ -156,6 +156,34 @@ describe("UnitHeader", () => {
     ).toBeInTheDocument();
   });
 
+  it("shows the download next unit link only once this unit's download has started", async () => {
+    renderUnitHeader({
+      unitDownloadFileId: "unit-file-id",
+      nextUnit: mockAdjacentUnit,
+    });
+
+    expect(
+      screen.queryByRole("link", { name: "Download next unit" }),
+    ).not.toBeInTheDocument();
+
+    const user = userEvent.setup();
+    await user.click(screen.getByRole("button", { name: /Download/ }));
+
+    const link = await screen.findByRole("link", {
+      name: "Download next unit",
+    });
+    expect(link).toHaveAttribute(
+      "href",
+      "/teachers/programmes/maths-ks4-higher/units/adjacent-unit/lessons?autoDownload=true",
+    );
+    expect(link).toHaveAccessibleDescription(
+      "Goes to “Adjacent unit” and starts its download",
+    );
+    expect(
+      screen.getByText("Goes to “Adjacent unit” and starts its download"),
+    ).toBeVisible();
+  });
+
   it("tracks the download and shows a toast when the download succeeds", async () => {
     renderUnitHeader({
       unitDownloadFileId: "unit-file-id",

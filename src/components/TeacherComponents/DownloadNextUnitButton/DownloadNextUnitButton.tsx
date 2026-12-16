@@ -1,17 +1,29 @@
 "use client";
 import { useId } from "react";
 import { useAuth } from "@clerk/nextjs";
-import { OakFlex, OakP, OakSecondaryButton } from "@oaknational/oak-components";
+import {
+  OakBoxProps,
+  OakFlex,
+  OakP,
+  OakSecondaryButton,
+  OakSmallSecondaryButton,
+} from "@oaknational/oak-components";
 
 import { resolveOakHref } from "@/common-lib/urls";
 import { AUTO_DOWNLOAD_PARAM } from "@/app/(core)/teachers/programmes/[slug]/units/[unitSlug]/lessons/Components/UnitHeader/useAutoDownloadUnit";
 import { useComplexCopyright } from "@/utils/complexCopyright/useComplexCopyright";
 import { TeachersUnitOverviewAdjacentUnit } from "@/node-lib/curriculum-api-2023/queries/teachersUnitOverview/teachersUnitOverview.schema";
+import ScreenReaderOnly from "@/components/SharedComponents/ScreenReaderOnly";
 
 export type DownloadNextUnitButtonProps = {
   programmeSlug: string;
   nextUnit: TeachersUnitOverviewAdjacentUnit;
   onClick?: () => void;
+  size?: "small";
+  fullWidthOnMobile?: boolean;
+  /** Show the note under the button. When false it's still read by screen readers. */
+  showNote?: boolean;
+  $display?: OakBoxProps["$display"];
 };
 
 /**
@@ -25,6 +37,10 @@ export const DownloadNextUnitButton = ({
   programmeSlug,
   nextUnit,
   onClick,
+  size,
+  fullWidthOnMobile,
+  showNote = true,
+  $display,
 }: DownloadNextUnitButtonProps) => {
   const descriptionId = useId();
   const { isSignedIn } = useAuth();
@@ -43,26 +59,38 @@ export const DownloadNextUnitButton = ({
     unitSlug: nextUnit.slug,
   })}?${AUTO_DOWNLOAD_PARAM}=true`;
 
+  const Button =
+    size === "small" ? OakSmallSecondaryButton : OakSecondaryButton;
+
+  const note = `Goes to “${nextUnit.title}” and starts its download`;
+
   return (
     <OakFlex
+      $display={$display}
       $flexDirection="column"
       $gap="spacing-8"
-      $alignItems={["stretch", "flex-start"]}
+      $maxWidth={["100%", "spacing-360"]}
+      $width={fullWidthOnMobile ? ["100%", "auto"] : "auto"}
     >
-      <OakSecondaryButton
+      <Button
         element="a"
         href={href}
         onClick={onClick}
         iconName="download"
         isTrailingIcon
         aria-describedby={descriptionId}
-        width={["100%", "auto"]}
+        width={fullWidthOnMobile ? ["100%", "auto"] : "auto"}
+        $textWrap="nowrap"
       >
         Download next unit
-      </OakSecondaryButton>
-      <OakP id={descriptionId} $font="body-3" $color="text-subdued">
-        Goes to “{nextUnit.title}” and starts its download
-      </OakP>
+      </Button>
+      {showNote ? (
+        <OakP id={descriptionId} $font="body-4" $color="text-primary">
+          {note}
+        </OakP>
+      ) : (
+        <ScreenReaderOnly id={descriptionId}>{note}</ScreenReaderOnly>
+      )}
     </OakFlex>
   );
 };
