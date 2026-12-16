@@ -43,7 +43,7 @@ type BlockProps<K extends SubjectPageBlockType = SubjectPageBlockType> = {
   block: SubjectPageBlock<K>;
 };
 
-function DefaultComponent({ block }: BlockProps) {
+function DefaultComponent({ block }: Readonly<BlockProps>) {
   return <StubComponent name={block.__typename} content={block} />;
 }
 

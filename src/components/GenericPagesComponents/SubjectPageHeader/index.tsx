@@ -8,6 +8,7 @@ import {
 } from "@oaknational/oak-components";
 import styled from "styled-components";
 import { PortableTextBlock } from "@portabletext/types";
+import { PortableTextBlockComponent } from "@portabletext/react";
 
 import { Video } from "@/common-lib/cms-types";
 import VideoPlayer from "@/components/SharedComponents/VideoPlayer";
@@ -24,6 +25,14 @@ const CustomGrid = styled(OakBox)`
     grid-template-columns: repeat(2, 1fr);
   }
 `;
+
+const OakPStyled: PortableTextBlockComponent = ({ children }) => {
+  return (
+    <OakP $font={["heading-light-5", "heading-light-3", "heading-light-3"]}>
+      {children}
+    </OakP>
+  );
+};
 
 export type SubjectPageHeaderProps = {
   title: string;
@@ -69,17 +78,7 @@ export function SubjectPageHeader({
             value={bodyRaw}
             components={{
               block: {
-                normal: ({ children }) => (
-                  <OakP
-                    $font={[
-                      "heading-light-5",
-                      "heading-light-3",
-                      "heading-light-3",
-                    ]}
-                  >
-                    {children}
-                  </OakP>
-                ),
+                normal: OakPStyled,
               },
             }}
           />
