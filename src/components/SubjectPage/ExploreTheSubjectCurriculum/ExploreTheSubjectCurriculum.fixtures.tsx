@@ -150,7 +150,7 @@ export const exploreTheSubjectCurriculumFixtureBothPhases = {
   ],
 };
 
-export const exploreTheSubjectCurriculumFixtureOnlyPrimary = {
+export const exploreTheSubjectCurriculumFixtureOnePhase = {
   _key: "6a887ac43d32",
   __typename: "SubjectPageExploreTheSubjectCurriculum",
   subjectTitle: "Maths",
