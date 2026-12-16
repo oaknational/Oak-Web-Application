@@ -4,7 +4,7 @@ import { CampaignPageIntro } from "./CampaignPageIntro";
 
 import renderWithProviders from "@/__tests__/__helpers__/renderWithProviders";
 import { headingPortableText } from "@/fixtures/campaign/portableText";
-import { campaignTextStyles } from "@/pages/campaigns/[campaignSlug]";
+import { campaignTextStyles } from "@/components/GenericPagesComponents/CampaignTextStyles/campaignTextStyles";
 
 const bodyPortableText = [
   {

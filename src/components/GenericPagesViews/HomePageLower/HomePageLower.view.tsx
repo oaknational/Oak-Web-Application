@@ -22,7 +22,7 @@ import { webinarToPostListItem } from "@/components/GenericPagesViews/WebinarsIn
 import { Testimonials } from "@/components/GenericPagesComponents/Testimonials";
 import { HomePage } from "@/common-lib/cms-types";
 import { CampaignPromoBanner } from "@/components/GenericPagesComponents/CampaignPromoBanner/CampaignPromoBanner";
-import { campaignTextStyles } from "@/pages/campaigns/[campaignSlug]";
+import { campaignTextStyles } from "@/components/GenericPagesComponents/CampaignTextStyles/campaignTextStyles";
 import { CampaignPromoBannerType } from "@/common-lib/cms-types/campaignPage";
 import { resolveOakHref } from "@/common-lib/urls";
 import { buildAboutUsAnalytics } from "@/utils/analytics-builders";

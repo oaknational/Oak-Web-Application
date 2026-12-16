@@ -9,7 +9,7 @@ import {
   headingPortableText,
   subheadingPortableText,
 } from "@/fixtures/campaign/portableText";
-import { campaignTextStyles } from "@/pages/campaigns/[campaignSlug]";
+import { campaignTextStyles } from "@/components/GenericPagesComponents/CampaignTextStyles/campaignTextStyles";
 
 const render = renderWithProviders();
 
