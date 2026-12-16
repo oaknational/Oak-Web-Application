@@ -407,7 +407,7 @@ export default async (phase: string): Promise<NextConfig> => {
     images: {
       remotePatterns: imageRemotePatterns,
     },
-    async redirects() {
+    redirects() {
       const pupilsRedirects = [
         {
           source: "/pupils/lessons/:lessonSlug",
@@ -545,16 +545,16 @@ export default async (phase: string): Promise<NextConfig> => {
         },
       ];
 
-      return [
+      return Promise.resolve([
         ...pupilsRedirects,
         ...campaignRedirects,
         ...aboutUsRedirects,
         ...eyfsRedirects,
         ...integratedJourneyRedirects,
         ...mcpRedirects,
-      ];
+      ]);
     },
-    async rewrites() {
+    rewrites() {
       // Serve the RFC 9727 API catalog from /.well-known/ — the App Router does
       // not route folders that start with a dot, so the handler lives under /api.
       const wellKnownRewrites = [
@@ -591,7 +591,7 @@ export default async (phase: string): Promise<NextConfig> => {
               },
             ]
           : [];
-      return [...wellKnownRewrites, ...developmentRewrites];
+      return Promise.resolve([...wellKnownRewrites, ...developmentRewrites]);
     },
     // Required for the posthog reverse proxy, but interferes with static URL redirections so we don't want this applied on production
     skipTrailingSlashRedirect: releaseStage === "development",
