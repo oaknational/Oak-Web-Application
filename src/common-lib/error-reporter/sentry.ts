@@ -54,6 +54,9 @@ const getSentryConfig = ({
     beforeSend: getSentryBeforeSend(),
     sendDefaultPii: false,
     tracesSampleRate: 0.2,
+    ...(typeof window !== "undefined" && {
+      integrations: [Sentry.browserSessionIntegration({ lifecycle: "page" })],
+    }),
     initialScope: {
       user: userId ? { id: userId } : undefined,
     },

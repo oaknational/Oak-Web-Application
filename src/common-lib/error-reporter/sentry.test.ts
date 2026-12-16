@@ -9,6 +9,7 @@ import {
 
 jest.mock("@sentry/nextjs", () => ({
   init: jest.fn(),
+  browserSessionIntegration: jest.fn(() => ({ name: "BrowserSession" })),
 }));
 
 jest.mock("@/common-lib/error-reporter/errorFiltering", () => ({
@@ -62,6 +63,19 @@ describe("common-lib/error-reporter/sentry", () => {
   });
 
   describe("initialiseSentry", () => {
+    it("should count browser sessions per page load", () => {
+      initialiseSentry(null);
+
+      expect(Sentry.browserSessionIntegration).toHaveBeenCalledWith({
+        lifecycle: "page",
+      });
+      expect(Sentry.init).toHaveBeenCalledWith(
+        expect.objectContaining({
+          integrations: [{ name: "BrowserSession" }],
+        }),
+      );
+    });
+
     it("should initialise Sentry with a userId when provided", () => {
       const userId = "test-user";
       initialiseSentry(userId);
