@@ -7,7 +7,7 @@ import { BlogsPreview } from ".";
 
 const meta = {
   component: BlogsPreview,
-  title: "GenericPagesComponents/BlogsPreview",
+  title: "Components/GenericPagesComponents/BlogsPreview",
   tags: ["autodocs"],
 } satisfies Meta<BlogsPreviewProps>;
 
