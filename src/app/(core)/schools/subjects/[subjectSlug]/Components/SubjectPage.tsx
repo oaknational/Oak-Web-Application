@@ -62,7 +62,9 @@ function renderBlock<K extends SubjectPageBlockType>(
   block: SubjectPageBlock<K>,
   context: SubjectContext,
 ) {
-  const Component = pageComponents[block.__typename];
+  const Component: (
+    props: SubjectPageBlock<K> & SubjectContext,
+  ) => React.ReactNode = pageComponents[block.__typename];
 
   return <Component {...block} {...context} />;
 }

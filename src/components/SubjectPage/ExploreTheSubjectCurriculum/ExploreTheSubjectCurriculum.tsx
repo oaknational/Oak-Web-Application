@@ -64,13 +64,13 @@ export default function ExploreTheSubjectCurriculum({
           {enablePrimaryBody && (
             <ExploreTheSubjectCurriculumCard
               phase="Primary"
-              body={primaryBodyRaw}
+              body={primaryBodyRaw ?? []}
             />
           )}
           {enableSecondaryBody && (
             <ExploreTheSubjectCurriculumCard
               phase="Secondary"
-              body={secondaryBodyRaw}
+              body={secondaryBodyRaw ?? []}
             />
           )}
         </OakGrid>
@@ -83,4 +83,4 @@ export default function ExploreTheSubjectCurriculum({
 // - type checks
 // - tests
 // - check spacing/font sizes
-// split component into proper sub
+// story controls?
