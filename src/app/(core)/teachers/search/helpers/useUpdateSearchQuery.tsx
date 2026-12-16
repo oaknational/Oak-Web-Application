@@ -46,5 +46,14 @@ export const useUpdateSearchQuery = () => {
     router.push(url, { scroll: false });
   };
 
-  return { updateSearchTerm, updateSearchFilters };
+  const clearSearchFilters = () => {
+    const term = searchParams?.get("term");
+    const url = resolveOakHref({
+      page: "search",
+      query: term === null ? {} : { term },
+    });
+    router.push(url, { scroll: false });
+  };
+
+  return { updateSearchTerm, updateSearchFilters, clearSearchFilters };
 };
