@@ -1,6 +1,7 @@
 export const exploreTheSubjectCurriculumFixtureBothPhases = {
   _key: "6a887ac43d32",
   __typename: "SubjectPageExploreTheSubjectCurriculum",
+  subjectTitle: "Maths",
   bodyRaw: [
     {
       _type: "block",
@@ -152,6 +153,7 @@ export const exploreTheSubjectCurriculumFixtureBothPhases = {
 export const exploreTheSubjectCurriculumFixtureOnlyPrimary = {
   _key: "6a887ac43d32",
   __typename: "SubjectPageExploreTheSubjectCurriculum",
+  subjectTitle: "Maths",
   bodyRaw: [
     {
       _type: "block",

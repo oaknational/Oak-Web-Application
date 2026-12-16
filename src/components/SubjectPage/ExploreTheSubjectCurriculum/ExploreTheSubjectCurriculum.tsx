@@ -2,17 +2,16 @@ import {
   OakBox,
   OakFlex,
   OakHeading,
-  OakImage,
   OakP,
   OakGrid,
-  OakGridArea,
 } from "@oaknational/oak-components";
 import { PortableTextComponents } from "@portabletext/react";
+
+import ExploreTheSubjectCurriculumCard from "./ExploreTheSubjectCurriculumCard";
 
 import { SubjectPageBlock } from "@/common-lib/cms-types";
 import { NewGutterMaxWidth } from "@/components/GenericPagesComponents/NewGutterMaxWidth";
 import { PortableTextWithDefaults } from "@/components/SharedComponents/PortableText/PortableText";
-import { getCloudinaryImageUrl } from "@/utils/getCloudinaryImageUrl";
 
 type SubjectPagesExploreTheSubjectCurriculumProps = Omit<
   SubjectPageBlock<"SubjectPageExploreTheSubjectCurriculum">,
@@ -33,33 +32,6 @@ const portableTextComponents: PortableTextComponents = {
     ),
   },
 };
-
-const SubComponent = (phase: string, body) => (
-  <OakGridArea
-    $background="bg-decorative1-main"
-    $pa="spacing-24"
-    $borderRadius="border-radius-m2"
-    $colSpan={[12, 12, 6]}
-  >
-    <OakImage
-      src={getCloudinaryImageUrl(
-        phase === "Primary"
-          ? "svg-illustrations/ks1.png"
-          : "icons/teacher-whiteboard-illustration_qumdkt.svg",
-      )}
-      alt=""
-      $width="spacing-120"
-      $height="spacing-120"
-    />
-    <OakHeading tag="h3" $font={["heading-5", "heading-4"]}>
-      {phase}
-    </OakHeading>
-    <PortableTextWithDefaults
-      components={portableTextComponents}
-      value={body}
-    />
-  </OakGridArea>
-);
 
 export default function ExploreTheSubjectCurriculum({
   subjectTitle,
@@ -89,8 +61,18 @@ export default function ExploreTheSubjectCurriculum({
           />
         </OakFlex>
         <OakGrid $cg="spacing-16" row-gap="spacing-32">
-          {enablePrimaryBody && SubComponent("Primary", primaryBodyRaw)}
-          {enableSecondaryBody && SubComponent("Secondary", secondaryBodyRaw)}
+          {enablePrimaryBody && (
+            <ExploreTheSubjectCurriculumCard
+              phase="Primary"
+              body={primaryBodyRaw}
+            />
+          )}
+          {enableSecondaryBody && (
+            <ExploreTheSubjectCurriculumCard
+              phase="Secondary"
+              body={secondaryBodyRaw}
+            />
+          )}
         </OakGrid>
       </NewGutterMaxWidth>
     </OakBox>
@@ -98,7 +80,6 @@ export default function ExploreTheSubjectCurriculum({
 }
 
 // TO DO
-// - bring subject in
 // - type checks
 // - tests
 // - check spacing/font sizes
