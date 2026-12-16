@@ -7,10 +7,6 @@ import {
   getBlogPosts,
   SerializedPost,
 } from "@/pages-helpers/home/getBlogPosts";
-import AppLayout from "@/components/AppComponents/AppLayout";
-import TeachersTab from "@/components/GenericPagesComponents/TeachersTab";
-import TopBanner from "@/components/SharedComponents/TopBanner";
-import { HomePageLowerView } from "@/components/GenericPagesViews/HomePageLower/HomePageLower.view";
 import curriculumApi2023 from "@/node-lib/curriculum-api-2023";
 import { HomePage as CmsHomePage } from "@/common-lib/cms-types";
 import getPageProps from "@/node-lib/getPageProps";
@@ -18,6 +14,7 @@ import { TopNavProps } from "@/components/AppComponents/TopNav/TopNav";
 import { SubjectPhasePickerData } from "@/components/SharedComponents/SubjectPhasePicker/SubjectPhasePicker";
 import { filterValidCurriculumPhaseOptions } from "@/pages-helpers/curriculum/docx/tab-helpers";
 import { TeacherBrowseAnalyticsStoreProvider } from "@/context/TeacherBrowseAnalytics/TeacherBrowseAnalyticsProvider";
+import HomePageView from "@/components/GenericPagesViews/HomePage.view";
 
 export type HomePageProps = BlogPostProps & {
   curriculumPhaseOptions: SubjectPhasePickerData;
@@ -43,37 +40,17 @@ const HomePage: NextPage<HomePageProps> = (props) => {
 
   const { posts, pageData, topNav, curriculumPhaseOptions } = props;
 
-  const { displayTopBanner, topBanner } = pageData;
-  const testimonials = pageData?.testimonials;
-  const intro = pageData?.intro;
-  const campaignPromoBanner = pageData.campaignPromoBanner;
-
   return (
     <TeacherBrowseAnalyticsStoreProvider
       programmeState={null}
       accessLevel="homepage"
     >
-      <AppLayout
-        seoProps={{
-          title: "Free, time-saving teacher resources | Oak National Academy",
-          description:
-            "Explore our free, time-saving teacher resources from Oak National Academy. Browse and download worksheets, quizzes and slides from KS1 to KS4. ",
-        }}
-        $background={"bg-primary"}
-        topNavProps={topNav}
-      >
-        {displayTopBanner && <TopBanner {...topBanner} />}
-        <TeachersTab
-          curriculumPhaseOptions={curriculumPhaseOptions}
-          aria-current="page"
-        />
-        <HomePageLowerView
-          campaignPromoBanner={campaignPromoBanner}
-          posts={posts}
-          testimonials={testimonials}
-          introVideo={intro}
-        />
-      </AppLayout>
+      <HomePageView
+        curriculumPhaseOptions={curriculumPhaseOptions}
+        posts={posts}
+        topNav={topNav}
+        pageData={pageData}
+      />
     </TeacherBrowseAnalyticsStoreProvider>
   );
 };
