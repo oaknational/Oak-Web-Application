@@ -62,8 +62,11 @@ describe("/schools/subjects/[subjectSlug]", () => {
     jest
       .mocked(CMSClient.subjectPage)
       .mockResolvedValue(fixture as CMSSubjectPage);
-    const { container } = render(await renderPage({ subjectSlug: "maths" }));
-    expect(container).toHaveTextContent(/subjectPhaseOptions slug=maths/);
+    const { container, getByRole } = render(
+      await renderPage({ subjectSlug: "maths" }),
+    );
+    expect(getByRole("heading", { level: 1 })).toHaveTextContent("Maths");
+    expect(container).toMatchSnapshot();
   });
 
   it("returns not found when the feature flag is disabled", async () => {

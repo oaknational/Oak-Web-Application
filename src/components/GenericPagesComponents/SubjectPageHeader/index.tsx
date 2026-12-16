@@ -69,15 +69,16 @@ export function SubjectPageHeader({
             value={bodyRaw}
             components={{
               block: {
-                normal: (props) => (
+                normal: ({ children }) => (
                   <OakP
                     $font={[
                       "heading-light-5",
                       "heading-light-3",
                       "heading-light-3",
                     ]}
-                    {...props}
-                  />
+                  >
+                    {children}
+                  </OakP>
                 ),
               },
             }}
