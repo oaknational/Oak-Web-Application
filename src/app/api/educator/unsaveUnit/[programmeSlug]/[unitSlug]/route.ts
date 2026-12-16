@@ -40,7 +40,7 @@ export async function POST(
         unitSlug,
       },
     });
-    reportError(error);
+    void reportError(error);
     return Response.json({ error: err }, { status: 500 });
   }
 }

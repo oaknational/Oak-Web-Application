@@ -25,7 +25,7 @@ export async function GET() {
         error: err,
       },
     });
-    reportError(error);
+    void reportError(error);
 
     return Response.json({ error: JSON.stringify(err) }, { status: 500 });
   }

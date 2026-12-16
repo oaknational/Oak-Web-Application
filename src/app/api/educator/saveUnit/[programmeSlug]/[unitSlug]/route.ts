@@ -51,7 +51,7 @@ export async function POST(
         programmeSlug,
       },
     });
-    reportError(error);
+    void reportError(error);
     return Response.json({ error: err }, { status: 500 });
   }
 }

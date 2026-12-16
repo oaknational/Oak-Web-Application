@@ -30,7 +30,7 @@ export async function GET() {
       code: "educator-api/failed-to-get-saved-units",
       meta: { userId, error: err },
     });
-    reportError(error);
+    void reportError(error);
     return Response.json({ error: JSON.stringify(err) }, { status: 500 });
   }
 }
