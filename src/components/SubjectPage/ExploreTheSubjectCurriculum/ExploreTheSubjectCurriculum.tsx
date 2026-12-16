@@ -13,12 +13,12 @@ import { SubjectPageBlock } from "@/common-lib/cms-types";
 import { NewGutterMaxWidth } from "@/components/GenericPagesComponents/NewGutterMaxWidth";
 import { PortableTextWithDefaults } from "@/components/SharedComponents/PortableText/PortableText";
 
-type SubjectPagesExploreTheSubjectCurriculumProps = Omit<
+type SubjectPagesExploreTheSubjectCurriculumProps = {
+  subjectTitle: string;
+} & Omit<
   SubjectPageBlock<"SubjectPageExploreTheSubjectCurriculum">,
   "__typename" | "_key"
-> & {
-  subjectTitle: string;
-};
+>;
 
 const portableTextComponents: PortableTextComponents = {
   block: {

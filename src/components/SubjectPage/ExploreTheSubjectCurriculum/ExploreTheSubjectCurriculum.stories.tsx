@@ -11,6 +11,12 @@ const meta = {
   component: ExploreTheSubjectCurriculum,
   title: "Components/SubjectPage/ExploreTheSubjectCurriculum",
   tags: ["autodocs"],
+  parameters: {
+    controls: {
+      exclude: ["_key", "__typename"],
+      sort: "none",
+    },
+  },
 } satisfies Meta<typeof ExploreTheSubjectCurriculum>;
 
 export default meta;
