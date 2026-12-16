@@ -17,12 +17,7 @@ type SubjectPagesExploreTheSubjectCurriculumCardProps = {
 const portableTextComponents: PortableTextComponents = {
   block: {
     normal: ({ children }) => (
-      <OakP
-        $mt={["spacing-12", "spacing-24"]}
-        $font={["heading-light-7", "heading-light-6"]}
-      >
-        {children}
-      </OakP>
+      <OakP $font={["body-2", "body-1"]}>{children}</OakP>
     ),
   },
 };
@@ -34,9 +29,10 @@ export default function ExploreTheSubjectCurriculumCard({
   return (
     <OakGridArea
       $background="bg-decorative1-main"
-      $pa="spacing-24"
+      $pa={["spacing-16", "spacing-32"]}
       $borderRadius="border-radius-m2"
       $colSpan={[12, 12, 6]}
+      $gap="spacing-12"
     >
       <OakImage
         src={getCloudinaryImageUrl(
