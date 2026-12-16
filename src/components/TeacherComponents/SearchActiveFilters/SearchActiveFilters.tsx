@@ -87,7 +87,11 @@ const SearchActiveFilters: FC<SearchActiveFiltersProps> = (props) => {
           </ActiveFilterButton>
         ))}
       </OakFlex>
-      <OakLink variant="secondary" onClick={() => clearSearchFilters()}>
+      <OakLink
+        variant="secondary"
+        onClick={() => clearSearchFilters()}
+        color="text-link-active"
+      >
         Clear all filters
       </OakLink>
     </OakFlex>
