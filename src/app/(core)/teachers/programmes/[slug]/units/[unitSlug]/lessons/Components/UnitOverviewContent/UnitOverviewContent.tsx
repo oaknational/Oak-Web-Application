@@ -25,6 +25,7 @@ import SkipLink from "@/components/CurriculumComponents/OakComponentsKitchen/Ski
 import { resolveOakHref } from "@/common-lib/urls";
 import { getCloudinaryImageUrl } from "@/utils/getCloudinaryImageUrl";
 import PreviousNextNav from "@/components/TeacherComponents/PreviousNextNav/PreviousNextNav";
+import { DownloadNextUnitButton } from "@/components/TeacherComponents/DownloadNextUnitButton/DownloadNextUnitButton";
 import { SaveUnitButton } from "@/components/TeacherComponents/SaveUnitButton/SaveUnitButton";
 import { KeyStageTitleValueType } from "@/browser-lib/avo/Avo";
 import { useTeacherBrowseAnalytics } from "@/context/TeacherBrowseAnalytics/TeacherBrowseAnalyticsProvider";
@@ -221,6 +222,26 @@ export const UnitOverviewContent = ({
             subjectPhaseSlug={subjectPhaseSlug}
             yearGroupTitle={yearGroupTitle}
             examBoardTitle={examBoardTitle ?? undefined}
+          />
+          <DownloadNextUnitButton
+            programmeSlug={programmeSlug}
+            nextUnit={nextUnit}
+            onClick={
+              unitState && nextUnit
+                ? () =>
+                    unitAccessed({
+                      componentType: "footer_button",
+                      navigationType: "across",
+                      unitContext: {
+                        ...getUnitAnalyticsProperties(unitState),
+                        unitName: nextUnit.title,
+                        unitSlug: nextUnit.slug,
+                        yearGroupName: nextUnit.yearGroupName,
+                        yearGroupSlug: nextUnit.yearSlug,
+                      },
+                    })
+                : undefined
+            }
           />
           <PreviousNextNav
             backgroundColorLevel={getBackgroundColorLevel(phaseSlug)}

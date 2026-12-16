@@ -5,10 +5,13 @@ import {
   getMediaQuery,
 } from "@oaknational/oak-components";
 import styled from "styled-components";
+import { useCallback } from "react";
 
 import { useStickyUnitHeader } from "./useStickyUnitHeader";
+import { useAutoDownloadUnit } from "./useAutoDownloadUnit";
 
 import UnitDownloadButton, {
+  useStartUnitDownload,
   useUnitDownloadButtonState,
 } from "@/components/TeacherComponents/UnitDownloadButton/UnitDownloadButton";
 import {
@@ -23,6 +26,7 @@ import { useTeacherBrowseAnalytics } from "@/context/TeacherBrowseAnalytics/Teac
 import { UnitDownloadExistence } from "@/components/TeacherComponents/types/downloadAndShare.types";
 import { useProgrammeState } from "@/context/TeacherBrowseAnalytics/hooks/useProgrammeState";
 import { getUnitAnalyticsProperties } from "@/context/TeacherBrowseAnalytics/utils/getAnalyticsProperties";
+import { useComplexCopyright } from "@/utils/complexCopyright/useComplexCopyright";
 
 export type UnitHeaderProps = Omit<
   CompactHeaderProps,
@@ -80,6 +84,62 @@ const UnitHeader = (props: UnitHeaderProps) => {
     setShowIncompleteMessage,
   } = downloadButtonState;
 
+  const onDownloadSuccess = useCallback(() => {
+    unitDownloaded();
+    setCurrentToastProps({
+      message: "Download started. This may take a few minutes.",
+      variant: "success",
+      autoDismiss: true,
+      autoDismissDuration: 10000,
+      showIcon: true,
+    });
+  }, [unitDownloaded, setCurrentToastProps]);
+
+  // Auto-download when arriving from a "Download next unit" link
+  const startDownload = useStartUnitDownload({
+    unitFileId: unitDownloadFileId ?? "",
+    existenceCheckFailed: unitDownloadExistence.checkFailed,
+    onDownloadSuccess,
+    setDownloadError,
+    setDownloadInProgress,
+    setShowDownloadMessage,
+    setShowIncompleteMessage,
+  });
+  const {
+    isLoaded,
+    showSignedOutLoginRequired,
+    showSignedInNotOnboarded,
+    showGeoBlocked,
+  } = useComplexCopyright({
+    loginRequired: true,
+    geoRestricted: Boolean(isGeorestrictedUnit),
+  });
+  const hasUnitDownload =
+    Boolean(unitDownloadFileId) && unitDownloadExistence.exists !== false;
+  const needsSignIn = showSignedOutLoginRequired || showSignedInNotOnboarded;
+  useAutoDownloadUnit({
+    isReady: isLoaded,
+    canDownload: hasUnitDownload && !needsSignIn && !showGeoBlocked,
+    startDownload,
+    onCannotDownload: () => {
+      let message = "This unit can't be downloaded in your region.";
+      if (!hasUnitDownload) {
+        message = "There's no download available for this unit.";
+      } else if (showSignedOutLoginRequired) {
+        message = "Sign in to download this unit.";
+      } else if (showSignedInNotOnboarded) {
+        message = "Finish setting up your account to download this unit.";
+      }
+      setCurrentToastProps({
+        message,
+        variant: "aqua",
+        autoDismiss: true,
+        autoDismissDuration: 10000,
+        showIcon: true,
+      });
+    },
+  });
+
   const unitDownloadButtonRenderer = unitDownloadFileId
     ? (isStuck: boolean) => (
         <NegativeBorderBox $width={["100%", "auto"]}>
@@ -93,16 +153,7 @@ const UnitHeader = (props: UnitHeaderProps) => {
             setShowIncompleteMessage={setShowIncompleteMessage}
             downloadInProgress={downloadInProgress}
             unitFileId={unitDownloadFileId}
-            onDownloadSuccess={() => {
-              unitDownloaded();
-              setCurrentToastProps({
-                message: "Download started. This may take a few minutes.",
-                variant: "success",
-                autoDismiss: true,
-                autoDismissDuration: 10000,
-                showIcon: true,
-              });
-            }}
+            onDownloadSuccess={onDownloadSuccess}
             showNewTag={false}
             geoRestricted={Boolean(isGeorestrictedUnit)}
             size={isStuck ? "small" : undefined}
