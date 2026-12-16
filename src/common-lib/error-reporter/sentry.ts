@@ -55,6 +55,7 @@ const getSentryConfig = ({
     sendDefaultPii: false,
     tracesSampleRate: 0.2,
     ...(typeof window !== "undefined" && {
+      // eslint-disable-next-line import/namespace -- Only exported by the browser SDK.
       integrations: [Sentry.browserSessionIntegration({ lifecycle: "page" })],
     }),
     initialScope: {

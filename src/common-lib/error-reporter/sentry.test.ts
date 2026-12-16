@@ -66,6 +66,7 @@ describe("common-lib/error-reporter/sentry", () => {
     it("should count browser sessions per page load", () => {
       initialiseSentry(null);
 
+      // eslint-disable-next-line import/namespace
       expect(Sentry.browserSessionIntegration).toHaveBeenCalledWith({
         lifecycle: "page",
       });
