@@ -123,7 +123,6 @@ const SearchView: FC<SearchViewProps> = (props) => {
                 <OakBox
                   $position={"absolute"}
                   $width={"100%"}
-                  $ph={"spacing-16"}
                   $right={"spacing-0"}
                   $pointerEvents={"none"}
                 >
@@ -132,50 +131,54 @@ const SearchView: FC<SearchViewProps> = (props) => {
                     label="Filters"
                     hasShowResultsButton={true}
                   >
-                    <OakHeading $font="heading-6" tag="h1" $mb="spacing-32">
-                      Filters
-                    </OakHeading>
-                    <SearchFilters
-                      {...searchFilters}
-                      isMobileFilter
+                    <SearchActiveFilters
+                      searchFilters={searchFilters}
                       trackSearchModified={trackSearchModified(
                         query.term,
                         track.searchFilterModified,
                       )}
                     />
+                    <OakFlex
+                      $flexDirection="column"
+                      $mh="spacing-16"
+                      $mt="spacing-24"
+                      $gap="spacing-24"
+                    >
+                      <OakHeading $font="heading-6" tag="h1">
+                        Filters
+                      </OakHeading>
+                      <SearchFilters
+                        {...searchFilters}
+                        isMobileFilter
+                        trackSearchModified={trackSearchModified(
+                          query.term,
+                          track.searchFilterModified,
+                        )}
+                      />
+                    </OakFlex>
                   </MobileFilters>
                 </OakBox>
               </OakFlex>
             </OakFlex>
-
-            <OakBox
-              $height={["spacing-0", "spacing-0", "spacing-4"]}
-              $mb={["spacing-48", "spacing-16"]}
-            >
-              <SearchActiveFilters
-                searchFilters={searchFilters}
-                trackSearchModified={trackSearchModified(
-                  query.term,
-                  track.searchFilterModified,
-                )}
-              />
-            </OakBox>
           </OakGridArea>
-
           <OakGridArea $colSpan={[12, 3]} $colStart={[1, 1]} $rowStart={2}>
             <CustomWidthFlex
               $flexDirection="column"
               $mb="spacing-32"
               $display={["none", "flex", "flex"]}
+              $gap="spacing-24"
             >
-              <OakFlex
-                $mb="spacing-24"
-                $flexDirection="column"
-                $gap="spacing-8"
-              >
+              <OakFlex $flexDirection="column" $gap="spacing-24">
                 <OakHeading tag="h2" $font="heading-6">
                   Filters
                 </OakHeading>
+                <SearchActiveFilters
+                  searchFilters={searchFilters}
+                  trackSearchModified={trackSearchModified(
+                    query.term,
+                    track.searchFilterModified,
+                  )}
+                />
                 <SkipToResultsButton element="a" href="#search-results">
                   Skip to results
                 </SkipToResultsButton>
