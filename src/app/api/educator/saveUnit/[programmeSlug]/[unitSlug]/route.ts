@@ -13,7 +13,7 @@ export async function POST(
   const { userId, getToken, sessionClaims } = await auth();
 
   const { programmeSlug, unitSlug } = await params;
-  const listTitle = "Saved content"; // default title TODO: customisable list titles
+  const listTitle = "Saved content";
 
   if (!userId) {
     return new Response(null, { status: 401 });
