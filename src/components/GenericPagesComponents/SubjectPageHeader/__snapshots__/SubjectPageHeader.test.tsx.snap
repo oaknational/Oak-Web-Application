@@ -1,0 +1,173 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`SubjectPageHeader renders correctly 1`] = `
+<div>
+  <div
+    data-overlay-container="true"
+  >
+    <div
+      class="sc-bdvwhi iatEdD"
+    >
+      <div
+        class="sc-bdvwhi sc-c07dd0b1-0 bjNchR hDfydd"
+      >
+        <div
+          class="sc-bdvwhi sc-jRQBiJ hPWTKU gCDeec"
+        >
+          <div
+            class="sc-bdvwhi sc-jRQBiJ hPWTKU buXpiY"
+          >
+            <p
+              class="sc-fKVoIy iGPSlO"
+            >
+              Key stages 1-4
+            </p>
+            <div
+              class="sc-bdvwhi sc-jRQBiJ bxuJyT jLNQrj"
+            >
+              <h1
+                class="sc-hGPAwl ceWSqo"
+              >
+                Maths
+              </h1>
+            </div>
+          </div>
+          <p
+            class="sc-fKVoIy bYtmul"
+          >
+            TEST_BODY
+          </p>
+        </div>
+        <div
+          class="sc-bdvwhi sc-jRQBiJ hPWTKU cBpORs"
+        >
+          <div
+            class="sc-bdvwhi sc-jRQBiJ hPWTKU heDWJn"
+          >
+            <div
+              class="sc-bdvwhi sc-jRQBiJ ctjFUQ heDWJn"
+            >
+              <div
+                class="sc-bdvwhi rRUGc"
+              >
+                <div
+                  class="sc-bdvwhi sc-jRQBiJ jvLJY tMmkI"
+                  data-chromatic="ignore"
+                  style="aspect-ratio: 16/9; box-sizing: content-box;"
+                />
+              </div>
+            </div>
+            <div
+              class="sc-bdvwhi sc-jRQBiJ hPWTKU kJwqHu"
+            >
+              <p
+                class="sc-fKVoIy bfcvnj"
+              >
+                TEST_VIDEO_DESCRIPTION
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div
+      aria-live="polite"
+      class="sc-bdvwhi sc-jRQBiJ sc-b7a27f76-0 kjWDfr hsWgl krUohl"
+    />
+  </div>
+  <div
+    class="sc-bdvwhi gFnpsF"
+  >
+    <div
+      class="sc-bdvwhi iwVUCi"
+      data-testid="cookie-banner"
+    >
+      <div
+        class="sc-bdvwhi iIozLH"
+      >
+        <div
+          class="sc-bdvwhi sc-jRQBiJ egBoar FWapS"
+        >
+          <div
+            class="sc-bdvwhi fIxCDL"
+          >
+            <strong
+              class="sc-iCfNyT dApWAc"
+            >
+              This site uses cookies to store information on your computer.
+            </strong>
+             
+            Some of these cookies are essential, while others help us to improve your experience by providing insights into how the site is being used.
+          </div>
+          <div
+            class="sc-bdvwhi sc-jRQBiJ hPWTKU sLqqU"
+          >
+            <div
+              class="sc-bdvwhi sc-jRQBiJ lmXuba bBQXks"
+            >
+              <button
+                class="sc-iJKPHa dwzJJG sc-iNGDOz jUVWTt"
+                data-testid="cookie-banner-reject"
+                type="button"
+              >
+                <span
+                  class="sc-iCfNyT fAQctr"
+                >
+                  Reject non-essential cookies
+                </span>
+              </button>
+            </div>
+            <div
+              class="sc-bdvwhi sc-eggkz giIlgC iXJDXQ"
+            >
+              <div
+                class="sc-bdvwhi kAFHfV grey-shadow"
+              />
+              <div
+                class="sc-bdvwhi kAFHfV yellow-shadow"
+              />
+              <button
+                class="sc-furwPO sc-iqsgXZ eQRPqU bpUfmH internal-button"
+              >
+                <div
+                  class="sc-bdvwhi sc-jRQBiJ hPWTKU fLWKpS"
+                >
+                  <span
+                    class="sc-iCfNyT gaSeFZ"
+                  >
+                    Cookie settings
+                  </span>
+                </div>
+              </button>
+            </div>
+            <div
+              class="sc-bdvwhi sc-eggkz giIlgC iXJDXQ"
+            >
+              <div
+                class="sc-bdvwhi kAFHfV grey-shadow"
+              />
+              <div
+                class="sc-bdvwhi kAFHfV yellow-shadow"
+              />
+              <button
+                class="sc-furwPO sc-iqsgXZ xrJiU kpPtpO internal-button"
+                data-testid="cookie-banner-accept"
+              >
+                <div
+                  class="sc-bdvwhi sc-jRQBiJ hPWTKU fLWKpS"
+                >
+                  <span
+                    class="sc-iCfNyT gaSeFZ"
+                  >
+                    Accept all cookies
+                  </span>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
