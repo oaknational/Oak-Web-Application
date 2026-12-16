@@ -38,7 +38,7 @@ const withBundleAnalyzer = buildWithBundleAnalyzer({
 });
 
 // https://nextjs.org/docs/api-reference/next.config.js/introduction
-export default async (phase: string): Promise<NextConfig> => {
+const createNextConfig = async (phase: string): Promise<NextConfig> => {
   let oakConfig: OakConfig;
 
   let releaseStage;
@@ -664,3 +664,5 @@ if (process.env.NEXT_PUBLIC_SENTRY_ENABLED === "true") {
     disableLogger: true,
   });
 }
+
+export default createNextConfig;
