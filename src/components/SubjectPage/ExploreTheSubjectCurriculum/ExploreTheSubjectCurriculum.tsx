@@ -60,7 +60,7 @@ export default function ExploreTheSubjectCurriculum({
             value={bodyRaw}
           />
         </OakFlex>
-        <OakGrid $cg="spacing-16" row-gap="spacing-32">
+        <OakGrid $cg="spacing-16" $rg="spacing-32">
           {enablePrimaryBody && (
             <ExploreTheSubjectCurriculumCard
               phase="Primary"
@@ -80,7 +80,6 @@ export default function ExploreTheSubjectCurriculum({
 }
 
 // TO DO
-// - type checks
 // - tests
 // - check spacing/font sizes
 // story controls?
