@@ -108,12 +108,7 @@ const MobileFilters: FC<MobileFiltersProps> = (props) => {
           )
         }
       >
-        <OakFlex
-          $flexDirection={"column"}
-          $width={"100%"}
-          $height={"100%"}
-          $ph={"spacing-16"}
-        >
+        <OakFlex $flexDirection={"column"} $width={"100%"} $height={"100%"}>
           {children}
         </OakFlex>
       </OakInformativeModal>

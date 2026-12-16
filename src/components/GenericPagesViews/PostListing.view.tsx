@@ -105,7 +105,7 @@ const PostListing: FC<PostListingProps> = ({
             <MobileFilters page={page} label={CATEGORY_NAV_LABEL}>
               <PostCategoryList
                 $pv={"spacing-24"}
-                $ph={"spacing-16"}
+                $ph={"spacing-32"}
                 categories={categories}
                 selectedCategorySlug={categorySlug}
                 page={page}

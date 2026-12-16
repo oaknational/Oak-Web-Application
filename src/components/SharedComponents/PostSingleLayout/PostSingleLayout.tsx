@@ -43,7 +43,7 @@ const PostSingleLayout: FC<PostSingleLayoutProps> = (props) => {
           <MobileFilters page={page} withBackButton label={CATEGORY_NAV_LABEL}>
             <PostCategoryList
               $pv={"spacing-24"}
-              $ph={"spacing-16"}
+              $ph={"spacing-32"}
               categories={categories}
               page={page}
             />
