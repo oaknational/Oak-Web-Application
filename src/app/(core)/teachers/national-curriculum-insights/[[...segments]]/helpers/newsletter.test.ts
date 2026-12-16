@@ -26,7 +26,6 @@ describe("Insights newsletter destination", () => {
     const data = {
       name: "Example Teacher",
       email: "teacher@example.com",
-      userRole: "" as const,
       eduRole: insightsNewsletterRoleValue(
         "Subject lead or head of department",
       ),

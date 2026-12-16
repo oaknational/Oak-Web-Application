@@ -176,7 +176,6 @@ const CampaignNewsletterSignup: FC<CampaignNewsletterSignupProps> = ({
         await onHubspotSubmit({
           ...schoolData,
           email: data.email,
-          userRole: "",
           eduRole: data.eduRole ?? "",
           name: data.name,
         });
@@ -279,7 +278,7 @@ const CampaignNewsletterSignup: FC<CampaignNewsletterSignupProps> = ({
                       htmlFor={"newsletter-eduRole"}
                       as="label"
                       $font={"heading-7"}
-                      $background={"bg-success"}
+                      $background={"bg-decorative1-main"}
                       $zIndex="in-front"
                       $position="absolute"
                       $left={"spacing-4"}

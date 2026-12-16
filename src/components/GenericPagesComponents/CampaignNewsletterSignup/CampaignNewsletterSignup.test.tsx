@@ -162,7 +162,6 @@ describe("CampaignNewsletterSignup", () => {
         school: "notListed",
         schoolName: undefined,
         email: "test@example.com",
-        userRole: "",
         eduRole: "",
         name: "Test",
       });

@@ -2027,7 +2027,7 @@ exports[`pages/about/meet-the-team.tsx renders 1`] = `
   background: #ffffff;
 }
 
-.c149:focus {
+.c149:focus-visible {
   box-shadow: 0 0 0 0.125rem rgba(255, 229, 85, 100%),0 0 0 0.3rem rgba(87, 87, 87, 100%);
 }
 
@@ -2036,7 +2036,8 @@ exports[`pages/about/meet-the-team.tsx renders 1`] = `
   appearance: base-select;
   border-bottom-left-radius: 0.25rem;
   border-bottom-right-radius: 0.25rem;
-  overflow: visible;
+  max-height: 220px;
+  overflow-y: auto;
   border: 0.125rem solid;
   border-color: #222222;
   border-radius: 0.25rem;
@@ -2095,15 +2096,20 @@ exports[`pages/about/meet-the-team.tsx renders 1`] = `
   outline: none;
   font: 1rem;
   font-weight: 300;
-  border-radius: 0.125rem;
+  border-radius: 0.25rem;
   padding-left: 1rem;
   padding-right: 1rem;
   padding-top: 0.5rem;
   padding-bottom: 0.5rem;
 }
 
-.c150:focus {
-  box-shadow: 0 0 0 0.125rem rgba(255, 229, 85, 100%),0 0 0 0.3rem rgba(87, 87, 87, 100%);
+.c150:checked:not(:disabled) {
+  background: #222222;
+  color: #ffffff;
+}
+
+.c150:focus-visible {
+  box-shadow: inset 0 0 0 0.125rem #575757,inset 0 0 0 0.3rem #ffe555;
 }
 
 .c150:disabled {
@@ -2112,7 +2118,7 @@ exports[`pages/about/meet-the-team.tsx renders 1`] = `
   cursor: not-allowed;
 }
 
-.c150:active:not(:disabled) {
+.c150:active:not(:disabled):not(:checked) {
   background: initial;
 }
 
@@ -2127,15 +2133,20 @@ exports[`pages/about/meet-the-team.tsx renders 1`] = `
   outline: none;
   font: 1rem;
   font-weight: 500;
-  border-radius: 0.125rem;
+  border-radius: 0.25rem;
   padding-left: 1rem;
   padding-right: 1rem;
   padding-top: 0.5rem;
   padding-bottom: 0.5rem;
 }
 
-.c151:focus {
-  box-shadow: 0 0 0 0.125rem rgba(255, 229, 85, 100%),0 0 0 0.3rem rgba(87, 87, 87, 100%);
+.c151:checked:not(:disabled) {
+  background: #222222;
+  color: #ffffff;
+}
+
+.c151:focus-visible {
+  box-shadow: inset 0 0 0 0.125rem #575757,inset 0 0 0 0.3rem #ffe555;
 }
 
 .c151:disabled {
@@ -2144,7 +2155,7 @@ exports[`pages/about/meet-the-team.tsx renders 1`] = `
   cursor: not-allowed;
 }
 
-.c151:active:not(:disabled) {
+.c151:active:not(:disabled):not(:checked) {
   background: initial;
 }
 
@@ -4945,7 +4956,7 @@ exports[`pages/about/meet-the-team.tsx renders 1`] = `
                         >
                           <label
                             class="c145"
-                            for="react-use-id-test-result-newsletter-signup-userrole"
+                            for="react-use-id-test-result-newsletter-signup-edu-role"
                             id="react-use-id-test-result-role-label"
                             style="top: -1.25rem;"
                           >
@@ -4956,8 +4967,8 @@ exports[`pages/about/meet-the-team.tsx renders 1`] = `
                           >
                             <select
                               class="c149"
-                              id="react-use-id-test-result-newsletter-signup-userrole"
-                              name="userRole"
+                              id="react-use-id-test-result-newsletter-signup-edu-role"
+                              name="eduRole"
                             >
                               <option
                                 class="c150"
@@ -4968,21 +4979,63 @@ exports[`pages/about/meet-the-team.tsx renders 1`] = `
                               </option>
                               <option
                                 class="c151"
-                                value="Teacher"
+                                value="Classroom teacher"
                               >
-                                Teacher
+                                Classroom teacher
+                              </option>
+                              <option
+                                class="c151"
+                                value="Subject lead or head of department"
+                              >
+                                Subject lead or head of department
+                              </option>
+                              <option
+                                class="c151"
+                                value="Senior leader"
+                              >
+                                Senior leader
+                              </option>
+                              <option
+                                class="c151"
+                                value="Headteacher or principal"
+                              >
+                                Headteacher or principal
+                              </option>
+                              <option
+                                class="c151"
+                                value="Trust leader"
+                              >
+                                Trust leader
+                              </option>
+                              <option
+                                class="c151"
+                                value="Teaching assistant or support staff"
+                              >
+                                Teaching assistant or support staff
+                              </option>
+                              <option
+                                class="c151"
+                                value="Trainee Teacher"
+                              >
+                                Trainee teacher
+                              </option>
+                              <option
+                                class="c151"
+                                value="Not in a school"
+                              >
+                                Not in a school
+                              </option>
+                              <option
+                                class="c151"
+                                value="Pupil"
+                              >
+                                Pupil
                               </option>
                               <option
                                 class="c151"
                                 value="Parent"
                               >
                                 Parent
-                              </option>
-                              <option
-                                class="c151"
-                                value="Student"
-                              >
-                                Pupil
                               </option>
                               <option
                                 class="c151"

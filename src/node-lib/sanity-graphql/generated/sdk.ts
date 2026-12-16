@@ -2701,6 +2701,23 @@ export type MuxVideoSorting = {
   _type?: InputMaybe<SortOrder>;
 };
 
+export type NationalCurriculumInsightsArticleSection = {
+  __typename?: 'NationalCurriculumInsightsArticleSection';
+  _key?: Maybe<Scalars['String']['output']>;
+  _type?: Maybe<Scalars['String']['output']>;
+  sections?: Maybe<Array<Maybe<NationalCurriculumInsightsChangesSectionOrNationalCurriculumInsightsChecklistSectionOrNationalCurriculumInsightsConfidenceSectionOrNationalCurriculumInsightsPreparationSectionOrNationalCurriculumInsightsUnchangedSection>>>;
+};
+
+export type NationalCurriculumInsightsArticleSectionFilter = {
+  _key?: InputMaybe<StringFilter>;
+  _type?: InputMaybe<StringFilter>;
+};
+
+export type NationalCurriculumInsightsArticleSectionSorting = {
+  _key?: InputMaybe<SortOrder>;
+  _type?: InputMaybe<SortOrder>;
+};
+
 export type NationalCurriculumInsightsAtAGlance = {
   __typename?: 'NationalCurriculumInsightsAtAGlance';
   _key?: Maybe<Scalars['String']['output']>;
@@ -2716,6 +2733,128 @@ export type NationalCurriculumInsightsAtAGlanceFilter = {
 export type NationalCurriculumInsightsAtAGlanceSorting = {
   _key?: InputMaybe<SortOrder>;
   _type?: InputMaybe<SortOrder>;
+};
+
+export type NationalCurriculumInsightsChange = {
+  __typename?: 'NationalCurriculumInsightsChange';
+  _key?: Maybe<Scalars['String']['output']>;
+  _type?: Maybe<Scalars['String']['output']>;
+  detailRaw?: Maybe<Scalars['JSON']['output']>;
+  /** The highlighted title stays visible when the explanation is closed. */
+  title?: Maybe<Scalars['String']['output']>;
+  /** Explain the implication for teaching. This stays visible above the fold. */
+  whyItMatters?: Maybe<Scalars['String']['output']>;
+};
+
+export type NationalCurriculumInsightsChangeFilter = {
+  _key?: InputMaybe<StringFilter>;
+  _type?: InputMaybe<StringFilter>;
+  title?: InputMaybe<StringFilter>;
+  whyItMatters?: InputMaybe<StringFilter>;
+};
+
+export type NationalCurriculumInsightsChangeSorting = {
+  _key?: InputMaybe<SortOrder>;
+  _type?: InputMaybe<SortOrder>;
+  title?: InputMaybe<SortOrder>;
+  whyItMatters?: InputMaybe<SortOrder>;
+};
+
+export type NationalCurriculumInsightsChangesSection = {
+  __typename?: 'NationalCurriculumInsightsChangesSection';
+  _key?: Maybe<Scalars['String']['output']>;
+  _type?: Maybe<Scalars['String']['output']>;
+  changes?: Maybe<Array<Maybe<NationalCurriculumInsightsChange>>>;
+  heading?: Maybe<Scalars['String']['output']>;
+  /** A short menu label. Leave empty to use the section heading. */
+  navigationLabel?: Maybe<Scalars['String']['output']>;
+};
+
+export type NationalCurriculumInsightsChangesSectionFilter = {
+  _key?: InputMaybe<StringFilter>;
+  _type?: InputMaybe<StringFilter>;
+  heading?: InputMaybe<StringFilter>;
+  navigationLabel?: InputMaybe<StringFilter>;
+};
+
+export type NationalCurriculumInsightsChangesSectionOrNationalCurriculumInsightsChecklistSectionOrNationalCurriculumInsightsConfidenceSectionOrNationalCurriculumInsightsPreparationSectionOrNationalCurriculumInsightsUnchangedSection = NationalCurriculumInsightsChangesSection | NationalCurriculumInsightsChecklistSection | NationalCurriculumInsightsConfidenceSection | NationalCurriculumInsightsPreparationSection | NationalCurriculumInsightsUnchangedSection;
+
+export type NationalCurriculumInsightsChangesSectionSorting = {
+  _key?: InputMaybe<SortOrder>;
+  _type?: InputMaybe<SortOrder>;
+  heading?: InputMaybe<SortOrder>;
+  navigationLabel?: InputMaybe<SortOrder>;
+};
+
+export type NationalCurriculumInsightsChecklistItem = {
+  __typename?: 'NationalCurriculumInsightsChecklistItem';
+  _key?: Maybe<Scalars['String']['output']>;
+  _type?: Maybe<Scalars['String']['output']>;
+  contentRaw?: Maybe<Scalars['JSON']['output']>;
+};
+
+export type NationalCurriculumInsightsChecklistItemFilter = {
+  _key?: InputMaybe<StringFilter>;
+  _type?: InputMaybe<StringFilter>;
+};
+
+export type NationalCurriculumInsightsChecklistItemSorting = {
+  _key?: InputMaybe<SortOrder>;
+  _type?: InputMaybe<SortOrder>;
+};
+
+export type NationalCurriculumInsightsChecklistSection = {
+  __typename?: 'NationalCurriculumInsightsChecklistSection';
+  _key?: Maybe<Scalars['String']['output']>;
+  _type?: Maybe<Scalars['String']['output']>;
+  audience?: Maybe<Scalars['String']['output']>;
+  heading?: Maybe<Scalars['String']['output']>;
+  items?: Maybe<Array<Maybe<NationalCurriculumInsightsChecklistItem>>>;
+  /** A short menu label. Leave empty to use the section heading. */
+  navigationLabel?: Maybe<Scalars['String']['output']>;
+};
+
+export type NationalCurriculumInsightsChecklistSectionFilter = {
+  _key?: InputMaybe<StringFilter>;
+  _type?: InputMaybe<StringFilter>;
+  audience?: InputMaybe<StringFilter>;
+  heading?: InputMaybe<StringFilter>;
+  navigationLabel?: InputMaybe<StringFilter>;
+};
+
+export type NationalCurriculumInsightsChecklistSectionSorting = {
+  _key?: InputMaybe<SortOrder>;
+  _type?: InputMaybe<SortOrder>;
+  audience?: InputMaybe<SortOrder>;
+  heading?: InputMaybe<SortOrder>;
+  navigationLabel?: InputMaybe<SortOrder>;
+};
+
+export type NationalCurriculumInsightsConfidenceSection = {
+  __typename?: 'NationalCurriculumInsightsConfidenceSection';
+  _key?: Maybe<Scalars['String']['output']>;
+  _type?: Maybe<Scalars['String']['output']>;
+  bodyRaw?: Maybe<Scalars['JSON']['output']>;
+  cta?: Maybe<Cta>;
+  heading?: Maybe<Scalars['String']['output']>;
+  /** A short menu label. Leave empty to use the section heading. */
+  navigationLabel?: Maybe<Scalars['String']['output']>;
+};
+
+export type NationalCurriculumInsightsConfidenceSectionFilter = {
+  _key?: InputMaybe<StringFilter>;
+  _type?: InputMaybe<StringFilter>;
+  cta?: InputMaybe<CtaFilter>;
+  heading?: InputMaybe<StringFilter>;
+  navigationLabel?: InputMaybe<StringFilter>;
+};
+
+export type NationalCurriculumInsightsConfidenceSectionSorting = {
+  _key?: InputMaybe<SortOrder>;
+  _type?: InputMaybe<SortOrder>;
+  cta?: InputMaybe<CtaSorting>;
+  heading?: InputMaybe<SortOrder>;
+  navigationLabel?: InputMaybe<SortOrder>;
 };
 
 export type NationalCurriculumInsightsDownloadSection = {
@@ -2871,12 +3010,35 @@ export type NationalCurriculumInsightsGuidancePageSorting = {
   title?: InputMaybe<SortOrder>;
 };
 
+export type NationalCurriculumInsightsHeaderSection = {
+  __typename?: 'NationalCurriculumInsightsHeaderSection';
+  _key?: Maybe<Scalars['String']['output']>;
+  _type?: Maybe<Scalars['String']['output']>;
+  bodyRaw?: Maybe<Scalars['JSON']['output']>;
+  heading?: Maybe<Scalars['String']['output']>;
+  /** The editorial review date for this page and its Word download. */
+  lastUpdatedAt?: Maybe<Scalars['Date']['output']>;
+};
+
+export type NationalCurriculumInsightsHeaderSectionFilter = {
+  _key?: InputMaybe<StringFilter>;
+  _type?: InputMaybe<StringFilter>;
+  heading?: InputMaybe<StringFilter>;
+  lastUpdatedAt?: InputMaybe<DateFilter>;
+};
+
+export type NationalCurriculumInsightsHeaderSectionSorting = {
+  _key?: InputMaybe<SortOrder>;
+  _type?: InputMaybe<SortOrder>;
+  heading?: InputMaybe<SortOrder>;
+  lastUpdatedAt?: InputMaybe<SortOrder>;
+};
+
 export type NationalCurriculumInsightsHeroSection = {
   __typename?: 'NationalCurriculumInsightsHeroSection';
   _key?: Maybe<Scalars['String']['output']>;
   _type?: Maybe<Scalars['String']['output']>;
   authorImage?: Maybe<ImageWithAltText>;
-  /** Optional byline shown on subject, phase and key-stage pages. */
   authorName?: Maybe<Scalars['String']['output']>;
   authorRole?: Maybe<Scalars['String']['output']>;
   bodyRaw?: Maybe<Scalars['JSON']['output']>;
@@ -2885,9 +3047,7 @@ export type NationalCurriculumInsightsHeroSection = {
   ctaLabel?: Maybe<Scalars['String']['output']>;
   heading?: Maybe<Scalars['String']['output']>;
   image?: Maybe<ImageWithAltText>;
-  /** Optional heading for the publication or review note shown beside the byline. */
   statusHeading?: Maybe<Scalars['String']['output']>;
-  /** Optional publication or review message shown alongside the byline. */
   statusMessage?: Maybe<Scalars['String']['output']>;
 };
 
@@ -2933,7 +3093,9 @@ export type NationalCurriculumInsightsHub = Document & {
   /** Date the document was last modified */
   _updatedAt?: Maybe<Scalars['DateTime']['output']>;
   modules?: Maybe<Array<Maybe<NationalCurriculumInsightsDownloadSectionOrNationalCurriculumInsightsFaqSectionOrNationalCurriculumInsightsGuidanceIntroSectionOrNationalCurriculumInsightsHeroSectionOrNationalCurriculumInsightsImageTextSectionOrNationalCurriculumInsightsKeyStageCardsSectionOrNationalCurriculumInsightsNewsletterSectionOrNationalCurriculumInsightsOverviewSectionOrNationalCurriculumInsightsPhaseCardsSectionOrNationalCurriculumInsightsPhaseNavigationSectionOrNationalCurriculumInsightsPromotionalHeadingSectionOrNationalCurriculumInsightsQuoteSectionOrNationalCurriculumInsightsRichTextSectionOrNationalCurriculumInsightsSubjectNavigationSectionOrNationalCurriculumInsightsTableSectionOrNationalCurriculumInsightsVideoCardsSection>>>;
+  phaseLinks?: Maybe<Array<Maybe<NationalCurriculumInsightsSubjectPhaseLink>>>;
   seo?: Maybe<Seo>;
+  subjectOverviewLinks?: Maybe<Array<Maybe<NationalCurriculumInsightsSubjectOverviewLink>>>;
   subjects?: Maybe<Array<Maybe<NationalCurriculumInsightsSubject>>>;
   summary?: Maybe<Scalars['String']['output']>;
   title?: Maybe<Scalars['String']['output']>;
@@ -2978,6 +3140,7 @@ export type NationalCurriculumInsightsImageTextSection = {
   imagePosition?: Maybe<Scalars['String']['output']>;
   /** Use this when the guidance illustration should face the text. */
   mirrorImage?: Maybe<Scalars['Boolean']['output']>;
+  video?: Maybe<Video>;
 };
 
 export type NationalCurriculumInsightsImageTextSectionFilter = {
@@ -2990,6 +3153,7 @@ export type NationalCurriculumInsightsImageTextSectionFilter = {
   image?: InputMaybe<ImageWithAltTextFilter>;
   imagePosition?: InputMaybe<StringFilter>;
   mirrorImage?: InputMaybe<BooleanFilter>;
+  video?: InputMaybe<VideoFilter>;
 };
 
 export type NationalCurriculumInsightsImageTextSectionSorting = {
@@ -3034,16 +3198,24 @@ export type NationalCurriculumInsightsKeyStageCardsSection = {
   _key?: Maybe<Scalars['String']['output']>;
   _type?: Maybe<Scalars['String']['output']>;
   cards?: Maybe<Array<Maybe<NationalCurriculumInsightsKeyStageCard>>>;
+  /** Optional heading above the links, such as Read more about history curriculum changes. */
+  heading?: Maybe<Scalars['String']['output']>;
+  /** Use this for subjects that link straight to key-stage pages, such as languages. */
+  linkFromSubjectOverview?: Maybe<Scalars['Boolean']['output']>;
 };
 
 export type NationalCurriculumInsightsKeyStageCardsSectionFilter = {
   _key?: InputMaybe<StringFilter>;
   _type?: InputMaybe<StringFilter>;
+  heading?: InputMaybe<StringFilter>;
+  linkFromSubjectOverview?: InputMaybe<BooleanFilter>;
 };
 
 export type NationalCurriculumInsightsKeyStageCardsSectionSorting = {
   _key?: InputMaybe<SortOrder>;
   _type?: InputMaybe<SortOrder>;
+  heading?: InputMaybe<SortOrder>;
+  linkFromSubjectOverview?: InputMaybe<SortOrder>;
 };
 
 export type NationalCurriculumInsightsKeyStagePage = Document & {
@@ -3064,7 +3236,7 @@ export type NationalCurriculumInsightsKeyStagePage = Document & {
   modules?: Maybe<Array<Maybe<NationalCurriculumInsightsDownloadSectionOrNationalCurriculumInsightsFaqSectionOrNationalCurriculumInsightsGuidanceIntroSectionOrNationalCurriculumInsightsHeroSectionOrNationalCurriculumInsightsImageTextSectionOrNationalCurriculumInsightsKeyStageCardsSectionOrNationalCurriculumInsightsNewsletterSectionOrNationalCurriculumInsightsOverviewSectionOrNationalCurriculumInsightsPhaseCardsSectionOrNationalCurriculumInsightsPhaseNavigationSectionOrNationalCurriculumInsightsPromotionalHeadingSectionOrNationalCurriculumInsightsQuoteSectionOrNationalCurriculumInsightsRichTextSectionOrNationalCurriculumInsightsSubjectNavigationSectionOrNationalCurriculumInsightsTableSectionOrNationalCurriculumInsightsVideoCardsSection>>>;
   seo?: Maybe<Seo>;
   summary?: Maybe<Scalars['String']['output']>;
-  /** Used in Studio and as a safe fallback. Visible headings should normally come from the ordered modules. */
+  /** Used in Studio and page metadata. The page header owns its visible heading. */
   title?: Maybe<Scalars['String']['output']>;
 };
 
@@ -3128,7 +3300,6 @@ export type NationalCurriculumInsightsNewsletterSection = {
   benefits?: Maybe<Array<Maybe<Scalars['String']['output']>>>;
   benefitsHeading?: Maybe<Scalars['String']['output']>;
   buttonLabel?: Maybe<Scalars['String']['output']>;
-  /** National Curriculum Insights signups use the application's global newsletter form. This retained field is ignored. */
   formId?: Maybe<Scalars['String']['output']>;
   heading?: Maybe<Scalars['String']['output']>;
   illustration?: Maybe<ImageWithAltText>;
@@ -3164,18 +3335,21 @@ export type NationalCurriculumInsightsOverviewSection = {
   _type?: Maybe<Scalars['String']['output']>;
   bodyRaw?: Maybe<Scalars['JSON']['output']>;
   heading?: Maybe<Scalars['String']['output']>;
+  quote?: Maybe<NationalCurriculumInsightsQuoteSection>;
 };
 
 export type NationalCurriculumInsightsOverviewSectionFilter = {
   _key?: InputMaybe<StringFilter>;
   _type?: InputMaybe<StringFilter>;
   heading?: InputMaybe<StringFilter>;
+  quote?: InputMaybe<NationalCurriculumInsightsQuoteSectionFilter>;
 };
 
 export type NationalCurriculumInsightsOverviewSectionSorting = {
   _key?: InputMaybe<SortOrder>;
   _type?: InputMaybe<SortOrder>;
   heading?: InputMaybe<SortOrder>;
+  quote?: InputMaybe<NationalCurriculumInsightsQuoteSectionSorting>;
 };
 
 export type NationalCurriculumInsightsPage = Document & {
@@ -3191,13 +3365,15 @@ export type NationalCurriculumInsightsPage = Document & {
   _type?: Maybe<Scalars['String']['output']>;
   /** Date the document was last modified */
   _updatedAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Choose the Word layout for this phase. Whole phase uses this page only. Both key stages requires both pages. Single key stage supports Primary KS2 or Secondary KS3. */
+  downloadLayout?: Maybe<Scalars['String']['output']>;
   keyStages?: Maybe<Array<Maybe<NationalCurriculumInsightsKeyStagePageReference>>>;
   modules?: Maybe<Array<Maybe<NationalCurriculumInsightsDownloadSectionOrNationalCurriculumInsightsFaqSectionOrNationalCurriculumInsightsGuidanceIntroSectionOrNationalCurriculumInsightsHeroSectionOrNationalCurriculumInsightsImageTextSectionOrNationalCurriculumInsightsKeyStageCardsSectionOrNationalCurriculumInsightsNewsletterSectionOrNationalCurriculumInsightsOverviewSectionOrNationalCurriculumInsightsPhaseCardsSectionOrNationalCurriculumInsightsPhaseNavigationSectionOrNationalCurriculumInsightsPromotionalHeadingSectionOrNationalCurriculumInsightsQuoteSectionOrNationalCurriculumInsightsRichTextSectionOrNationalCurriculumInsightsSubjectNavigationSectionOrNationalCurriculumInsightsTableSectionOrNationalCurriculumInsightsVideoCardsSection>>>;
   /** The subject phase that can reference this page. The subject itself is the Overview page and controls the URL. */
   pageType?: Maybe<Scalars['String']['output']>;
   seo?: Maybe<Seo>;
   summary?: Maybe<Scalars['String']['output']>;
-  /** Used in Studio and as a safe fallback. Visible headings should normally come from the ordered modules. */
+  /** Used in Studio and page metadata. The page header owns its visible heading. */
   title?: Maybe<Scalars['String']['output']>;
 };
 
@@ -3210,6 +3386,7 @@ export type NationalCurriculumInsightsPageFilter = {
   _rev?: InputMaybe<StringFilter>;
   _type?: InputMaybe<StringFilter>;
   _updatedAt?: InputMaybe<DatetimeFilter>;
+  downloadLayout?: InputMaybe<StringFilter>;
   pageType?: InputMaybe<StringFilter>;
   seo?: InputMaybe<SeoFilter>;
   summary?: InputMaybe<StringFilter>;
@@ -3223,6 +3400,7 @@ export type NationalCurriculumInsightsPageSorting = {
   _rev?: InputMaybe<SortOrder>;
   _type?: InputMaybe<SortOrder>;
   _updatedAt?: InputMaybe<SortOrder>;
+  downloadLayout?: InputMaybe<SortOrder>;
   pageType?: InputMaybe<SortOrder>;
   seo?: InputMaybe<SeoSorting>;
   summary?: InputMaybe<SortOrder>;
@@ -3296,6 +3474,58 @@ export type NationalCurriculumInsightsPhaseNavigationSectionSorting = {
   secondaryLabel?: InputMaybe<SortOrder>;
 };
 
+export type NationalCurriculumInsightsPreparationSection = {
+  __typename?: 'NationalCurriculumInsightsPreparationSection';
+  _key?: Maybe<Scalars['String']['output']>;
+  _type?: Maybe<Scalars['String']['output']>;
+  attribution?: Maybe<Scalars['String']['output']>;
+  heading?: Maybe<Scalars['String']['output']>;
+  image?: Maybe<ImageWithAltText>;
+  /** A short menu label. Leave empty to use the section heading. */
+  navigationLabel?: Maybe<Scalars['String']['output']>;
+  role?: Maybe<Scalars['String']['output']>;
+  steps?: Maybe<Array<Maybe<NationalCurriculumInsightsPreparationStep>>>;
+};
+
+export type NationalCurriculumInsightsPreparationSectionFilter = {
+  _key?: InputMaybe<StringFilter>;
+  _type?: InputMaybe<StringFilter>;
+  attribution?: InputMaybe<StringFilter>;
+  heading?: InputMaybe<StringFilter>;
+  image?: InputMaybe<ImageWithAltTextFilter>;
+  navigationLabel?: InputMaybe<StringFilter>;
+  role?: InputMaybe<StringFilter>;
+};
+
+export type NationalCurriculumInsightsPreparationSectionSorting = {
+  _key?: InputMaybe<SortOrder>;
+  _type?: InputMaybe<SortOrder>;
+  attribution?: InputMaybe<SortOrder>;
+  heading?: InputMaybe<SortOrder>;
+  image?: InputMaybe<ImageWithAltTextSorting>;
+  navigationLabel?: InputMaybe<SortOrder>;
+  role?: InputMaybe<SortOrder>;
+};
+
+export type NationalCurriculumInsightsPreparationStep = {
+  __typename?: 'NationalCurriculumInsightsPreparationStep';
+  _key?: Maybe<Scalars['String']['output']>;
+  _type?: Maybe<Scalars['String']['output']>;
+  text?: Maybe<Scalars['String']['output']>;
+};
+
+export type NationalCurriculumInsightsPreparationStepFilter = {
+  _key?: InputMaybe<StringFilter>;
+  _type?: InputMaybe<StringFilter>;
+  text?: InputMaybe<StringFilter>;
+};
+
+export type NationalCurriculumInsightsPreparationStepSorting = {
+  _key?: InputMaybe<SortOrder>;
+  _type?: InputMaybe<SortOrder>;
+  text?: InputMaybe<SortOrder>;
+};
+
 export type NationalCurriculumInsightsPromotionalHeadingSection = {
   __typename?: 'NationalCurriculumInsightsPromotionalHeadingSection';
   _key?: Maybe<Scalars['String']['output']>;
@@ -3324,6 +3554,7 @@ export type NationalCurriculumInsightsQuoteSection = {
   _type?: Maybe<Scalars['String']['output']>;
   attribution?: Maybe<Scalars['String']['output']>;
   image?: Maybe<ImageWithAltText>;
+  /** Quotation marks will be added automatically */
   quote?: Maybe<Scalars['String']['output']>;
   role?: Maybe<Scalars['String']['output']>;
 };
@@ -3408,10 +3639,30 @@ export type NationalCurriculumInsightsSubjectFilter = {
   title?: InputMaybe<StringFilter>;
 };
 
+export type NationalCurriculumInsightsSubjectLinksSection = {
+  __typename?: 'NationalCurriculumInsightsSubjectLinksSection';
+  _key?: Maybe<Scalars['String']['output']>;
+  _type?: Maybe<Scalars['String']['output']>;
+  heading?: Maybe<Scalars['String']['output']>;
+};
+
+export type NationalCurriculumInsightsSubjectLinksSectionFilter = {
+  _key?: InputMaybe<StringFilter>;
+  _type?: InputMaybe<StringFilter>;
+  heading?: InputMaybe<StringFilter>;
+};
+
+export type NationalCurriculumInsightsSubjectLinksSectionSorting = {
+  _key?: InputMaybe<SortOrder>;
+  _type?: InputMaybe<SortOrder>;
+  heading?: InputMaybe<SortOrder>;
+};
+
 export type NationalCurriculumInsightsSubjectNavigationSection = {
   __typename?: 'NationalCurriculumInsightsSubjectNavigationSection';
   _key?: Maybe<Scalars['String']['output']>;
   _type?: Maybe<Scalars['String']['output']>;
+  heading?: Maybe<Scalars['String']['output']>;
   phases?: Maybe<Array<Maybe<Scalars['String']['output']>>>;
   primaryHeading?: Maybe<Scalars['String']['output']>;
   secondaryHeading?: Maybe<Scalars['String']['output']>;
@@ -3420,6 +3671,7 @@ export type NationalCurriculumInsightsSubjectNavigationSection = {
 export type NationalCurriculumInsightsSubjectNavigationSectionFilter = {
   _key?: InputMaybe<StringFilter>;
   _type?: InputMaybe<StringFilter>;
+  heading?: InputMaybe<StringFilter>;
   primaryHeading?: InputMaybe<StringFilter>;
   secondaryHeading?: InputMaybe<StringFilter>;
 };
@@ -3427,8 +3679,69 @@ export type NationalCurriculumInsightsSubjectNavigationSectionFilter = {
 export type NationalCurriculumInsightsSubjectNavigationSectionSorting = {
   _key?: InputMaybe<SortOrder>;
   _type?: InputMaybe<SortOrder>;
+  heading?: InputMaybe<SortOrder>;
   primaryHeading?: InputMaybe<SortOrder>;
   secondaryHeading?: InputMaybe<SortOrder>;
+};
+
+export type NationalCurriculumInsightsSubjectOverviewLink = {
+  __typename?: 'NationalCurriculumInsightsSubjectOverviewLink';
+  _key?: Maybe<Scalars['String']['output']>;
+  _type?: Maybe<Scalars['String']['output']>;
+  /** Use an Oak icon name, such as subject-science or subject-cooking-nutrition. */
+  iconName?: Maybe<Scalars['String']['output']>;
+  /** Choose design and technology for the cooking and nutrition link. */
+  subject?: Maybe<NationalCurriculumInsightsSubject>;
+  title?: Maybe<Scalars['String']['output']>;
+};
+
+export type NationalCurriculumInsightsSubjectOverviewLinkFilter = {
+  _key?: InputMaybe<StringFilter>;
+  _type?: InputMaybe<StringFilter>;
+  iconName?: InputMaybe<StringFilter>;
+  subject?: InputMaybe<NationalCurriculumInsightsSubjectFilter>;
+  title?: InputMaybe<StringFilter>;
+};
+
+export type NationalCurriculumInsightsSubjectOverviewLinkSorting = {
+  _key?: InputMaybe<SortOrder>;
+  _type?: InputMaybe<SortOrder>;
+  iconName?: InputMaybe<SortOrder>;
+  title?: InputMaybe<SortOrder>;
+};
+
+export type NationalCurriculumInsightsSubjectPhaseLink = {
+  __typename?: 'NationalCurriculumInsightsSubjectPhaseLink';
+  _key?: Maybe<Scalars['String']['output']>;
+  _type?: Maybe<Scalars['String']['output']>;
+  /** Optional Oak subject icon name, such as subject-cooking-nutrition. Leave blank to use the destination subject's icon. View available icons in the Oak component library. */
+  iconName?: Maybe<Scalars['String']['output']>;
+  /** Optional. Choose a key stage to link directly to that page, such as KS2 for a Primary language link or KS3 for Secondary. Leave blank to link to the phase page. */
+  keyStage?: Maybe<Scalars['String']['output']>;
+  phase?: Maybe<Scalars['String']['output']>;
+  /** Choose a subject from the catalogue with a page for this phase. Labels can differ from the destination, such as Cooking and nutrition linking to Design and technology. */
+  subject?: Maybe<NationalCurriculumInsightsSubject>;
+  /** The phase is added after this label on the button. */
+  title?: Maybe<Scalars['String']['output']>;
+};
+
+export type NationalCurriculumInsightsSubjectPhaseLinkFilter = {
+  _key?: InputMaybe<StringFilter>;
+  _type?: InputMaybe<StringFilter>;
+  iconName?: InputMaybe<StringFilter>;
+  keyStage?: InputMaybe<StringFilter>;
+  phase?: InputMaybe<StringFilter>;
+  subject?: InputMaybe<NationalCurriculumInsightsSubjectFilter>;
+  title?: InputMaybe<StringFilter>;
+};
+
+export type NationalCurriculumInsightsSubjectPhaseLinkSorting = {
+  _key?: InputMaybe<SortOrder>;
+  _type?: InputMaybe<SortOrder>;
+  iconName?: InputMaybe<SortOrder>;
+  keyStage?: InputMaybe<SortOrder>;
+  phase?: InputMaybe<SortOrder>;
+  title?: InputMaybe<SortOrder>;
 };
 
 export type NationalCurriculumInsightsSubjectSorting = {
@@ -3490,6 +3803,30 @@ export type NationalCurriculumInsightsTableSectionSorting = {
   _type?: InputMaybe<SortOrder>;
   heading?: InputMaybe<SortOrder>;
   table?: InputMaybe<TableSorting>;
+};
+
+export type NationalCurriculumInsightsUnchangedSection = {
+  __typename?: 'NationalCurriculumInsightsUnchangedSection';
+  _key?: Maybe<Scalars['String']['output']>;
+  _type?: Maybe<Scalars['String']['output']>;
+  contentRaw?: Maybe<Scalars['JSON']['output']>;
+  heading?: Maybe<Scalars['String']['output']>;
+  /** A short menu label. Leave empty to use the section heading. */
+  navigationLabel?: Maybe<Scalars['String']['output']>;
+};
+
+export type NationalCurriculumInsightsUnchangedSectionFilter = {
+  _key?: InputMaybe<StringFilter>;
+  _type?: InputMaybe<StringFilter>;
+  heading?: InputMaybe<StringFilter>;
+  navigationLabel?: InputMaybe<StringFilter>;
+};
+
+export type NationalCurriculumInsightsUnchangedSectionSorting = {
+  _key?: InputMaybe<SortOrder>;
+  _type?: InputMaybe<SortOrder>;
+  heading?: InputMaybe<SortOrder>;
+  navigationLabel?: InputMaybe<SortOrder>;
 };
 
 export type NationalCurriculumInsightsVideoCard = {
@@ -4268,7 +4605,7 @@ export type NewsletterSignUp = {
   _type?: Maybe<Scalars['String']['output']>;
   bodyRaw?: Maybe<Scalars['JSON']['output']>;
   buttonCta?: Maybe<Scalars['String']['output']>;
-  /** Whether to show the role for this form. Defaults to false */
+  /** Whether to show the role for this form. Defaults to true */
   enableRole?: Maybe<Scalars['Boolean']['output']>;
   /** The ID of the hubspot form to be used for newsletter sign-up. */
   formId?: Maybe<Scalars['String']['output']>;
@@ -5061,6 +5398,7 @@ export type RootQuery = {
   SanityHelpArticle?: Maybe<SanityHelpArticle>;
   SanityImageAsset?: Maybe<SanityImageAsset>;
   SubjectIcon?: Maybe<SubjectIcon>;
+  SubjectPage?: Maybe<SubjectPage>;
   SupportCorePage?: Maybe<SupportCorePage>;
   TeamMember?: Maybe<TeamMember>;
   Testimonial?: Maybe<Testimonial>;
@@ -5116,6 +5454,7 @@ export type RootQuery = {
   allSanityHelpArticle: Array<SanityHelpArticle>;
   allSanityImageAsset: Array<SanityImageAsset>;
   allSubjectIcon: Array<SubjectIcon>;
+  allSubjectPage: Array<SubjectPage>;
   allSupportCorePage: Array<SupportCorePage>;
   allTeamMember: Array<TeamMember>;
   allTestimonial: Array<Testimonial>;
@@ -5358,6 +5697,11 @@ export type RootQuerySanityImageAssetArgs = {
 
 
 export type RootQuerySubjectIconArgs = {
+  id: Scalars['ID']['input'];
+};
+
+
+export type RootQuerySubjectPageArgs = {
   id: Scalars['ID']['input'];
 };
 
@@ -5775,6 +6119,14 @@ export type RootQueryAllSubjectIconArgs = {
   offset?: InputMaybe<Scalars['Int']['input']>;
   sort?: InputMaybe<Array<SubjectIconSorting>>;
   where?: InputMaybe<SubjectIconFilter>;
+};
+
+
+export type RootQueryAllSubjectPageArgs = {
+  limit?: InputMaybe<Scalars['Int']['input']>;
+  offset?: InputMaybe<Scalars['Int']['input']>;
+  sort?: InputMaybe<Array<SubjectPageSorting>>;
+  where?: InputMaybe<SubjectPageFilter>;
 };
 
 
@@ -6611,6 +6963,154 @@ export type SubjectIconSorting = {
   image?: InputMaybe<ImageSorting>;
   slug?: InputMaybe<SlugSorting>;
   title?: InputMaybe<SortOrder>;
+};
+
+export type SubjectPage = Document & {
+  __typename?: 'SubjectPage';
+  /** Date the document was created */
+  _createdAt?: Maybe<Scalars['DateTime']['output']>;
+  /** Document ID */
+  _id?: Maybe<Scalars['ID']['output']>;
+  _key?: Maybe<Scalars['String']['output']>;
+  /** Current document revision */
+  _rev?: Maybe<Scalars['String']['output']>;
+  /** Document type */
+  _type?: Maybe<Scalars['String']['output']>;
+  /** Date the document was last modified */
+  _updatedAt?: Maybe<Scalars['DateTime']['output']>;
+  blocks?: Maybe<Array<Maybe<SubjectPageCaseStudiesOrSubjectPageExploreTheSubjectCurriculumOrSubjectPageFeaturedBlogsOrSubjectPageHeaderOrSubjectPageIntroducingOurSubjectCurriculum>>>;
+  seo?: Maybe<Seo>;
+  subjectSlug?: Maybe<Scalars['String']['output']>;
+};
+
+export type SubjectPageCaseStudies = {
+  __typename?: 'SubjectPageCaseStudies';
+  _key?: Maybe<Scalars['String']['output']>;
+  _type?: Maybe<Scalars['String']['output']>;
+  caseStudies?: Maybe<Array<Maybe<CaseStudy>>>;
+};
+
+export type SubjectPageCaseStudiesFilter = {
+  _key?: InputMaybe<StringFilter>;
+  _type?: InputMaybe<StringFilter>;
+};
+
+export type SubjectPageCaseStudiesOrSubjectPageExploreTheSubjectCurriculumOrSubjectPageFeaturedBlogsOrSubjectPageHeaderOrSubjectPageIntroducingOurSubjectCurriculum = SubjectPageCaseStudies | SubjectPageExploreTheSubjectCurriculum | SubjectPageFeaturedBlogs | SubjectPageHeader | SubjectPageIntroducingOurSubjectCurriculum;
+
+export type SubjectPageCaseStudiesSorting = {
+  _key?: InputMaybe<SortOrder>;
+  _type?: InputMaybe<SortOrder>;
+};
+
+export type SubjectPageExploreTheSubjectCurriculum = {
+  __typename?: 'SubjectPageExploreTheSubjectCurriculum';
+  _key?: Maybe<Scalars['String']['output']>;
+  _type?: Maybe<Scalars['String']['output']>;
+  bodyRaw?: Maybe<Scalars['JSON']['output']>;
+  enablePrimaryBody?: Maybe<Scalars['Boolean']['output']>;
+  enableSecondaryBody?: Maybe<Scalars['Boolean']['output']>;
+  primaryBodyRaw?: Maybe<Scalars['JSON']['output']>;
+  secondaryBodyRaw?: Maybe<Scalars['JSON']['output']>;
+};
+
+export type SubjectPageExploreTheSubjectCurriculumFilter = {
+  _key?: InputMaybe<StringFilter>;
+  _type?: InputMaybe<StringFilter>;
+  enablePrimaryBody?: InputMaybe<BooleanFilter>;
+  enableSecondaryBody?: InputMaybe<BooleanFilter>;
+};
+
+export type SubjectPageExploreTheSubjectCurriculumSorting = {
+  _key?: InputMaybe<SortOrder>;
+  _type?: InputMaybe<SortOrder>;
+  enablePrimaryBody?: InputMaybe<SortOrder>;
+  enableSecondaryBody?: InputMaybe<SortOrder>;
+};
+
+export type SubjectPageFeaturedBlogs = {
+  __typename?: 'SubjectPageFeaturedBlogs';
+  _key?: Maybe<Scalars['String']['output']>;
+  _type?: Maybe<Scalars['String']['output']>;
+  blogPosts?: Maybe<Array<Maybe<NewsPost>>>;
+};
+
+export type SubjectPageFeaturedBlogsFilter = {
+  _key?: InputMaybe<StringFilter>;
+  _type?: InputMaybe<StringFilter>;
+};
+
+export type SubjectPageFeaturedBlogsSorting = {
+  _key?: InputMaybe<SortOrder>;
+  _type?: InputMaybe<SortOrder>;
+};
+
+export type SubjectPageFilter = {
+  /** Apply filters on document level */
+  _?: InputMaybe<Sanity_DocumentFilter>;
+  _createdAt?: InputMaybe<DatetimeFilter>;
+  _id?: InputMaybe<IdFilter>;
+  _key?: InputMaybe<StringFilter>;
+  _rev?: InputMaybe<StringFilter>;
+  _type?: InputMaybe<StringFilter>;
+  _updatedAt?: InputMaybe<DatetimeFilter>;
+  seo?: InputMaybe<SeoFilter>;
+  subjectSlug?: InputMaybe<StringFilter>;
+};
+
+export type SubjectPageHeader = {
+  __typename?: 'SubjectPageHeader';
+  _key?: Maybe<Scalars['String']['output']>;
+  _type?: Maybe<Scalars['String']['output']>;
+  bodyRaw?: Maybe<Scalars['JSON']['output']>;
+  video?: Maybe<Video>;
+  videoDescription?: Maybe<Scalars['String']['output']>;
+};
+
+export type SubjectPageHeaderFilter = {
+  _key?: InputMaybe<StringFilter>;
+  _type?: InputMaybe<StringFilter>;
+  video?: InputMaybe<VideoFilter>;
+  videoDescription?: InputMaybe<StringFilter>;
+};
+
+export type SubjectPageHeaderSorting = {
+  _key?: InputMaybe<SortOrder>;
+  _type?: InputMaybe<SortOrder>;
+  videoDescription?: InputMaybe<SortOrder>;
+};
+
+export type SubjectPageIntroducingOurSubjectCurriculum = {
+  __typename?: 'SubjectPageIntroducingOurSubjectCurriculum';
+  _key?: Maybe<Scalars['String']['output']>;
+  _type?: Maybe<Scalars['String']['output']>;
+  bodyRaw?: Maybe<Scalars['JSON']['output']>;
+  image?: Maybe<ImageWithAltText>;
+  logo?: Maybe<ImageWithAltText>;
+};
+
+export type SubjectPageIntroducingOurSubjectCurriculumFilter = {
+  _key?: InputMaybe<StringFilter>;
+  _type?: InputMaybe<StringFilter>;
+  image?: InputMaybe<ImageWithAltTextFilter>;
+  logo?: InputMaybe<ImageWithAltTextFilter>;
+};
+
+export type SubjectPageIntroducingOurSubjectCurriculumSorting = {
+  _key?: InputMaybe<SortOrder>;
+  _type?: InputMaybe<SortOrder>;
+  image?: InputMaybe<ImageWithAltTextSorting>;
+  logo?: InputMaybe<ImageWithAltTextSorting>;
+};
+
+export type SubjectPageSorting = {
+  _createdAt?: InputMaybe<SortOrder>;
+  _id?: InputMaybe<SortOrder>;
+  _key?: InputMaybe<SortOrder>;
+  _rev?: InputMaybe<SortOrder>;
+  _type?: InputMaybe<SortOrder>;
+  _updatedAt?: InputMaybe<SortOrder>;
+  seo?: InputMaybe<SeoSorting>;
+  subjectSlug?: InputMaybe<SortOrder>;
 };
 
 export type SupportCorePage = Document & {
@@ -7556,6 +8056,8 @@ type InternalLinkFields_SanityImageAsset_Fragment = { __typename?: 'SanityImageA
 
 type InternalLinkFields_SubjectIcon_Fragment = { __typename?: 'SubjectIcon', id?: string | null, contentType?: string | null };
 
+type InternalLinkFields_SubjectPage_Fragment = { __typename?: 'SubjectPage', id?: string | null, contentType?: string | null };
+
 type InternalLinkFields_SupportCorePage_Fragment = { __typename?: 'SupportCorePage', id?: string | null, contentType?: string | null };
 
 type InternalLinkFields_TeamMember_Fragment = { __typename?: 'TeamMember', id?: string | null, contentType?: string | null };
@@ -7572,7 +8074,7 @@ type InternalLinkFields_Webinar_Fragment = { __typename?: 'Webinar', id?: string
 
 type InternalLinkFields_WebinarListingPage_Fragment = { __typename?: 'WebinarListingPage', id?: string | null, contentType?: string | null };
 
-export type InternalLinkFieldsFragment = InternalLinkFields_AbTest_Fragment | InternalLinkFields_AiHomepage_Fragment | InternalLinkFields_AiPolicyPage_Fragment | InternalLinkFields_ApiContentPage_Fragment | InternalLinkFields_AssistInstructionContext_Fragment | InternalLinkFields_Attachment_Fragment | InternalLinkFields_BlogWebinarCategory_Fragment | InternalLinkFields_BrandAsset_Fragment | InternalLinkFields_CampaignPage_Fragment | InternalLinkFields_CaseStudy_Fragment | InternalLinkFields_ContactCorePage_Fragment | InternalLinkFields_CurriculumApiLandingPage_Fragment | InternalLinkFields_CurriculumCorePage_Fragment | InternalLinkFields_CurriculumExplainer_Fragment | InternalLinkFields_CurriculumInfoPageOverview_Fragment | InternalLinkFields_CurriculumPartner_Fragment | InternalLinkFields_Homepage_Fragment | InternalLinkFields_Illustration_Fragment | InternalLinkFields_LandingPage_Fragment | InternalLinkFields_MuxVideoAsset_Fragment | InternalLinkFields_NationalCurriculumInsightsGuidancePage_Fragment | InternalLinkFields_NationalCurriculumInsightsHub_Fragment | InternalLinkFields_NationalCurriculumInsightsKeyStagePage_Fragment | InternalLinkFields_NationalCurriculumInsightsPage_Fragment | InternalLinkFields_NationalCurriculumInsightsSubject_Fragment | InternalLinkFields_NavGroup_Fragment | InternalLinkFields_NcAlignmentCheckerLandingPage_Fragment | InternalLinkFields_NcAlignmentCheckerLandingPageSubjectPicker_Fragment | InternalLinkFields_NewAboutCorePage_Fragment | InternalLinkFields_NewAboutCorePageGetInvolved_Fragment | InternalLinkFields_NewAboutCorePageJoinResearchPanel_Fragment | InternalLinkFields_NewAboutCorePageMeetTheTeam_Fragment | InternalLinkFields_NewAboutCorePageOaksCurricula_Fragment | InternalLinkFields_NewAboutCorePageOaksImpact_Fragment | InternalLinkFields_NewAboutCorePageWhoWeAre_Fragment | InternalLinkFields_NewsListingPage_Fragment | InternalLinkFields_NewsPost_Fragment | InternalLinkFields_PlanALessonCorePage_Fragment | InternalLinkFields_PlanALessonPageContent_Fragment | InternalLinkFields_PlanningCorePage_Fragment | InternalLinkFields_PolicyPage_Fragment | InternalLinkFields_ProgrammePage_Fragment | InternalLinkFields_SanityFileAsset_Fragment | InternalLinkFields_SanityHelpArticle_Fragment | InternalLinkFields_SanityImageAsset_Fragment | InternalLinkFields_SubjectIcon_Fragment | InternalLinkFields_SupportCorePage_Fragment | InternalLinkFields_TeamMember_Fragment | InternalLinkFields_Testimonial_Fragment | InternalLinkFields_UiGraphic_Fragment | InternalLinkFields_UiIcon_Fragment | InternalLinkFields_Video_Fragment | InternalLinkFields_Webinar_Fragment | InternalLinkFields_WebinarListingPage_Fragment;
+export type InternalLinkFieldsFragment = InternalLinkFields_AbTest_Fragment | InternalLinkFields_AiHomepage_Fragment | InternalLinkFields_AiPolicyPage_Fragment | InternalLinkFields_ApiContentPage_Fragment | InternalLinkFields_AssistInstructionContext_Fragment | InternalLinkFields_Attachment_Fragment | InternalLinkFields_BlogWebinarCategory_Fragment | InternalLinkFields_BrandAsset_Fragment | InternalLinkFields_CampaignPage_Fragment | InternalLinkFields_CaseStudy_Fragment | InternalLinkFields_ContactCorePage_Fragment | InternalLinkFields_CurriculumApiLandingPage_Fragment | InternalLinkFields_CurriculumCorePage_Fragment | InternalLinkFields_CurriculumExplainer_Fragment | InternalLinkFields_CurriculumInfoPageOverview_Fragment | InternalLinkFields_CurriculumPartner_Fragment | InternalLinkFields_Homepage_Fragment | InternalLinkFields_Illustration_Fragment | InternalLinkFields_LandingPage_Fragment | InternalLinkFields_MuxVideoAsset_Fragment | InternalLinkFields_NationalCurriculumInsightsGuidancePage_Fragment | InternalLinkFields_NationalCurriculumInsightsHub_Fragment | InternalLinkFields_NationalCurriculumInsightsKeyStagePage_Fragment | InternalLinkFields_NationalCurriculumInsightsPage_Fragment | InternalLinkFields_NationalCurriculumInsightsSubject_Fragment | InternalLinkFields_NavGroup_Fragment | InternalLinkFields_NcAlignmentCheckerLandingPage_Fragment | InternalLinkFields_NcAlignmentCheckerLandingPageSubjectPicker_Fragment | InternalLinkFields_NewAboutCorePage_Fragment | InternalLinkFields_NewAboutCorePageGetInvolved_Fragment | InternalLinkFields_NewAboutCorePageJoinResearchPanel_Fragment | InternalLinkFields_NewAboutCorePageMeetTheTeam_Fragment | InternalLinkFields_NewAboutCorePageOaksCurricula_Fragment | InternalLinkFields_NewAboutCorePageOaksImpact_Fragment | InternalLinkFields_NewAboutCorePageWhoWeAre_Fragment | InternalLinkFields_NewsListingPage_Fragment | InternalLinkFields_NewsPost_Fragment | InternalLinkFields_PlanALessonCorePage_Fragment | InternalLinkFields_PlanALessonPageContent_Fragment | InternalLinkFields_PlanningCorePage_Fragment | InternalLinkFields_PolicyPage_Fragment | InternalLinkFields_ProgrammePage_Fragment | InternalLinkFields_SanityFileAsset_Fragment | InternalLinkFields_SanityHelpArticle_Fragment | InternalLinkFields_SanityImageAsset_Fragment | InternalLinkFields_SubjectIcon_Fragment | InternalLinkFields_SubjectPage_Fragment | InternalLinkFields_SupportCorePage_Fragment | InternalLinkFields_TeamMember_Fragment | InternalLinkFields_Testimonial_Fragment | InternalLinkFields_UiGraphic_Fragment | InternalLinkFields_UiIcon_Fragment | InternalLinkFields_Video_Fragment | InternalLinkFields_Webinar_Fragment | InternalLinkFields_WebinarListingPage_Fragment;
 
 export type JoinResearchPanelPageQueryVariables = Exact<{
   isDraftFilter?: InputMaybe<Sanity_DocumentFilter>;
@@ -7658,7 +8160,7 @@ export type PortableTextReferencesQueryVariables = Exact<{
 }>;
 
 
-export type PortableTextReferencesQuery = { __typename?: 'RootQuery', allDocument: Array<{ __typename?: 'AbTest', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'AiHomepage', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'AiPolicyPage', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'ApiContentPage', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'AssistInstructionContext', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'Attachment', _type?: string | null, title?: string | null, id?: string | null, contentType?: string | null, file?: { __typename?: 'File', asset?: { __typename?: 'SanityFileAsset', extension?: string | null, size?: number | null, url?: string | null } | null } | null } | { __typename?: 'BlogWebinarCategory', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'BrandAsset', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'CampaignPage', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'CaseStudy', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'ContactCorePage', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'CurriculumApiLandingPage', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'CurriculumCorePage', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'CurriculumExplainer', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'CurriculumInfoPageOverview', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'CurriculumPartner', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'Homepage', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'Illustration', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'LandingPage', _type?: string | null, id?: string | null, contentType?: string | null, slug?: { __typename?: 'Slug', current?: string | null } | null } | { __typename?: 'MuxVideoAsset', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'NationalCurriculumInsightsGuidancePage', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'NationalCurriculumInsightsHub', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'NationalCurriculumInsightsKeyStagePage', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'NationalCurriculumInsightsPage', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'NationalCurriculumInsightsSubject', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'NavGroup', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'NcAlignmentCheckerLandingPage', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'NcAlignmentCheckerLandingPageSubjectPicker', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'NewAboutCorePage', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'NewAboutCorePageGetInvolved', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'NewAboutCorePageJoinResearchPanel', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'NewAboutCorePageMeetTheTeam', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'NewAboutCorePageOaksCurricula', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'NewAboutCorePageOaksImpact', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'NewAboutCorePageWhoWeAre', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'NewsListingPage', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'NewsPost', _type?: string | null, id?: string | null, contentType?: string | null, slug?: { __typename?: 'Slug', current?: string | null } | null } | { __typename?: 'PlanALessonCorePage', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'PlanALessonPageContent', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'PlanningCorePage', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'PolicyPage', _type?: string | null, id?: string | null, contentType?: string | null, slug?: { __typename?: 'Slug', current?: string | null } | null } | { __typename?: 'ProgrammePage', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'SanityFileAsset', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'SanityHelpArticle', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'SanityImageAsset', _id?: string | null, url?: string | null, _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'SubjectIcon', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'SupportCorePage', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'TeamMember', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'Testimonial', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'UiGraphic', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'UiIcon', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'Video', _type?: string | null, title?: string | null, id?: string | null, transcript?: any | null, contentType?: string | null, video?: { __typename?: 'MuxVideo', asset?: { __typename?: 'MuxVideoAsset', assetId?: string | null, thumbTime?: number | null, playbackId?: string | null } | null } | null } | { __typename?: 'Webinar', _type?: string | null, id?: string | null, contentType?: string | null, slug?: { __typename?: 'Slug', current?: string | null } | null } | { __typename?: 'WebinarListingPage', _type?: string | null, id?: string | null, contentType?: string | null }> };
+export type PortableTextReferencesQuery = { __typename?: 'RootQuery', allDocument: Array<{ __typename?: 'AbTest', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'AiHomepage', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'AiPolicyPage', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'ApiContentPage', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'AssistInstructionContext', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'Attachment', _type?: string | null, title?: string | null, id?: string | null, contentType?: string | null, file?: { __typename?: 'File', asset?: { __typename?: 'SanityFileAsset', extension?: string | null, size?: number | null, url?: string | null } | null } | null } | { __typename?: 'BlogWebinarCategory', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'BrandAsset', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'CampaignPage', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'CaseStudy', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'ContactCorePage', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'CurriculumApiLandingPage', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'CurriculumCorePage', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'CurriculumExplainer', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'CurriculumInfoPageOverview', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'CurriculumPartner', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'Homepage', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'Illustration', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'LandingPage', _type?: string | null, id?: string | null, contentType?: string | null, slug?: { __typename?: 'Slug', current?: string | null } | null } | { __typename?: 'MuxVideoAsset', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'NationalCurriculumInsightsGuidancePage', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'NationalCurriculumInsightsHub', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'NationalCurriculumInsightsKeyStagePage', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'NationalCurriculumInsightsPage', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'NationalCurriculumInsightsSubject', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'NavGroup', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'NcAlignmentCheckerLandingPage', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'NcAlignmentCheckerLandingPageSubjectPicker', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'NewAboutCorePage', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'NewAboutCorePageGetInvolved', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'NewAboutCorePageJoinResearchPanel', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'NewAboutCorePageMeetTheTeam', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'NewAboutCorePageOaksCurricula', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'NewAboutCorePageOaksImpact', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'NewAboutCorePageWhoWeAre', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'NewsListingPage', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'NewsPost', _type?: string | null, id?: string | null, contentType?: string | null, slug?: { __typename?: 'Slug', current?: string | null } | null } | { __typename?: 'PlanALessonCorePage', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'PlanALessonPageContent', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'PlanningCorePage', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'PolicyPage', _type?: string | null, id?: string | null, contentType?: string | null, slug?: { __typename?: 'Slug', current?: string | null } | null } | { __typename?: 'ProgrammePage', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'SanityFileAsset', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'SanityHelpArticle', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'SanityImageAsset', _id?: string | null, url?: string | null, _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'SubjectIcon', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'SubjectPage', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'SupportCorePage', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'TeamMember', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'Testimonial', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'UiGraphic', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'UiIcon', _type?: string | null, id?: string | null, contentType?: string | null } | { __typename?: 'Video', _type?: string | null, title?: string | null, id?: string | null, transcript?: any | null, contentType?: string | null, video?: { __typename?: 'MuxVideo', asset?: { __typename?: 'MuxVideoAsset', assetId?: string | null, thumbTime?: number | null, playbackId?: string | null } | null } | null } | { __typename?: 'Webinar', _type?: string | null, id?: string | null, contentType?: string | null, slug?: { __typename?: 'Slug', current?: string | null } | null } | { __typename?: 'WebinarListingPage', _type?: string | null, id?: string | null, contentType?: string | null }> };
 
 export type ProgrammePageBySlugQueryVariables = Exact<{
   slug?: InputMaybe<Scalars['String']['input']>;
@@ -7673,6 +8175,13 @@ export type QuoteFragment = { __typename?: 'Quote', text?: string | null, role?:
 export type QuoteWithImageFragment = { __typename?: 'QuoteWithImage', text?: string | null, role?: string | null, organisation?: string | null, attribution?: string | null, image?: { __typename?: 'ImageWithAltText', altText?: string | null, isPresentational?: boolean | null, asset?: { __typename?: 'SanityImageAsset', _id?: string | null, url?: string | null } | null, hotspot?: { __typename?: 'SanityImageHotspot', x?: number | null, y?: number | null, width?: number | null, height?: number | null } | null } | null };
 
 export type SeoFragment = { __typename?: 'Seo', title?: string | null, description?: string | null, canonicalURL?: string | null };
+
+export type SubjectPageQueryVariables = Exact<{
+  isDraftFilter?: InputMaybe<Sanity_DocumentFilter>;
+}>;
+
+
+export type SubjectPageQuery = { __typename?: 'RootQuery', allSubjectPage: Array<{ __typename?: 'SubjectPage', subjectSlug?: string | null, id?: string | null, blocks?: Array<{ __typename: 'SubjectPageCaseStudies', _key?: string | null } | { __typename: 'SubjectPageExploreTheSubjectCurriculum', _key?: string | null, bodyRaw?: any | null, enablePrimaryBody?: boolean | null, primaryBodyRaw?: any | null, enableSecondaryBody?: boolean | null, secondaryBodyRaw?: any | null } | { __typename: 'SubjectPageFeaturedBlogs', _key?: string | null } | { __typename: 'SubjectPageHeader', _key?: string | null, bodyRaw?: any | null, videoDescription?: string | null, video?: { __typename?: 'Video', title?: string | null, transcript?: any | null, video?: { __typename?: 'MuxVideo', asset?: { __typename?: 'MuxVideoAsset', assetId?: string | null, thumbTime?: number | null, playbackId?: string | null } | null } | null } | null } | { __typename: 'SubjectPageIntroducingOurSubjectCurriculum', _key?: string | null, bodyRaw?: any | null, image?: { __typename?: 'ImageWithAltText', altText?: string | null, isPresentational?: boolean | null, asset?: { __typename?: 'SanityImageAsset', _id?: string | null, url?: string | null } | null, hotspot?: { __typename?: 'SanityImageHotspot', x?: number | null, y?: number | null, width?: number | null, height?: number | null } | null } | null, logo?: { __typename?: 'ImageWithAltText', altText?: string | null, isPresentational?: boolean | null, asset?: { __typename?: 'SanityImageAsset', _id?: string | null, url?: string | null } | null, hotspot?: { __typename?: 'SanityImageHotspot', x?: number | null, y?: number | null, width?: number | null, height?: number | null } | null } | null } | null> | null, seo?: { __typename?: 'Seo', title?: string | null, description?: string | null, canonicalURL?: string | null } | null }> };
 
 export type TeamMemberFragment = { __typename?: 'TeamMember', name?: string | null, role?: string | null, id?: string | null, bioPortableText?: any | null, slug?: { __typename?: 'Slug', current?: string | null } | null, image?: { __typename?: 'Image', hotspot?: { __typename?: 'SanityImageHotspot', height?: number | null, width?: number | null, x?: number | null, y?: number | null } | null, asset?: { __typename?: 'SanityImageAsset', _id?: string | null, url?: string | null } | null } | null, socials?: { __typename?: 'TeamMemberSocials', twitterUsername?: string | null, linkedinUrl?: string | null } | null };
 
@@ -9064,6 +9573,54 @@ export const ProgrammePageBySlugDocument = gql`
   }
 }
     `;
+export const SubjectPageDocument = gql`
+    query subjectPage($isDraftFilter: Sanity_DocumentFilter) {
+  allSubjectPage(where: {_: $isDraftFilter}) {
+    id: _id
+    subjectSlug
+    blocks {
+      __typename
+      ... on SubjectPageHeader {
+        _key
+        bodyRaw
+        video {
+          ...Video
+        }
+        videoDescription
+      }
+      ... on SubjectPageIntroducingOurSubjectCurriculum {
+        _key
+        bodyRaw
+        image {
+          ...ImageWithAltText
+        }
+        logo {
+          ...ImageWithAltText
+        }
+      }
+      ... on SubjectPageExploreTheSubjectCurriculum {
+        _key
+        bodyRaw
+        enablePrimaryBody
+        primaryBodyRaw
+        enableSecondaryBody
+        secondaryBodyRaw
+      }
+      ... on SubjectPageCaseStudies {
+        _key
+      }
+      ... on SubjectPageFeaturedBlogs {
+        _key
+      }
+    }
+    seo {
+      ...Seo
+    }
+  }
+}
+    ${VideoFragmentDoc}
+${ImageWithAltTextFragmentDoc}
+${SeoFragmentDoc}`;
 export const TeamMemberBySlugDocument = gql`
     query teamMemberBySlug($slug: String, $isDraftFilter: Sanity_DocumentFilter) {
   allTeamMember(
@@ -9266,6 +9823,9 @@ export function getSdk(client: GraphQLClient, withWrapper: SdkFunctionWrapper = 
     },
     programmePageBySlug(variables?: ProgrammePageBySlugQueryVariables, requestHeaders?: GraphQLClientRequestHeaders, signal?: RequestInit['signal']): Promise<ProgrammePageBySlugQuery> {
       return withWrapper((wrappedRequestHeaders) => client.request<ProgrammePageBySlugQuery>({ document: ProgrammePageBySlugDocument, variables, requestHeaders: { ...requestHeaders, ...wrappedRequestHeaders }, signal }), 'programmePageBySlug', 'query', variables);
+    },
+    subjectPage(variables?: SubjectPageQueryVariables, requestHeaders?: GraphQLClientRequestHeaders, signal?: RequestInit['signal']): Promise<SubjectPageQuery> {
+      return withWrapper((wrappedRequestHeaders) => client.request<SubjectPageQuery>({ document: SubjectPageDocument, variables, requestHeaders: { ...requestHeaders, ...wrappedRequestHeaders }, signal }), 'subjectPage', 'query', variables);
     },
     teamMemberBySlug(variables?: TeamMemberBySlugQueryVariables, requestHeaders?: GraphQLClientRequestHeaders, signal?: RequestInit['signal']): Promise<TeamMemberBySlugQuery> {
       return withWrapper((wrappedRequestHeaders) => client.request<TeamMemberBySlugQuery>({ document: TeamMemberBySlugDocument, variables, requestHeaders: { ...requestHeaders, ...wrappedRequestHeaders }, signal }), 'teamMemberBySlug', 'query', variables);

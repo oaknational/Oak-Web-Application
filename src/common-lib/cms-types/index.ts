@@ -17,3 +17,4 @@ export * from "./blogListingPage";
 export * from "./curriculumOverview";
 export * from "./nationalCurriculumInsights";
 export * from "./ncAlignmentChecker";
+export * from "./subjectPage";
