@@ -124,7 +124,7 @@ const curriculumApi: Pick<
   }) as jest.Mocked<LessonMediaClipsQueryReturn>,
   teachersLessonMediaClips: jest.fn(async () => {
     return lessonMediaClipsFixtures();
-  }),
+  }) as jest.Mocked<LessonMediaClipsQueryReturn>,
   unitListing: jest.fn(async () => {
     return unitListingFixture();
   }) as jest.Mocked<UnitListingQueryReturn>,
