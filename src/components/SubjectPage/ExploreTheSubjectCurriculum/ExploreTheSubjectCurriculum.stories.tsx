@@ -1,6 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
-import { exploreTheSubjectCurriculumFixture } from "./ExploreTheSubjectCurriculum.fixtures";
+import {
+  exploreTheSubjectCurriculumFixtureBothPhases,
+  exploreTheSubjectCurriculumFixtureOnlyPrimary,
+} from "./ExploreTheSubjectCurriculum.fixtures";
 
 import ExploreTheSubjectCurriculum from ".";
 
@@ -13,5 +16,9 @@ const meta = {
 export default meta;
 
 export const Default: StoryObj<typeof meta> = {
-  args: { ...exploreTheSubjectCurriculumFixture },
+  args: { ...exploreTheSubjectCurriculumFixtureBothPhases },
+};
+
+export const OnlyPrimary: StoryObj<typeof meta> = {
+  args: { ...exploreTheSubjectCurriculumFixtureOnlyPrimary },
 };
