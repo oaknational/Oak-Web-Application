@@ -17,9 +17,10 @@ import { getCloudinaryImageUrl } from "@/utils/getCloudinaryImageUrl";
 type SubjectPagesExploreTheSubjectCurriculumProps = Omit<
   SubjectPageBlock<"SubjectPageExploreTheSubjectCurriculum">,
   "__typename" | "_key"
->;
+> & {
+  subjectTitle: string;
+};
 
-// need?
 const portableTextComponents: PortableTextComponents = {
   block: {
     normal: ({ children }) => (
@@ -60,9 +61,8 @@ const SubComponent = (phase: string, body) => (
   </OakGridArea>
 );
 
-// account for if no primary AND no secondary??
 export default function ExploreTheSubjectCurriculum({
-  // subject,
+  subjectTitle,
   bodyRaw,
   enablePrimaryBody,
   primaryBodyRaw,
@@ -81,7 +81,7 @@ export default function ExploreTheSubjectCurriculum({
           $pb={"spacing-24"}
         >
           <OakHeading tag="h2" $font={["heading-4", "heading-3"]}>
-            Explore the [subject] curriculum
+            Explore the {subjectTitle.toLowerCase()} curriculum
           </OakHeading>
           <PortableTextWithDefaults
             components={portableTextComponents}
@@ -96,3 +96,10 @@ export default function ExploreTheSubjectCurriculum({
     </OakBox>
   );
 }
+
+// TO DO
+// - bring subject in
+// - type checks
+// - tests
+// - check spacing/font sizes
+// split component into proper sub

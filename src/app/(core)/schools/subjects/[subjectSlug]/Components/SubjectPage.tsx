@@ -42,8 +42,14 @@ function DefaultComponent(block: SubjectPageBlock<SubjectPageBlockType>) {
   return <StubComponent name={block.__typename} content={block} />;
 }
 
+type SubjectContext = {
+  subjectTitle: string;
+};
+
 const pageComponents: {
-  [K in SubjectPageBlockType]: (props: SubjectPageBlock<K>) => React.ReactNode;
+  [K in SubjectPageBlockType]: (
+    props: SubjectPageBlock<K> & SubjectContext,
+  ) => React.ReactNode;
 } = {
   SubjectPageHeader: DefaultComponent,
   SubjectPageIntroducingOurSubjectCurriculum: DefaultComponent,
@@ -54,8 +60,11 @@ const pageComponents: {
 
 function renderBlock<K extends SubjectPageBlockType>(
   block: SubjectPageBlock<K>,
+  context: SubjectContext,
 ) {
-  return pageComponents[block.__typename](block);
+  const Component = pageComponents[block.__typename];
+
+  return <Component {...block} {...context} />;
 }
 
 export type SubjectPageProps = {
@@ -68,6 +77,7 @@ export function SubjectPage({
   subjectPhaseOptions,
   pageData,
 }: Readonly<SubjectPageProps>) {
+  console.log(subjectPhaseOptions);
   return (
     <OakBox $zIndex={"neutral"} $color={"text-primary"}>
       <StubComponent
@@ -76,7 +86,11 @@ export function SubjectPage({
       />
       <OakFlex $flexDirection="column">
         {pageData.blocks?.map((block) => {
-          return <Fragment key={block._key}>{renderBlock(block)}</Fragment>;
+          return (
+            <Fragment key={block._key}>
+              {renderBlock(block, { subjectTitle: subjectPhaseOptions.title })}
+            </Fragment>
+          );
         })}
       </OakFlex>
     </OakBox>
