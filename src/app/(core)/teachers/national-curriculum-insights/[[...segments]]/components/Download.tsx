@@ -111,7 +111,7 @@ const DownloadHeader = ({
   section: DownloadSection;
   expanded: boolean;
   onToggle: () => void;
-  buttonRef: RefObject<HTMLButtonElement>;
+  buttonRef: RefObject<HTMLButtonElement | null>;
 }) => (
   <OakFocusIndicator $width="100%" style={{ flexShrink: 0 }}>
     <OakBox
