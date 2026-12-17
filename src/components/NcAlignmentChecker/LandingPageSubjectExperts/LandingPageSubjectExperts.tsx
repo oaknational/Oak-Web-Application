@@ -20,7 +20,11 @@ type NcAlignmentCheckerLandingPageSubjectExpertsProps = Omit<
 
 const portableTextComponents: PortableTextComponents = {
   block: {
-    normal: ({ children }) => <OakP $mt={["spacing-12"]}>{children}</OakP>,
+    normal: ({ children }) => (
+      <OakP $font={["body-2", "body-1", "body-1"]} $mt={["spacing-12"]}>
+        {children}
+      </OakP>
+    ),
   },
 };
 
@@ -34,7 +38,7 @@ export default function NcAlignmentCheckerLandingPageSubjectExperts({
       <OakBox>
         <OakGrid $rg="spacing-32">
           <OakGridArea $colSpan={[12, 10, 5]} $colStart={[1, 2, 1]}>
-            <OakHeading tag="h3" $font={["heading-3", "heading-3"]}>
+            <OakHeading tag="h2" $font={["heading-4", "heading-3"]}>
               {title}
             </OakHeading>
             <PortableTextWithDefaults

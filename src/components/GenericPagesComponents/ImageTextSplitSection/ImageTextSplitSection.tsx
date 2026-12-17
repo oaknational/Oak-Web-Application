@@ -21,7 +21,7 @@ import { PortableTextWithDefaults } from "@/components/SharedComponents/Portable
 const imageTextSplitSectionPortableTextComponents: PortableTextComponents = {
   block: {
     normal: (props) => (
-      <OakP $font={["body-2", "body-1"]} $mt={["spacing-24", "spacing-32"]}>
+      <OakP $font={["body-2", "body-1"]} $mt={["spacing-24", "spacing-16"]}>
         {props.children}
       </OakP>
     ),
@@ -92,12 +92,7 @@ export default function ImageTextSplitSection({
           $colSpan={[12, 10, 6]}
           $colStart={[1, 2, isImageLeftPositioned ? 1 : 7]}
         >
-          <OakFlex
-            $flexGrow={1}
-            $aspectRatio={"4/3"}
-            $borderRadius="border-radius-m2"
-            $overflow="hidden"
-          >
+          <OakFlex $flexGrow={1} $aspectRatio={"4/3"} $overflow="hidden">
             <OakImage
               $objectFit="cover"
               src={getProxiedSanityAssetUrl(image.asset?.url) ?? ""}
