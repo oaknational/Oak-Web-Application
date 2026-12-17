@@ -118,6 +118,7 @@ const createNextConfig = async (phase: string): Promise<NextConfig> => {
 
   const nextConfig: NextConfig = {
     cacheComponents: true,
+    agentRules: false,
     partialPrefetching: true,
     cacheLife: {
       curriculum: {
@@ -222,7 +223,43 @@ const createNextConfig = async (phase: string): Promise<NextConfig> => {
       "@ooxml-tools/units",
       "@ooxml-tools/xml",
       "@oaknational/oak-components",
+      // Under Turbopack, the Pages Router server bundle otherwise resolves a
+      // second copy of styled-components for the (bundled) oak-components, so
+      // its theme context is empty and token lookups throw, e.g.
+      // "Cannot read properties of undefined (reading 'border-neutral-lighter')".
+      ...(process.env.TURBOPACK ? ["styled-components"] : []),
     ],
+
+    /**
+     * Turbopack equivalents of the webpack hook below. Currently covers dev only:
+     * production builds still run with `--webpack` (sourcemap uploads, bundle
+     * analysis). Keep the SVGR options in step with the webpack rule.
+     * @see https://react-svgr.com/docs/next/
+     */
+    turbopack: {
+      rules: {
+        // Import *.svg as React components; *.svg?url keeps Next's default
+        // static asset handling.
+        "*.svg": {
+          condition: { not: { query: /url/ } },
+          loaders: [
+            {
+              loader: "@svgr/webpack",
+              options: {
+                babel: false,
+                svgoConfig: {
+                  plugins: [
+                    { name: "cleanupIds", params: { active: false } },
+                    { name: "prefixIds", params: { prefixIds: false } },
+                  ],
+                },
+              },
+            },
+          ],
+          as: "*.js",
+        },
+      },
+    },
 
     webpack: function getWebpackConfig(
       config: WebpackConfig,
