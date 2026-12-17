@@ -1,3 +1,10 @@
+## [1.1306.2](https://github.com/oaknational/Oak-Web-Application/compare/v1.1306.1...v1.1306.2) (2026-12-17)
+
+
+### Bug Fixes
+
+* revert to using avo main branch ([afab360](https://github.com/oaknational/Oak-Web-Application/commit/afab36098f078d55460badc809b034b2879fb226))
+
 ## [1.1306.1](https://github.com/oaknational/Oak-Web-Application/compare/v1.1306.0...v1.1306.1) (2026-12-17)
 
 
