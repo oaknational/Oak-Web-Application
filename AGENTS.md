@@ -8,13 +8,13 @@
 
 ## Commands
 
-<!-- The exact commands to run. Skills refer to this list rather than repeating commands, so keep it current. -->
-
-- Install: `pnpm install`
-- Build: `<command>`
-- Test: `<command>`
-- Lint and type-check: `<command>`
-- Run locally: `<command>`
+- Install: `nvm use`, `corepack enable` and `corepack install`, then `pnpm install`. First copy `.env.example` to `.env`; the README says where to find the values.
+- Run locally: `pnpm dev`, on `http://localhost:3000`
+- Build: `pnpm build`
+- Test: `pnpm test:ci` runs the tests once, and `pnpm test:ci <path>` runs one file. `pnpm test` watches.
+- Lint and type-check: `pnpm lint` and `pnpm check-types`
+- Format: `pnpm format`, or `pnpm format:check` to check only
+- CI runs `format:check`, `lint`, `check-types` and `test:ci` on every pull request.
 
 ## Architecture
 
@@ -22,7 +22,7 @@
 
 ## Rules
 
-<!-- Rules that always apply here and that no tool enforces. Leave out anything a linter, formatter, type checker or CI check already catches. -->
+- Name branches `<type>/<TICKET-ID>-<short-description>`, such as `feat/LESQ-123-lesson-search-filters` or `fix/ADOPT-123-focus-indicator`. The type is `feat`, `fix`, `chore` or `refactor`.
 
 ## Agent skills
 
