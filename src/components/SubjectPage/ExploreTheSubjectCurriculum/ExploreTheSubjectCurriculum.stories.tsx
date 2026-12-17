@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
 import {
-  exploreTheSubjectCurriculumFixtureBothPhases,
   exploreTheSubjectCurriculumFixtureOnePhase,
+  exploreTheSubjectCurriculumFixtureBothPhases,
 } from "./ExploreTheSubjectCurriculum.fixtures";
 
 import ExploreTheSubjectCurriculum from ".";

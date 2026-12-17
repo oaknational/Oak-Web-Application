@@ -1,6 +1,6 @@
 import {
-  exploreTheSubjectCurriculumFixtureBothPhases,
   exploreTheSubjectCurriculumFixtureOnePhase,
+  exploreTheSubjectCurriculumFixtureBothPhases,
 } from "./ExploreTheSubjectCurriculum.fixtures";
 
 import ExploreTheSubjectCurriculum from ".";
