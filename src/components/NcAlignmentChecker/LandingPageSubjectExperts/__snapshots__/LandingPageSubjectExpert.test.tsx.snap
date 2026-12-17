@@ -15,13 +15,13 @@ exports[`NcAlignmentCheckerLandingPageSubjectExperts renders correct data 1`] = 
           <div
             class="sc-bdvwhi sc-jRQBiJ sc-jObTYW hPWTKU heSanc iHsypz"
           >
-            <h3
-              class="sc-hGPAwl fDQfjs"
+            <h2
+              class="sc-hGPAwl ppSSh"
             >
               Landing Page Subject Expert Test
-            </h3>
+            </h2>
             <p
-              class="sc-fKVoIy eyZuAA"
+              class="sc-fKVoIy diMxIf"
             >
               This is the body content for the landing page subject expert test.
             </p>

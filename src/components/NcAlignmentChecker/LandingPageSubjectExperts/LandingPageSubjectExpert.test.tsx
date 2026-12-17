@@ -11,7 +11,7 @@ describe("NcAlignmentCheckerLandingPageSubjectExperts", () => {
     );
 
     expect(baseElement).toMatchSnapshot();
-    expect(getByRole("heading", { level: 3 })).toHaveTextContent(basic.title);
+    expect(getByRole("heading", { level: 2 })).toHaveTextContent(basic.title);
     expect(getAllByRole("listitem")).toHaveLength(basic.people.length);
     basic.people.forEach((person) => {
       expect(getByText(person.name)).toBeInTheDocument();
