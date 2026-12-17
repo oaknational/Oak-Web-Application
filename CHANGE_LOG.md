@@ -1,3 +1,17 @@
+## [1.1306.2](https://github.com/oaknational/Oak-Web-Application/compare/v1.1306.1...v1.1306.2) (2026-12-17)
+
+
+### Bug Fixes
+
+* revert to using avo main branch ([afab360](https://github.com/oaknational/Oak-Web-Application/commit/afab36098f078d55460badc809b034b2879fb226))
+
+## [1.1306.1](https://github.com/oaknational/Oak-Web-Application/compare/v1.1306.0...v1.1306.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* use assets generated from produciton dataset ([a0091dd](https://github.com/oaknational/Oak-Web-Application/commit/a0091dd52592ca54019d4c835af3244402cc3a1d))
+
 # [1.1306.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1305.1...v1.1306.0) (2026-12-15)
 
 
