@@ -1,14 +1,13 @@
 import {
   OakFlex,
   OakHeading,
-  OakP,
   OakGrid,
   OakGridArea,
 } from "@oaknational/oak-components";
-import { PortableTextComponents } from "@portabletext/react";
 
 import ExploreTheSubjectCurriculumCard from "./ExploreTheSubjectCurriculumCard";
 
+import { portableTextComponents } from "@/components/SubjectPage/portableTextComponents";
 import { SubjectPageBlock } from "@/common-lib/cms-types";
 import type { CurriculumPhaseOptions } from "@/node-lib/curriculum-api-2023/queries/curriculumPhaseOptions/curriculumPhaseOptions.query";
 import { NewGutterMaxWidth } from "@/components/GenericPagesComponents/NewGutterMaxWidth";
@@ -21,14 +20,6 @@ type SubjectPagesExploreTheSubjectCurriculumProps =
       SubjectPageBlock<"SubjectPageExploreTheSubjectCurriculum">,
       "__typename" | "_key"
     >;
-
-const portableTextComponents: PortableTextComponents = {
-  block: {
-    normal: ({ children }) => (
-      <OakP $font={["body-2", "body-1"]}>{children}</OakP>
-    ),
-  },
-};
 
 export default function ExploreTheSubjectCurriculum({
   title,

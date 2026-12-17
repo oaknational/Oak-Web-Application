@@ -1,25 +1,13 @@
-import {
-  OakHeading,
-  OakImage,
-  OakP,
-  OakGridArea,
-} from "@oaknational/oak-components";
-import { PortableTextBlock, PortableTextComponents } from "@portabletext/react";
+import { OakHeading, OakImage, OakGridArea } from "@oaknational/oak-components";
+import { PortableTextBlock } from "@portabletext/react";
 
+import { portableTextComponents } from "@/components/SubjectPage/portableTextComponents";
 import { PortableTextWithDefaults } from "@/components/SharedComponents/PortableText/PortableText";
 import { getCloudinaryImageUrl } from "@/utils/getCloudinaryImageUrl";
 
 type SubjectPagesExploreTheSubjectCurriculumCardProps = {
   phase: string;
   body: PortableTextBlock[];
-};
-
-const portableTextComponents: PortableTextComponents = {
-  block: {
-    normal: ({ children }) => (
-      <OakP $font={["body-2", "body-1"]}>{children}</OakP>
-    ),
-  },
 };
 
 export default function ExploreTheSubjectCurriculumCard({
