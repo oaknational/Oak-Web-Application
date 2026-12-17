@@ -267,37 +267,34 @@ export type UnitDownloadButtonProps = {
   fullWidthOnMobile?: boolean;
 };
 
+export type StartUnitDownloadOptions = Pick<
+  UnitDownloadButtonProps,
+  | "unitFileId"
+  | "onDownloadSuccess"
+  | "setDownloadError"
+  | "setDownloadInProgress"
+  | "setShowDownloadMessage"
+  | "setShowIncompleteMessage"
+> & { existenceCheckFailed: boolean };
+
 /**
- * Three possible states for the unit download button:
- * - Sign in to download
- * - Continue onboarding to download
- * - Download
- * If there is no download for this unit, or unit download is disabled, the button will not be shown (ie. legacy units)
+ * Returns a function that fetches a signed link for the unit zip and starts the
+ * download. Shared by the download button and by auto-download (arriving from
+ * a "Download next unit" link), so both follow the same success/error path.
  */
-export default function UnitDownloadButton(
-  props: Readonly<UnitDownloadButtonProps>,
-) {
-  const { unitFileId, geoRestricted, unitDownloadExistence } = props;
-  const { exists, fileSize, checkFailed } = unitDownloadExistence;
-
+export const useStartUnitDownload = ({
+  unitFileId,
+  existenceCheckFailed,
+  onDownloadSuccess,
+  setDownloadError,
+  setDownloadInProgress,
+  setShowDownloadMessage,
+  setShowIncompleteMessage,
+}: StartUnitDownloadOptions) => {
   const auth = useAuth();
-  const pathname = usePathname();
   const { setCurrentToastProps } = useOakNotificationsContext();
-  const { signInStarted } = useTeacherBrowseAnalytics((store) => store.track);
 
-  const {
-    onDownloadSuccess,
-    setDownloadError,
-    setDownloadInProgress,
-    setShowDownloadMessage,
-    setShowIncompleteMessage,
-    downloadInProgress,
-    isStuck,
-    longTextOnMobile,
-    fullWidthOnMobile,
-  } = props;
-
-  const onUnitDownloadClick = async () => {
+  return async () => {
     setShowDownloadMessage(true);
     setShowIncompleteMessage(true);
     setDownloadInProgress(true);
@@ -322,13 +319,40 @@ export default function UnitDownloadButton(
         autoDismiss: false,
         showIcon: true,
       });
-      void reportError(error, {
-        unitFileId,
-        existenceCheckFailed: checkFailed,
-      });
+      void reportError(error, { unitFileId, existenceCheckFailed });
     }
     setDownloadInProgress(false);
   };
+};
+
+/**
+ * Three possible states for the unit download button:
+ * - Sign in to download
+ * - Continue onboarding to download
+ * - Download
+ * If there is no download for this unit, or unit download is disabled, the button will not be shown (ie. legacy units)
+ */
+export default function UnitDownloadButton(
+  props: Readonly<UnitDownloadButtonProps>,
+) {
+  const { unitFileId, geoRestricted, unitDownloadExistence } = props;
+  const { exists, fileSize, checkFailed } = unitDownloadExistence;
+
+  const pathname = usePathname();
+  const { signInStarted } = useTeacherBrowseAnalytics((store) => store.track);
+
+  const { downloadInProgress, isStuck, longTextOnMobile, fullWidthOnMobile } =
+    props;
+
+  const onUnitDownloadClick = useStartUnitDownload({
+    unitFileId,
+    existenceCheckFailed: checkFailed,
+    onDownloadSuccess: props.onDownloadSuccess,
+    setDownloadError: props.setDownloadError,
+    setDownloadInProgress: props.setDownloadInProgress,
+    setShowDownloadMessage: props.setShowDownloadMessage,
+    setShowIncompleteMessage: props.setShowIncompleteMessage,
+  });
 
   const {
     showSignedOutLoginRequired,
