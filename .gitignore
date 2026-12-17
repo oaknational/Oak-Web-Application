@@ -71,6 +71,11 @@ firestore-debug.log
 # storybook
 /storybook-static
 doctor-storybook.log
+build-storybook.log
+
+# Chromatic
+chromatic.log
+chromatic-diagnostics.json
 
 # asdf version manager
 .tool-versions

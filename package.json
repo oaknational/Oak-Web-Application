@@ -50,7 +50,7 @@
     "storybook:build": "storybook build",
     "storybook:static-serve": "storybook build --quiet && http-server ./storybook-static --port=6006",
     "test": "jest --watch --collectCoverage=false",
-    "test:chromatic": "chromatic",
+    "test:chromatic": "chromatic --only-changed",
     "test:coverage": "jest --watch",
     "test:ci": "jest",
     "test:prepush": "jest --changedSince=origin/main --collectCoverage=false",
