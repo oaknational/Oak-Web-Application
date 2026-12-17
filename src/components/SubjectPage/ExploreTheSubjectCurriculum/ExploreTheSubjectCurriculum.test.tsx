@@ -34,7 +34,7 @@ describe("ExploreTheSubjectCurriculum", () => {
     expect(queryByText("Secondary")).not.toBeInTheDocument();
   });
 
-  it("renders subject title in lowercase correctly", () => {
+  it("renders subject title correctly using helper", () => {
     const { getByRole } = renderWithTheme(
       <ExploreTheSubjectCurriculum
         {...exploreTheSubjectCurriculumFixtureBothPhases}
