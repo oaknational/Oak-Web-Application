@@ -6,7 +6,10 @@ import { constructSearchQuery } from "./helpers/constructSearchQuery";
 import SearchView from "./SearchView";
 
 import { TeacherBrowseAnalyticsStoreProvider } from "@/context/TeacherBrowseAnalytics/TeacherBrowseAnalyticsProvider";
-import { curriculumApiWithCache } from "@/node-lib/cache";
+import {
+  CURRICULUM_API_CACHE_TAG,
+  curriculumApiWithCache,
+} from "@/node-lib/cache";
 import { AppPageProps } from "@/hocs/withPageErrorHandling";
 import { fetchResultsWithCache } from "@/context/Search/search-api/2023/fetchResults";
 import {
@@ -32,9 +35,13 @@ export const metadata: Metadata = {
 
 const reportError = errorReporter("search-page::app");
 
-const getCachedSearchPage = cache(async () => {
-  return curriculumApiWithCache({ queryKey: "searchPage", args: [] });
-});
+const getCachedSearchPage = cache(async () =>
+  curriculumApiWithCache({
+    queryKey: "searchPage",
+    args: [],
+    tags: ["search-page", CURRICULUM_API_CACHE_TAG],
+  }),
+);
 
 async function SearchPage(props: Readonly<AppPageProps>) {
   const curriculumData = await getCachedSearchPage();
