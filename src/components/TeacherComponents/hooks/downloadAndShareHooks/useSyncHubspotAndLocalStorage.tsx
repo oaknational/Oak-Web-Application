@@ -99,9 +99,10 @@ export const useSyncHubspotAndLocalStorage = ({
           setValue("schoolName", school.schoolName);
           setValue("school", school.schoolId);
         }
+        if (!cancelled) {
+          setHubspotLookupCompleted(true);
+        }
       } catch {
-        setHubspotLookupCompleted(true);
-      } finally {
         if (!cancelled) {
           setHubspotLookupCompleted(true);
         }
