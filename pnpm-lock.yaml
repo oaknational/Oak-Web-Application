@@ -537,8 +537,8 @@ importers:
         specifier: ^6.0.0
         version: 6.0.1
       chromatic:
-        specifier: ^18.1.0
-        version: 18.1.0(@chromatic-com/playwright@0.14.11(@playwright/test@1.61.1)(@testing-library/dom@10.2.0)(prettier@3.3.3)(react@18.3.1))
+        specifier: ^19.0.0
+        version: 19.0.0(@chromatic-com/playwright@0.14.11(@playwright/test@1.61.1)(@testing-library/dom@10.2.0)(prettier@3.3.3)(react@18.3.1))
       chromedriver:
         specifier: ^130.0.4
         version: 130.0.4
@@ -7925,8 +7925,8 @@ packages:
     resolution: {integrity: sha512-+IxzY9BZOQd/XuYPRmrvEVjF/nqj5kgT4kEq7VofrDoM1MxoRjEWkrCC3EtLi59TVawxTAn+orJwFQcrqEN1+g==}
     engines: {node: '>=18'}
 
-  chromatic@18.1.0:
-    resolution: {integrity: sha512-I9av8lUc5CQRlYzwKpmOG9cwYvZ4AFmTvtHeNrzOMC1353F9xYw45CHpSNIsNKuOiqqmzci9esXQd5akl0fi6w==}
+  chromatic@18.18.1:
+    resolution: {integrity: sha512-9ZWOFZS9+09ZRRVPJjUZMYczK8ca+XZQgPqmE9vGSteg1O4nGmrYM3GAw5KrLYEqR3dYvG0UjdbNL7p8Xma61Q==}
     engines: {node: '>=22.0.0'}
     hasBin: true
     peerDependencies:
@@ -7941,8 +7941,8 @@ packages:
       '@chromatic-com/vitest':
         optional: true
 
-  chromatic@18.18.0:
-    resolution: {integrity: sha512-JeeOxJLOuEtK0yW+JZe+srbD3/pBfzXt+/XfrliYicpse2GK08tej8RckhIklGrRDFyS9sDv6wOpyBjS6elG/A==}
+  chromatic@19.0.0:
+    resolution: {integrity: sha512-KO5I3oi5ShAgyvUQWcUlIDoIisH+ZIQnLxYk/xCcxtPr5k04el2sm5KCfmJdpiLS/2M8QUSgYYfBizYvu+kL5w==}
     engines: {node: '>=22.0.0'}
     hasBin: true
     peerDependencies:
@@ -17424,7 +17424,7 @@ snapshots:
   '@chromatic-com/storybook@5.6.1(@chromatic-com/playwright@0.14.11(@playwright/test@1.61.1)(@testing-library/dom@10.2.0)(prettier@3.3.3)(react@18.3.1))(storybook@10.4.6(@emnapi/core@1.10.0)(@emnapi/runtime@1.11.3)(@testing-library/dom@10.2.0)(@types/react@18.2.79)(prettier@3.3.3)(react@18.3.1))':
     dependencies:
       '@neoconfetti/react': 1.0.0
-      chromatic: 18.18.0(@chromatic-com/playwright@0.14.11(@playwright/test@1.61.1)(@testing-library/dom@10.2.0)(prettier@3.3.3)(react@18.3.1))
+      chromatic: 18.18.1(@chromatic-com/playwright@0.14.11(@playwright/test@1.61.1)(@testing-library/dom@10.2.0)(prettier@3.3.3)(react@18.3.1))
       jsonfile: 6.1.0
       storybook: 10.4.6(@emnapi/core@1.10.0)(@emnapi/runtime@1.11.3)(@testing-library/dom@10.2.0)(@types/react@18.2.79)(prettier@3.3.3)(react@18.3.1)
       strip-ansi: 7.2.0
@@ -21523,7 +21523,7 @@ snapshots:
       read-pkg: 9.0.1
       registry-auth-token: 5.0.2
       semantic-release: 24.2.4(typescript@5.9.3)
-      semver: 7.7.4
+      semver: 7.8.5
       tempy: 3.1.0
 
   '@semantic-release/release-notes-generator@14.0.1(semantic-release@24.2.4(typescript@5.9.3))':
@@ -22237,7 +22237,7 @@ snapshots:
       react-docgen: 7.1.1
       react-dom: 18.3.1(react@18.3.1)
       resolve: 1.22.12
-      semver: 7.7.4
+      semver: 7.8.5
       storybook: 10.4.6(@emnapi/core@1.10.0)(@emnapi/runtime@1.11.3)(@testing-library/dom@10.2.0)(@types/react@18.2.79)(prettier@3.3.3)(react@18.3.1)
       tsconfig-paths: 4.2.0
       webpack: 5.105.1(@swc/core@1.15.18(@swc/helpers@0.5.19))(esbuild@0.28.2)
@@ -24420,13 +24420,13 @@ snapshots:
 
   chownr@3.0.0: {}
 
-  chromatic@18.1.0(@chromatic-com/playwright@0.14.11(@playwright/test@1.61.1)(@testing-library/dom@10.2.0)(prettier@3.3.3)(react@18.3.1)):
+  chromatic@18.18.1(@chromatic-com/playwright@0.14.11(@playwright/test@1.61.1)(@testing-library/dom@10.2.0)(prettier@3.3.3)(react@18.3.1)):
     dependencies:
-      semver: 7.7.4
+      semver: 7.8.5
     optionalDependencies:
       '@chromatic-com/playwright': 0.14.11(@playwright/test@1.61.1)(@testing-library/dom@10.2.0)(prettier@3.3.3)(react@18.3.1)
 
-  chromatic@18.18.0(@chromatic-com/playwright@0.14.11(@playwright/test@1.61.1)(@testing-library/dom@10.2.0)(prettier@3.3.3)(react@18.3.1)):
+  chromatic@19.0.0(@chromatic-com/playwright@0.14.11(@playwright/test@1.61.1)(@testing-library/dom@10.2.0)(prettier@3.3.3)(react@18.3.1)):
     dependencies:
       semver: 7.8.5
     optionalDependencies:
@@ -24888,7 +24888,7 @@ snapshots:
 
   create-storybook@10.4.6(@emnapi/core@1.10.0)(@emnapi/runtime@1.11.3)(@testing-library/dom@10.2.0)(@types/react@18.2.79)(prettier@3.3.3)(react@18.3.1):
     dependencies:
-      semver: 7.7.4
+      semver: 7.8.5
       storybook: 10.4.6(@emnapi/core@1.10.0)(@emnapi/runtime@1.11.3)(@testing-library/dom@10.2.0)(@types/react@18.2.79)(prettier@3.3.3)(react@18.3.1)
     transitivePeerDependencies:
       - '@emnapi/core'
@@ -24957,7 +24957,7 @@ snapshots:
       postcss-modules-scope: 3.2.0(postcss@8.5.28)
       postcss-modules-values: 4.0.0(postcss@8.5.28)
       postcss-value-parser: 4.2.0
-      semver: 7.7.4
+      semver: 7.8.5
     optionalDependencies:
       webpack: 5.105.1(@swc/core@1.15.18(@swc/helpers@0.5.19))(esbuild@0.28.2)
 
@@ -26106,7 +26106,7 @@ snapshots:
       promise-breaker: 6.0.0
       qs: 6.16.0
       raw-body: 2.5.3
-      semver: 7.7.4
+      semver: 7.8.5
     transitivePeerDependencies:
       - supports-color
 
@@ -27677,7 +27677,7 @@ snapshots:
 
   is-bun-module@2.0.0:
     dependencies:
-      semver: 7.7.4
+      semver: 7.8.5
 
   is-callable@1.2.7: {}
 
@@ -28917,7 +28917,7 @@ snapshots:
       lodash.isstring: 4.0.1
       lodash.once: 4.1.1
       ms: 2.1.3
-      semver: 7.7.4
+      semver: 7.8.5
 
   jsx-ast-utils@3.3.5:
     dependencies:
@@ -30813,7 +30813,7 @@ snapshots:
       cosmiconfig: 9.0.0(typescript@5.9.3)
       jiti: 1.21.0
       postcss: 8.5.28
-      semver: 7.7.4
+      semver: 7.8.5
     optionalDependencies:
       webpack: 5.105.1(@swc/core@1.15.18(@swc/helpers@0.5.19))(esbuild@0.28.2)
     transitivePeerDependencies:
@@ -32035,7 +32035,7 @@ snapshots:
 
   semver-diff@4.0.0:
     dependencies:
-      semver: 7.7.4
+      semver: 7.8.5
 
   semver-regex@4.0.5: {}
 
@@ -33596,7 +33596,7 @@ snapshots:
       pupa: 2.1.1
       registry-auth-token: 5.0.2
       registry-url: 5.1.0
-      semver: 7.7.4
+      semver: 7.8.5
       semver-diff: 3.1.1
       xdg-basedir: 4.0.0
     transitivePeerDependencies:

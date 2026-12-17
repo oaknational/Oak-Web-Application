@@ -4,6 +4,7 @@ minimumReleaseAgeExclude:
   - "@oaknational/oak-components"
   - "@oaknational/oak-consent-client"
   - "@oaknational/oak-curriculum-schema"
+  - chromatic@19.0.0
 engineStrict: true
 allowBuilds:
   "@clerk/shared": true
