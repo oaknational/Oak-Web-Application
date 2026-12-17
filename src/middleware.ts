@@ -1,29 +1,15 @@
 import { clerkMiddleware } from "@clerk/nextjs/server";
-import {
-  MiddlewareConfig,
-  NextFetchEvent,
-  NextRequest,
-  NextResponse,
-} from "next/server";
+import { MiddlewareConfig, NextFetchEvent, NextRequest } from "next/server";
 
-import { isFeatureFlagEnabledServer } from "./utils/featureFlagChecks/server";
+import { gateRouteByFlagMiddleware } from "./utils/featureFlagChecks/gateRouteByFlagMiddleware";
 
 export default async function middleware(
   req: NextRequest,
   event: NextFetchEvent,
 ) {
-  if (req.nextUrl.pathname === "/nc-alignment-checker") {
-    const cookies = Object.fromEntries(
-      req.cookies.getAll().map((c) => [c.name, c.value]),
-    );
-    const enabled = await isFeatureFlagEnabledServer(
-      cookies,
-      "nc-alignment-checker",
-    );
-    if (!enabled) {
-      return NextResponse.rewrite(new URL("/404", req.url));
-    }
-    return NextResponse.next();
+  const blockedResponse = await gateRouteByFlagMiddleware(req);
+  if (blockedResponse) {
+    return blockedResponse;
   }
 
   // Keep server-side redirects pointed at our own sign-in page rather than Clerk's account portal
