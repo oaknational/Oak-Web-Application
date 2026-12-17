@@ -1,4 +1,5 @@
 import { OakCarousel, OakQuote } from "@oaknational/oak-components";
+import { StyleSheetManager } from "styled-components";
 
 import { HomePage } from "@/common-lib/cms-types";
 import { imageBuilder } from "@/components/HooksAndUtils/sanityImageBuilder";
@@ -34,11 +35,17 @@ export const Testimonials = ({ testimonials }: TestimonialsProps) => {
   });
 
   return (
-    <OakCarousel
-      content={items}
-      backLabel="Previous testimonial"
-      fwdLabel="Next testimonial"
-      containerLabel="Testimonials"
-    />
+    <StyleSheetManager
+      shouldForwardProp={(prop, target) =>
+        typeof target !== "string" || prop !== "activeIndex"
+      }
+    >
+      <OakCarousel
+        content={items}
+        backLabel="Previous testimonial"
+        fwdLabel="Next testimonial"
+        containerLabel="Testimonials"
+      />
+    </StyleSheetManager>
   );
 };

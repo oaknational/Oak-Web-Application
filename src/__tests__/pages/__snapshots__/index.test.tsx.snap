@@ -613,7 +613,7 @@ exports[`Teachers Page Page component renders 1`] = `
             role="banner"
           >
             <div
-              class="sc-bdvwhi sc-gsDMPd cKHYVb gbgSUZ"
+              class="sc-bdvwhi sc-gsDMPd dlqybO gbgSUZ"
             >
               <div
                 class="sc-bdvwhi sc-gsDMPd cGNkYI exciDE"
@@ -1678,6 +1678,516 @@ exports[`Teachers Page Page component renders 1`] = `
                       </p>
                     </div>
                   </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="sc-bdvwhi sc-gsDMPd sc-iUKrAm dZvqSF cvDmZS"
+          >
+            <div
+              class="sc-bdvwhi sc-jcFiBM bsLuxj ciOiMs"
+            >
+              <div
+                class="sc-bdvwhi sc-gsDMPd sc-caiMdP gArpTl Bakex beWPzy"
+              >
+                <div
+                  class="sc-bdvwhi sc-gsDMPd hPWTKU eeGCca"
+                >
+                  <div
+                    class="sc-bdvwhi sc-gsDMPd hPWTKU cNirtN"
+                  >
+                    <div
+                      class="sc-bdvwhi hPWTKU"
+                    >
+                      <h2
+                        class="sc-bkkgYE bytAnP"
+                      >
+                        We're here to support great teaching
+                      </h2>
+                    </div>
+                    <p
+                      class="sc-hGPAwl fLtalq"
+                    >
+                      Whether you’re creating new lessons, refreshing your approach, or solving a last-minute challenge, our resources give you a strong foundation that means you get there faster.
+                    </p>
+                    <div
+                      class="sc-bdvwhi sc-gsDMPd hPWTKU cegUCq"
+                    >
+                      <div
+                        class="sc-bdvwhi sc-iqsgXZ giIlgC hjfwPa"
+                      >
+                        <div
+                          class="sc-bdvwhi kAFHfV grey-shadow"
+                        />
+                        <div
+                          class="sc-bdvwhi kAFHfV yellow-shadow"
+                        />
+                        <a
+                          class="sc-eCIkAO sc-jrQAon lhwatH eGeOxA internal-button"
+                          href="/about-us/who-we-are"
+                        >
+                          <div
+                            class="sc-bdvwhi sc-gsDMPd hPWTKU dxGDwr"
+                          >
+                            <span
+                              class="sc-dkPwfY kXQhTZ"
+                            >
+                              About Oak
+                            </span>
+                            <span
+                              class="sc-bdvwhi cERAFe"
+                            >
+                              <img
+                                alt=""
+                                class="sc-jRQBiJ fZPumv"
+                                data-nimg="fill"
+                                decoding="async"
+                                loading="lazy"
+                                src="https://next_public_oak_assets_host/NEXT_PUBLIC_OAK_ASSETS_PATH/v1707149070/icons/fv0z57zerrioft52dd9n.svg"
+                                style="position: absolute; height: 100%; width: 100%; left: 0px; top: 0px; right: 0px; bottom: 0px; color: transparent;"
+                              />
+                            </span>
+                          </div>
+                        </a>
+                      </div>
+                      <div
+                        class="sc-bdvwhi sc-iqsgXZ giIlgC hjfwPa"
+                      >
+                        <div
+                          class="sc-bdvwhi kAFHfV grey-shadow"
+                        />
+                        <div
+                          class="sc-bdvwhi kAFHfV yellow-shadow"
+                        />
+                        <a
+                          class="sc-eCIkAO sc-jrQAon lhwatH eGeOxA internal-button"
+                          href="/about-us/oaks-impact"
+                        >
+                          <div
+                            class="sc-bdvwhi sc-gsDMPd hPWTKU dxGDwr"
+                          >
+                            <span
+                              class="sc-dkPwfY kXQhTZ"
+                            >
+                              Oak's impact
+                            </span>
+                            <span
+                              class="sc-bdvwhi cERAFe"
+                            >
+                              <img
+                                alt=""
+                                class="sc-jRQBiJ fZPumv"
+                                data-nimg="fill"
+                                decoding="async"
+                                loading="lazy"
+                                src="https://next_public_oak_assets_host/NEXT_PUBLIC_OAK_ASSETS_PATH/v1707149070/icons/fv0z57zerrioft52dd9n.svg"
+                                style="position: absolute; height: 100%; width: 100%; left: 0px; top: 0px; right: 0px; bottom: 0px; color: transparent;"
+                              />
+                            </span>
+                          </div>
+                        </a>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    class="sc-bdvwhi sc-gsDMPd hPWTKU eChlAW"
+                  >
+                    <div
+                      class="sc-bdvwhi sc-gsDMPd ctjFUQ eChlAW"
+                    >
+                      <div
+                        class="sc-bdvwhi rRUGc"
+                      >
+                        <div
+                          class="sc-bdvwhi sc-gsDMPd jvLJY gbgSUZ"
+                          data-chromatic="ignore"
+                          style="aspect-ratio: 16/9; box-sizing: content-box;"
+                        />
+                      </div>
+                    </div>
+                    <div
+                      class="sc-bdvwhi sc-gsDMPd eXzoht lkvGTq"
+                    >
+                      <p
+                        class="sc-hGPAwl gjGOEe"
+                      />
+                    </div>
+                    <div
+                      class="sc-bdvwhi sc-gsDMPd rguaB biVWDj"
+                    >
+                      <div
+                        class="sc-bdvwhi sc-gsDMPd hPWTKU Bakex"
+                      >
+                        <div
+                          class="sc-bdvwhi sc-iqsgXZ giIlgC hjfwPa"
+                        >
+                          <div
+                            class="sc-bdvwhi kAFHfV grey-shadow"
+                          />
+                          <div
+                            class="sc-bdvwhi kAFHfV yellow-shadow"
+                          />
+                          <button
+                            aria-controls=":r0:"
+                            aria-expanded="false"
+                            class="sc-eCIkAO sc-jrQAon bTvgVX fWKlKk internal-button"
+                          >
+                            <div
+                              class="sc-bdvwhi sc-gsDMPd hPWTKU fzOhMJ"
+                            >
+                              <span
+                                class="sc-dkPwfY iVFbem"
+                              >
+                                Show
+                                 transcript
+                              </span>
+                              <span
+                                class="sc-bdvwhi cERAFe"
+                              >
+                                <img
+                                  alt=""
+                                  class="sc-jRQBiJ fZPumv"
+                                  data-nimg="fill"
+                                  decoding="async"
+                                  loading="lazy"
+                                  src="https://next_public_oak_assets_host/NEXT_PUBLIC_OAK_ASSETS_PATH/v1699953557/icons/botfld6brychmttwtv6u.svg"
+                                  style="position: absolute; height: 100%; width: 100%; left: 0px; top: 0px; right: 0px; bottom: 0px; color: transparent;"
+                                />
+                              </span>
+                            </div>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="sc-bdvwhi sc-gsDMPd cUChIo eImDEd"
+                    >
+                      <div
+                        class="sc-bdvwhi sc-gsDMPd hPWTKU Bakex"
+                      >
+                        <div
+                          class="sc-bdvwhi sc-iqsgXZ giIlgC hjfwPa"
+                        >
+                          <div
+                            class="sc-bdvwhi kAFHfV grey-shadow"
+                          />
+                          <div
+                            class="sc-bdvwhi kAFHfV yellow-shadow"
+                          />
+                          <button
+                            aria-controls=":r0:"
+                            aria-expanded="false"
+                            class="sc-eCIkAO sc-jrQAon bTvgVX fWKlKk internal-button"
+                          >
+                            <div
+                              class="sc-bdvwhi sc-gsDMPd hPWTKU fzOhMJ"
+                            >
+                              <span
+                                class="sc-dkPwfY iVFbem"
+                              >
+                                Show
+                                 transcript
+                              </span>
+                              <span
+                                class="sc-bdvwhi cERAFe"
+                              >
+                                <img
+                                  alt=""
+                                  class="sc-jRQBiJ fZPumv"
+                                  data-nimg="fill"
+                                  decoding="async"
+                                  loading="lazy"
+                                  src="https://next_public_oak_assets_host/NEXT_PUBLIC_OAK_ASSETS_PATH/v1699953557/icons/botfld6brychmttwtv6u.svg"
+                                  style="position: absolute; height: 100%; width: 100%; left: 0px; top: 0px; right: 0px; bottom: 0px; color: transparent;"
+                                />
+                              </span>
+                            </div>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                    <div
+                      class="sc-bdvwhi sc-gsDMPd fAkWzj fHSnPP"
+                      data-testid="oak-video-transcript-container"
+                      id=":r0:"
+                    >
+                      <div
+                        class="sc-bdvwhi sc-gsDMPd gbxNuO edEJAr"
+                      >
+                        <p
+                          class="sc-hGPAwl byMhet"
+                        >
+                          intro video transcript
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="sc-bdvwhi sc-gsDMPd sc-caiMdP bIwZvI jReoc gGChzS"
+              >
+                <div
+                  aria-label="Testimonials"
+                  class="sc-bdvwhi sc-gsDMPd ccjonw eMsqfE"
+                  role="region"
+                >
+                  <div
+                    class="sc-bdvwhi sc-gsDMPd eATZRc Bakex"
+                  >
+                    <div
+                      class="sc-bdvwhi sc-gsDMPd sc-iukzCE lonfsv Bakex cnpdNP"
+                    >
+                      <div
+                        aria-live="polite"
+                        class="sc-bdvwhi sc-gsDMPd jueNsL iEFjEb"
+                      >
+                        <div
+                          class="sc-bdvwhi sc-gsDMPd iQnezj Bakex"
+                        >
+                          <div
+                            class="sc-bdvwhi sc-gsDMPd hPWTKU cNirtN"
+                          >
+                            <div
+                              class="sc-bdvwhi dHZJks"
+                            >
+                              <div
+                                class="sc-bdvwhi sc-gsDMPd sc-dwFTru hPWTKU kirjqU gqIbDr"
+                              >
+                                <p
+                                  class="sc-hGPAwl dsYCxW"
+                                >
+                                  “
+                                  We’ve started using the new Oak science curriculum for KS3 and KS4 in my school and think it’s absolutely fabulous. We’re getting improved levels of engagement, and the sequencing of smaller ideas building up to the bigger idea is helping our students master the ideas.
+                                  ”
+                                </p>
+                              </div>
+                            </div>
+                            <div
+                              class="sc-bdvwhi sc-gsDMPd hPWTKU gEAnZR"
+                            >
+                              <span
+                                class="sc-bdvwhi LoEut sc-DtpbB jfOdbe"
+                                role="presentation"
+                              >
+                                <img
+                                  alt=""
+                                  class="sc-jRQBiJ hssYEG"
+                                  data-nimg="fill"
+                                  decoding="async"
+                                  loading="lazy"
+                                  sizes="100vw"
+                                  src="http://localhost/_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2FNEXT_PUBLIC_SANITY_PROJECT_ID%2FNEXT_PUBLIC_SANITY_DATASET%2F7cec745155282907b459d149298027657329afbd-5042x3375.png&w=3840&q=75"
+                                  srcset="/_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2FNEXT_PUBLIC_SANITY_PROJECT_ID%2FNEXT_PUBLIC_SANITY_DATASET%2F7cec745155282907b459d149298027657329afbd-5042x3375.png&w=640&q=75 640w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2FNEXT_PUBLIC_SANITY_PROJECT_ID%2FNEXT_PUBLIC_SANITY_DATASET%2F7cec745155282907b459d149298027657329afbd-5042x3375.png&w=750&q=75 750w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2FNEXT_PUBLIC_SANITY_PROJECT_ID%2FNEXT_PUBLIC_SANITY_DATASET%2F7cec745155282907b459d149298027657329afbd-5042x3375.png&w=828&q=75 828w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2FNEXT_PUBLIC_SANITY_PROJECT_ID%2FNEXT_PUBLIC_SANITY_DATASET%2F7cec745155282907b459d149298027657329afbd-5042x3375.png&w=1080&q=75 1080w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2FNEXT_PUBLIC_SANITY_PROJECT_ID%2FNEXT_PUBLIC_SANITY_DATASET%2F7cec745155282907b459d149298027657329afbd-5042x3375.png&w=1200&q=75 1200w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2FNEXT_PUBLIC_SANITY_PROJECT_ID%2FNEXT_PUBLIC_SANITY_DATASET%2F7cec745155282907b459d149298027657329afbd-5042x3375.png&w=1920&q=75 1920w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2FNEXT_PUBLIC_SANITY_PROJECT_ID%2FNEXT_PUBLIC_SANITY_DATASET%2F7cec745155282907b459d149298027657329afbd-5042x3375.png&w=2048&q=75 2048w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2FNEXT_PUBLIC_SANITY_PROJECT_ID%2FNEXT_PUBLIC_SANITY_DATASET%2F7cec745155282907b459d149298027657329afbd-5042x3375.png&w=3840&q=75 3840w"
+                                  style="position: absolute; height: 100%; width: 100%; left: 0px; top: 0px; right: 0px; bottom: 0px; color: transparent;"
+                                />
+                              </span>
+                              <div
+                                class="sc-bdvwhi sc-gsDMPd hPWTKU cIPGhJ"
+                              >
+                                <p
+                                  class="sc-hGPAwl jRTTvg"
+                                >
+                                  John Doe
+                                </p>
+                                <p
+                                  class="sc-hGPAwl xxZLO"
+                                >
+                                  Teacher, Some School
+                                </p>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div
+                    class="sc-bdvwhi sc-gsDMPd hPWTKU ipyKkN"
+                  >
+                    <div
+                      class="sc-bdvwhi sc-gsDMPd hPWTKU eIBEMq"
+                    >
+                      <svg
+                        aria-label="Position indicator: 1 of 1: Selected item"
+                        fill="none"
+                        height="17"
+                        role="img"
+                        viewBox="0 0 16 17"
+                        width="16"
+                        xmlns="http://www.w3.org/2000/svg"
+                      >
+                        <circle
+                          cx="8"
+                          cy="8.67798"
+                          fill="#222222"
+                          r="7"
+                          stroke="#222222"
+                          stroke-width="2"
+                        />
+                      </svg>
+                    </div>
+                    <div
+                      class="sc-bdvwhi sc-gsDMPd hPWTKU gFzTFK"
+                    >
+                      <div
+                        class="sc-bdvwhi sc-gsDMPd sc-eggkz gyHFon Bakex sjwfm"
+                      >
+                        <button
+                          aria-label="Previous testimonial"
+                          class="sc-eCIkAO sc-crHjOq jgwTyV heXvEa"
+                          disabled=""
+                        >
+                          <div
+                            class="sc-bdvwhi sc-gsDMPd hPWTKU edHUKs"
+                          >
+                            <div
+                              class="sc-bdvwhi sc-gsDMPd juqUen gbgSUZ icon-container"
+                            >
+                              <div
+                                class="sc-bdvwhi kREHdL shadow"
+                              />
+                              <span
+                                class="sc-bdvwhi cERAFe"
+                                data-icon-for="button"
+                              >
+                                <img
+                                  alt=""
+                                  class="sc-jRQBiJ hzHDoX"
+                                  data-nimg="fill"
+                                  decoding="async"
+                                  loading="lazy"
+                                  src="https://next_public_oak_assets_host/NEXT_PUBLIC_OAK_ASSETS_PATH/v1707752509/icons/rbvzan0ozubmr4j0uqdn.svg"
+                                  style="position: absolute; height: 100%; width: 100%; left: 0px; top: 0px; right: 0px; bottom: 0px; color: transparent;"
+                                />
+                              </span>
+                            </div>
+                            <span
+                              class="sc-dkPwfY cSKbCa"
+                            />
+                          </div>
+                        </button>
+                      </div>
+                      <div
+                        class="sc-bdvwhi sc-gsDMPd sc-eggkz gyHFon Bakex sjwfm"
+                      >
+                        <button
+                          aria-label="Next testimonial"
+                          class="sc-eCIkAO sc-crHjOq jgwTyV heXvEa"
+                          disabled=""
+                        >
+                          <div
+                            class="sc-bdvwhi sc-gsDMPd hPWTKU edHUKs"
+                          >
+                            <div
+                              class="sc-bdvwhi sc-gsDMPd juqUen gbgSUZ icon-container"
+                            >
+                              <div
+                                class="sc-bdvwhi kREHdL shadow"
+                              />
+                              <span
+                                class="sc-bdvwhi cERAFe"
+                                data-icon-for="button"
+                              >
+                                <img
+                                  alt=""
+                                  class="sc-jRQBiJ hzHDoX"
+                                  data-nimg="fill"
+                                  decoding="async"
+                                  loading="lazy"
+                                  src="https://next_public_oak_assets_host/NEXT_PUBLIC_OAK_ASSETS_PATH/v1707752509/icons/vk9xxxhnsltsickom6q9.svg"
+                                  style="position: absolute; height: 100%; width: 100%; left: 0px; top: 0px; right: 0px; bottom: 0px; color: transparent;"
+                                />
+                              </span>
+                            </div>
+                            <span
+                              class="sc-dkPwfY cSKbCa"
+                            />
+                          </div>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div
+            class="sc-bdvwhi sc-gsDMPd sc-iUKrAm dZvqSF cvDmZS"
+          >
+            <div
+              class="sc-bdvwhi bvguel"
+            >
+              <div
+                class="sc-bdvwhi sc-gsDMPd iwGPAU qeiFA"
+              >
+                <div
+                  class="sc-bdvwhi sc-gsDMPd hPWTKU kgxonz"
+                >
+                  <h2
+                    class="sc-bkkgYE dMhTRd"
+                  >
+                    Support for the revised national curriculum
+                  </h2>
+                  <p
+                    class="sc-hGPAwl jiJWem"
+                  >
+                    Explore free guidance, expert discussions and curriculum support to help schools navigate national curriculum changes with confidence.
+                  </p>
+                  <div
+                    class="sc-bdvwhi sc-iqsgXZ giIlgC hjfwPa"
+                  >
+                    <div
+                      class="sc-bdvwhi kAFHfV grey-shadow"
+                    />
+                    <div
+                      class="sc-bdvwhi kAFHfV yellow-shadow"
+                    />
+                    <a
+                      class="sc-eCIkAO sc-jrQAon NPbzz fODyRh internal-button"
+                      href="/support"
+                    >
+                      <div
+                        class="sc-bdvwhi sc-gsDMPd hPWTKU dxGDwr"
+                      >
+                        <span
+                          class="sc-dkPwfY kXQhTZ"
+                        >
+                          Explore support
+                        </span>
+                        <span
+                          class="sc-bdvwhi cERAFe"
+                        >
+                          <img
+                            alt=""
+                            class="sc-jRQBiJ buswnv"
+                            data-nimg="fill"
+                            decoding="async"
+                            loading="lazy"
+                            src="https://next_public_oak_assets_host/NEXT_PUBLIC_OAK_ASSETS_PATH/v1707149070/icons/fv0z57zerrioft52dd9n.svg"
+                            style="position: absolute; height: 100%; width: 100%; left: 0px; top: 0px; right: 0px; bottom: 0px; color: transparent;"
+                          />
+                        </span>
+                      </div>
+                    </a>
+                  </div>
+                </div>
+                <div
+                  class="sc-bdvwhi sc-gsDMPd iQwYgv beftVs"
+                >
+                  <img
+                    alt=""
+                    class="sc-ba397cd3-0 jQTFWk"
+                    data-nimg="1"
+                    decoding="async"
+                    height="3375"
+                    loading="lazy"
+                    src="https://NEXT_PUBLIC_SANITY_ASSET_CDN_HOST/images/NEXT_PUBLIC_SANITY_PROJECT_ID/NEXT_PUBLIC_SANITY_DATASET/7cec745155282907b459d149298027657329afbd-5042x3375.png?rect=0,1,5042,3374&w=3840&h=2570&fm=webp&q=80&fit=clip&auto=format"
+                    srcset="https://NEXT_PUBLIC_SANITY_ASSET_CDN_HOST/images/NEXT_PUBLIC_SANITY_PROJECT_ID/NEXT_PUBLIC_SANITY_DATASET/7cec745155282907b459d149298027657329afbd-5042x3375.png?rect=0,1,5042,3374&w=3840&h=2570&fm=webp&q=80&fit=clip&auto=format 1x"
+                    style="color: transparent;"
+                    width="5042"
+                  />
                 </div>
               </div>
             </div>
