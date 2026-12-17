@@ -13,7 +13,7 @@ exports[`ImageTextSplitSection it renders correct data 1`] = `
           class="sc-bdvwhi sc-jRQBiJ sc-jObTYW hPWTKU heSanc dwRCpA"
         >
           <div
-            class="sc-bdvwhi sc-jRQBiJ jVMJEk bzKZFL"
+            class="sc-bdvwhi sc-jRQBiJ jvzNNF bzKZFL"
           >
             <span
               class="sc-bdvwhi LoEut"
@@ -44,7 +44,7 @@ exports[`ImageTextSplitSection it renders correct data 1`] = `
               Who can join the panel?
             </h2>
             <p
-              class="sc-fKVoIy dQpOlm"
+              class="sc-fKVoIy cTqRwJ"
             >
               Join the research panel body copy goes here
             </p>
@@ -69,7 +69,7 @@ exports[`ImageTextSplitSection renders bullet points correctly 1`] = `
           class="sc-bdvwhi sc-jRQBiJ sc-jObTYW hPWTKU heSanc dwRCpA"
         >
           <div
-            class="sc-bdvwhi sc-jRQBiJ jVMJEk bzKZFL"
+            class="sc-bdvwhi sc-jRQBiJ jvzNNF bzKZFL"
           >
             <span
               class="sc-bdvwhi LoEut"
@@ -132,7 +132,7 @@ exports[`ImageTextSplitSection renders links with icon correctly 1`] = `
           class="sc-bdvwhi sc-jRQBiJ sc-jObTYW hPWTKU heSanc dwRCpA"
         >
           <div
-            class="sc-bdvwhi sc-jRQBiJ jVMJEk bzKZFL"
+            class="sc-bdvwhi sc-jRQBiJ jvzNNF bzKZFL"
           >
             <span
               class="sc-bdvwhi LoEut"
@@ -163,7 +163,7 @@ exports[`ImageTextSplitSection renders links with icon correctly 1`] = `
               How it works
             </h2>
             <p
-              class="sc-fKVoIy dQpOlm"
+              class="sc-fKVoIy cTqRwJ"
             >
               <a
                 class="sc-iJKPHa dwzJJG sc-iNGDOz gSlBZH"
@@ -216,7 +216,7 @@ exports[`ImageTextSplitSection renders numbered points correctly 1`] = `
           class="sc-bdvwhi sc-jRQBiJ sc-jObTYW hPWTKU heSanc dwRCpA"
         >
           <div
-            class="sc-bdvwhi sc-jRQBiJ jVMJEk bzKZFL"
+            class="sc-bdvwhi sc-jRQBiJ jvzNNF bzKZFL"
           >
             <span
               class="sc-bdvwhi LoEut"
