@@ -38,7 +38,7 @@ describe("ExploreTheSubjectCurriculum", () => {
     const { getByRole } = renderWithTheme(
       <ExploreTheSubjectCurriculum
         {...exploreTheSubjectCurriculumFixtureBothPhases}
-        subjectTitle="Computer Science"
+        title="Computer Science"
       />,
     );
 

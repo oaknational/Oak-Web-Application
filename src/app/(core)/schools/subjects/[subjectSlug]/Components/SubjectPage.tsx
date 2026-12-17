@@ -75,7 +75,6 @@ export function SubjectPage({
   subjectPhaseOptions,
   pageData,
 }: Readonly<SubjectPageProps>) {
-  console.log(subjectPhaseOptions);
   return (
     <OakBox $zIndex={"neutral"} $color={"text-primary"}>
       <StubComponent
