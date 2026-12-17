@@ -1,10 +1,17 @@
 import { clerkMiddleware } from "@clerk/nextjs/server";
 import { MiddlewareConfig, NextFetchEvent, NextRequest } from "next/server";
 
+import { gateRouteByFlagMiddleware } from "./utils/featureFlagChecks/gateRouteByFlagMiddleware";
+
 export default async function middleware(
   req: NextRequest,
   event: NextFetchEvent,
 ) {
+  const blockedResponse = await gateRouteByFlagMiddleware(req);
+  if (blockedResponse) {
+    return blockedResponse;
+  }
+
   // Keep server-side redirects pointed at our own sign-in page rather than Clerk's account portal
   return clerkMiddleware({ signInUrl: "/sign-in", signUpUrl: "/sign-in" })(
     req,
@@ -14,6 +21,7 @@ export default async function middleware(
 
 export const config: MiddlewareConfig = {
   matcher: [
+    "/nc-alignment-checker",
     // Skip Next.js internals and all static files, unless found in search params
     //"/((?!_next|[^?]*\\.(?:html?|css|js(?!on)|jpe?g|webp|png|gif|svg|ttf|woff2?|ico|csv|docx?|xlsx?|zip|webmanifest)).*)",
     // API routes except /api/classroom/* which is used for Google Classroom Add-on
