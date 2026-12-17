@@ -42,13 +42,9 @@ function DefaultComponent(block: SubjectPageBlock<SubjectPageBlockType>) {
   return <StubComponent name={block.__typename} content={block} />;
 }
 
-type SubjectContext = {
-  subjectTitle: string;
-};
-
 const pageComponents: {
   [K in SubjectPageBlockType]: (
-    props: SubjectPageBlock<K> & SubjectContext,
+    props: SubjectPageBlock<K> & CurriculumPhaseOptions[number],
   ) => React.ReactNode;
 } = {
   SubjectPageHeader: DefaultComponent,
@@ -60,10 +56,10 @@ const pageComponents: {
 
 function renderBlock<K extends SubjectPageBlockType>(
   block: SubjectPageBlock<K>,
-  context: SubjectContext,
+  context: CurriculumPhaseOptions[number],
 ) {
   const Component: (
-    props: SubjectPageBlock<K> & SubjectContext,
+    props: SubjectPageBlock<K> & CurriculumPhaseOptions[number],
   ) => React.ReactNode = pageComponents[block.__typename];
 
   return <Component {...block} {...context} />;
@@ -79,6 +75,7 @@ export function SubjectPage({
   subjectPhaseOptions,
   pageData,
 }: Readonly<SubjectPageProps>) {
+  console.log(subjectPhaseOptions);
   return (
     <OakBox $zIndex={"neutral"} $color={"text-primary"}>
       <StubComponent
@@ -89,7 +86,7 @@ export function SubjectPage({
         {pageData.blocks?.map((block) => {
           return (
             <Fragment key={block._key}>
-              {renderBlock(block, { subjectTitle: subjectPhaseOptions.title })}
+              {renderBlock(block, subjectPhaseOptions)}
             </Fragment>
           );
         })}
