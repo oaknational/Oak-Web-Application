@@ -38,9 +38,9 @@ export const subjectPageExploreTheSubjectCurriculumSchema = z.object({
   ),
   bodyRaw: portableTextSchema,
   enablePrimaryBody: z.boolean(),
-  primaryBodyRaw: portableTextSchema.optional(),
+  primaryBodyRaw: portableTextSchema.optional().nullable(),
   enableSecondaryBody: z.boolean(),
-  secondaryBodyRaw: portableTextSchema.optional(),
+  secondaryBodyRaw: portableTextSchema.optional().nullable(),
 });
 
 export const SubjectPageCaseStudiesSchema = z.object({
