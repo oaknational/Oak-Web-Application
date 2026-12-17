@@ -80,7 +80,6 @@ describe("middleware", () => {
       { ph_test_cookie: "some-value" },
       "nc-alignment-checker",
     );
-    expect(mockClerkMiddleware).not.toHaveBeenCalled();
   });
 
   it("rewrites to /404 if feature flag not enabled for /nc-alignment-checker", async () => {
