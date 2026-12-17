@@ -81,7 +81,7 @@ it("uses compact type and independent playback", async () => {
       autoFocusPlayButton: true,
       poster: getProxiedSanityAssetUrl(post.image.asset.url),
     }),
-    expect.anything(),
+    undefined,
   );
   expect(
     screen.getByRole("link", { name: /Inclusive curriculum leadership/ }),
@@ -129,7 +129,7 @@ it("starts only the selected video", async () => {
   ).toBeInTheDocument();
   expect(VideoPlayer).toHaveBeenLastCalledWith(
     expect.objectContaining({ title: post.title, autoPlay: true }),
-    expect.anything(),
+    undefined,
   );
 });
 

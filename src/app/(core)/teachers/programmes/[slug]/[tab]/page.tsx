@@ -70,19 +70,20 @@ async function getCachedProgrammeCms({
   programmePageSlug,
   isPreviewModeEnabled,
 }: ProgrammeCmsParams) {
-  const curriculumCmsInfoQuery = isPreviewModeEnabled
-    ? CMSClient.curriculumOverviewPage({
-        previewMode: true,
-        subjectTitle,
-        phaseSlug,
-      })
-    : cmsWithCache({
-        queryKey: "curriculumOverviewPage",
-        args: [{ previewMode: false, subjectTitle, phaseSlug }],
-      });
+  const getCurriculumCmsInfoQuery = () =>
+    isPreviewModeEnabled
+      ? CMSClient.curriculumOverviewPage({
+          previewMode: true,
+          subjectTitle,
+          phaseSlug,
+        })
+      : cmsWithCache({
+          queryKey: "curriculumOverviewPage",
+          args: [{ previewMode: false, subjectTitle, phaseSlug }],
+        });
 
   const [curriculumCMSInfo, subjectPhaseSanityData] = await Promise.all([
-    nonCurriculum ? null : curriculumCmsInfoQuery,
+    nonCurriculum ? null : getCurriculumCmsInfoQuery(),
     isPreviewModeEnabled
       ? CMSClient.programmePageBySlug(programmePageSlug, { previewMode: true })
       : cmsWithCache({
