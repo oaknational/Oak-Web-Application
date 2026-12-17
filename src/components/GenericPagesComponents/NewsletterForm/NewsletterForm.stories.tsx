@@ -1,9 +1,10 @@
-import { StoryFn, Meta } from "@storybook/nextjs";
+import { StoryFn, Meta, StoryObj } from "@storybook/nextjs";
+import { expect } from "storybook/test";
 import { OakGrid, OakGridArea } from "@oaknational/oak-components";
 
 import Component from ".";
 
-export default {
+const meta = {
   component: Component,
   argTypes: {},
   parameters: {
@@ -11,7 +12,11 @@ export default {
       default: "dark",
     },
   },
-} as Meta<typeof Component>;
+} satisfies Meta<typeof Component>;
+
+export default meta;
+
+type Story = StoryObj<typeof meta>;
 
 const Template: StoryFn<typeof Component> = (args) => (
   <OakGrid>
@@ -23,17 +28,18 @@ const Template: StoryFn<typeof Component> = (args) => (
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
-export const NewsletterForm = {
+export const NewsletterForm: Story = {
   render: Template,
-
   args: {
+    id: "newsletter-form",
+    descriptionId: "newsletter-form-description",
     onSubmit: async () => {
       await sleep(2000);
     },
   },
 };
 
-export const WithError = {
+export const WithError: Story = {
   render: Template,
 
   parameters: {
@@ -44,8 +50,9 @@ export const WithError = {
       },
     },
   },
-
   args: {
+    id: "newsletter-form",
+    descriptionId: "newsletter-form-description",
     onSubmit: async (data: { email: string }) => {
       await sleep(2000);
       if (data.email.includes("fishy")) {
@@ -57,5 +64,13 @@ export const WithError = {
         "Sorry, we couldn't sign you up just now, try again later.",
       );
     },
+  },
+  play: async ({ canvas, userEvent }) => {
+    const signupButton = canvas.getByRole("button", {
+      name: /^sign up to the newsletter/i,
+    });
+    await userEvent.click(signupButton);
+    await expect(await canvas.findByText(/^Enter a name/)).toBeVisible();
+    await expect(await canvas.findByText(/^Enter an email/)).toBeVisible();
   },
 };
