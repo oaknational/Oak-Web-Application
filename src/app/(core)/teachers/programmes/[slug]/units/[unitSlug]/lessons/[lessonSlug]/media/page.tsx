@@ -10,6 +10,7 @@ import withPageErrorHandling, {
   AppPageProps,
 } from "@/hocs/withPageErrorHandling";
 import { populateMediaClipsWithTranscripts } from "@/utils/handleTranscript";
+import { getCachedCaptionsFromFile } from "@/utils/getCachedCaptions";
 import { getTeacherSubjectPhaseSlug } from "@/utils/curriculum/slugs";
 import { LessonMediaClipsData } from "@/node-lib/curriculum-api-2023/queries/lessonMediaClips/lessonMediaClips.schema";
 import { curriculumApiWithCache } from "@/node-lib/cache";
@@ -92,6 +93,7 @@ const InnerLessonMediaPage = async (
     ...filteredData,
     mediaClips: await populateMediaClipsWithTranscripts(
       filteredData.mediaClips,
+      getCachedCaptionsFromFile,
     ),
   };
 

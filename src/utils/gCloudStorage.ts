@@ -1,7 +1,10 @@
 import { Storage } from "@google-cloud/storage";
 
+// Reuse one client: creating a Storage instance per download is expensive
+let storage: Storage | undefined;
+
 export async function getFileFromBucket(bucketName: string, fileName: string) {
-  const storage = new Storage();
+  storage ??= new Storage();
 
   try {
     const contents = await storage.bucket(bucketName).file(fileName).download();
