@@ -8,6 +8,7 @@ import {
   SubjectPageBlock,
   SubjectPage as CmsSubjectPage,
 } from "@/common-lib/cms-types/subjectPage";
+import { SubjectPageHeader } from "@/components/GenericPagesComponents/SubjectPageHeader";
 
 type StubComponentProps = {
   name: string;
@@ -37,24 +38,69 @@ function StubComponent({ name, content }: Readonly<StubComponentProps>) {
   );
 }
 
-function DefaultComponent(block: SubjectPageBlock<SubjectPageBlockType>) {
+type BlockProps<K extends SubjectPageBlockType = SubjectPageBlockType> = {
+  subjectPhaseOptions: CurriculumPhaseOptions[number];
+  block: SubjectPageBlock<K>;
+};
+
+function DefaultComponent({ block }: Readonly<BlockProps>) {
   return <StubComponent name={block.__typename} content={block} />;
 }
 
+export function buildKeyStages(
+  keyStages?: { slug: string; title: string }[] | null,
+) {
+  const numbers = [
+    ...new Set(
+      (keyStages ?? [])
+        .map((ks) => Number(/^ks(\d+)$/i.exec(ks.slug)?.[1]))
+        .filter((n) => !Number.isNaN(n)),
+    ),
+  ].sort((a, b) => a - b);
+
+  if (numbers.length === 0) return "";
+
+  // Group consecutive numbers into ranges, e.g. [1,2,4] => ["1-2", "4"]
+  const groups: string[] = [];
+  let start = numbers[0]!;
+  for (let i = 1; i <= numbers.length; i++) {
+    const prev = numbers[i - 1]!;
+    if (numbers[i] !== prev + 1) {
+      groups.push(start === prev ? `${start}` : `${start}-${prev}`);
+      start = numbers[i]!;
+    }
+  }
+
+  const label = numbers.length === 1 ? "Key stage" : "Key stages";
+  const last = groups.pop();
+  const joined = groups.length ? `${groups.join(", ")} & ${last}` : last;
+  return `${label} ${joined}`;
+}
+
 const pageComponents: {
-  [K in SubjectPageBlockType]: (props: SubjectPageBlock<K>) => React.ReactNode;
+  [K in SubjectPageBlockType]: (props: BlockProps<K>) => React.ReactNode;
 } = {
-  SubjectPageHeader: DefaultComponent,
+  SubjectPageHeader: ({
+    subjectPhaseOptions,
+    block,
+  }: BlockProps<"SubjectPageHeader">) => {
+    const keyStagesLabel = buildKeyStages(subjectPhaseOptions.keystages);
+    return (
+      <SubjectPageHeader
+        title={subjectPhaseOptions.title}
+        keyStages={keyStagesLabel}
+        {...block}
+      />
+    );
+  },
   SubjectPageIntroducingOurSubjectCurriculum: DefaultComponent,
   SubjectPageExploreTheSubjectCurriculum: DefaultComponent,
   SubjectPageCaseStudies: DefaultComponent,
   SubjectPageFeaturedBlogs: DefaultComponent,
 };
 
-function renderBlock<K extends SubjectPageBlockType>(
-  block: SubjectPageBlock<K>,
-) {
-  return pageComponents[block.__typename](block);
+function renderBlock<K extends SubjectPageBlockType>(props: BlockProps<K>) {
+  return pageComponents[props.block.__typename](props);
 }
 
 export type SubjectPageProps = {
@@ -63,19 +109,18 @@ export type SubjectPageProps = {
   pageData: CmsSubjectPage;
 };
 export function SubjectPage({
-  subjectSlug,
   subjectPhaseOptions,
   pageData,
 }: Readonly<SubjectPageProps>) {
   return (
     <OakBox $zIndex={"neutral"} $color={"text-primary"}>
-      <StubComponent
-        name={`subjectPhaseOptions slug=${subjectSlug}`}
-        content={subjectPhaseOptions}
-      />
       <OakFlex $flexDirection="column">
         {pageData.blocks?.map((block) => {
-          return <Fragment key={block._key}>{renderBlock(block)}</Fragment>;
+          return (
+            <Fragment key={block._key}>
+              {renderBlock({ subjectPhaseOptions, block })}
+            </Fragment>
+          );
         })}
       </OakFlex>
     </OakBox>

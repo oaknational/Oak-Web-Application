@@ -1,0 +1,333 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`/schools/subjects/[subjectSlug] renders when the feature flag is enabled 1`] = `
+<div>
+  <div
+    data-overlay-container="true"
+  >
+    <div
+      class="sc-bdvwhi huCsb"
+    >
+      <div
+        class="sc-bdvwhi sc-jRQBiJ hPWTKU cBpORs"
+      >
+        <div
+          class="sc-bdvwhi iatEdD"
+        >
+          <div
+            class="sc-bdvwhi sc-fdb0b89-0 bjNchR cCMKJV"
+          >
+            <div
+              class="sc-bdvwhi sc-jRQBiJ hPWTKU gCDeec"
+            >
+              <div
+                class="sc-bdvwhi sc-jRQBiJ hPWTKU buXpiY"
+              >
+                <p
+                  class="sc-fKVoIy iGPSlO"
+                >
+                  Key stages 1 & 3
+                </p>
+                <div
+                  class="sc-bdvwhi sc-jRQBiJ bxuJyT jLNQrj"
+                >
+                  <h1
+                    class="sc-hGPAwl ceWSqo"
+                  >
+                    Maths
+                  </h1>
+                </div>
+              </div>
+              <p
+                class="sc-fKVoIy bYtmul"
+              >
+                HEADER_BODY
+              </p>
+            </div>
+            <div
+              class="sc-bdvwhi sc-jRQBiJ hPWTKU cBpORs"
+            >
+              <div
+                class="sc-bdvwhi sc-jRQBiJ hPWTKU heDWJn"
+              >
+                <div
+                  class="sc-bdvwhi sc-jRQBiJ ctjFUQ heDWJn"
+                >
+                  <div
+                    class="sc-bdvwhi rRUGc"
+                  >
+                    <div
+                      class="sc-bdvwhi sc-jRQBiJ jvLJY tMmkI"
+                      data-chromatic="ignore"
+                      style="aspect-ratio: 16/9; box-sizing: content-box;"
+                    />
+                  </div>
+                </div>
+                <div
+                  class="sc-bdvwhi sc-jRQBiJ hPWTKU kJwqHu"
+                >
+                  <p
+                    class="sc-fKVoIy bfcvnj"
+                  >
+                    test
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div
+          class="sc-bdvwhi sc-jRQBiJ cFMlKQ heSanc"
+        >
+          <details
+            class="sc-bdvwhi iUHzmD"
+          >
+            <summary>
+              SubjectPageIntroducingOurSubjectCurriculum
+            </summary>
+            <pre>
+              {
+  "_key": "69cd118300e6",
+  "__typename": "SubjectPageIntroducingOurSubjectCurriculum",
+  "bodyRaw": [
+    {
+      "_key": "key0001",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "key0002",
+          "_type": "span",
+          "marks": [],
+          "text": "INTRODUCING_BODY"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    }
+  ],
+  "image": {
+    "altText": null,
+    "isPresentational": true,
+    "asset": {
+      "_id": "image-3c48070cafbcfbf8164a0bf315a43263fa91cc41-3410x2234-png",
+      "url": "https://cdn.sanity.io/images/cuvjke51/production/3c48070cafbcfbf8164a0bf315a43263fa91cc41-3410x2234.png"
+    },
+    "hotspot": null
+  },
+  "logo": {
+    "altText": null,
+    "isPresentational": true,
+    "asset": {
+      "_id": "image-5242d69f67f1cfef2d6975ddf8469161830df77a-3992x3065-png",
+      "url": "https://cdn.sanity.io/images/cuvjke51/production/5242d69f67f1cfef2d6975ddf8469161830df77a-3992x3065.png"
+    },
+    "hotspot": null
+  }
+}
+            </pre>
+          </details>
+        </div>
+        <div
+          class="sc-bdvwhi sc-jRQBiJ cFMlKQ heSanc"
+        >
+          <details
+            class="sc-bdvwhi iUHzmD"
+          >
+            <summary>
+              SubjectPageExploreTheSubjectCurriculum
+            </summary>
+            <pre>
+              {
+  "_key": "6a887ac43d32",
+  "__typename": "SubjectPageExploreTheSubjectCurriculum",
+  "bodyRaw": [
+    {
+      "_key": "key0001",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "key0002",
+          "_type": "span",
+          "marks": [],
+          "text": "EXPLORE_BODY"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    }
+  ],
+  "enablePrimaryBody": true,
+  "primaryBodyRaw": [
+    {
+      "_key": "key0001",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "key0002",
+          "_type": "span",
+          "marks": [],
+          "text": "PRIMARY_BODY"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    }
+  ],
+  "enableSecondaryBody": true,
+  "secondaryBodyRaw": [
+    {
+      "_key": "key0001",
+      "_type": "block",
+      "children": [
+        {
+          "_key": "key0002",
+          "_type": "span",
+          "marks": [],
+          "text": "SECONDARY_BODY"
+        }
+      ],
+      "markDefs": [],
+      "style": "normal"
+    }
+  ]
+}
+            </pre>
+          </details>
+        </div>
+        <div
+          class="sc-bdvwhi sc-jRQBiJ cFMlKQ heSanc"
+        >
+          <details
+            class="sc-bdvwhi iUHzmD"
+          >
+            <summary>
+              SubjectPageCaseStudies
+            </summary>
+            <pre>
+              {
+  "_key": "217bb8df5d39",
+  "__typename": "SubjectPageCaseStudies"
+}
+            </pre>
+          </details>
+        </div>
+        <div
+          class="sc-bdvwhi sc-jRQBiJ cFMlKQ heSanc"
+        >
+          <details
+            class="sc-bdvwhi iUHzmD"
+          >
+            <summary>
+              SubjectPageFeaturedBlogs
+            </summary>
+            <pre>
+              {
+  "_key": "8b432061faac",
+  "__typename": "SubjectPageFeaturedBlogs"
+}
+            </pre>
+          </details>
+        </div>
+      </div>
+    </div>
+    <div
+      aria-live="polite"
+      class="sc-bdvwhi sc-jRQBiJ sc-b7a27f76-0 kjWDfr hsWgl krUohl"
+    />
+  </div>
+  <div
+    class="sc-bdvwhi gFnpsF"
+  >
+    <div
+      class="sc-bdvwhi iwVUCi"
+      data-testid="cookie-banner"
+    >
+      <div
+        class="sc-bdvwhi iIozLH"
+      >
+        <div
+          class="sc-bdvwhi sc-jRQBiJ egBoar FWapS"
+        >
+          <div
+            class="sc-bdvwhi fIxCDL"
+          >
+            <strong
+              class="sc-iCfNyT dApWAc"
+            >
+              This site uses cookies to store information on your computer.
+            </strong>
+             
+            Some of these cookies are essential, while others help us to improve your experience by providing insights into how the site is being used.
+          </div>
+          <div
+            class="sc-bdvwhi sc-jRQBiJ hPWTKU sLqqU"
+          >
+            <div
+              class="sc-bdvwhi sc-jRQBiJ lmXuba bBQXks"
+            >
+              <button
+                class="sc-iJKPHa dwzJJG sc-iNGDOz jUVWTt"
+                data-testid="cookie-banner-reject"
+                type="button"
+              >
+                <span
+                  class="sc-iCfNyT fAQctr"
+                >
+                  Reject non-essential cookies
+                </span>
+              </button>
+            </div>
+            <div
+              class="sc-bdvwhi sc-eggkz giIlgC iXJDXQ"
+            >
+              <div
+                class="sc-bdvwhi kAFHfV grey-shadow"
+              />
+              <div
+                class="sc-bdvwhi kAFHfV yellow-shadow"
+              />
+              <button
+                class="sc-furwPO sc-iqsgXZ eQRPqU bpUfmH internal-button"
+              >
+                <div
+                  class="sc-bdvwhi sc-jRQBiJ hPWTKU fLWKpS"
+                >
+                  <span
+                    class="sc-iCfNyT gaSeFZ"
+                  >
+                    Cookie settings
+                  </span>
+                </div>
+              </button>
+            </div>
+            <div
+              class="sc-bdvwhi sc-eggkz giIlgC iXJDXQ"
+            >
+              <div
+                class="sc-bdvwhi kAFHfV grey-shadow"
+              />
+              <div
+                class="sc-bdvwhi kAFHfV yellow-shadow"
+              />
+              <button
+                class="sc-furwPO sc-iqsgXZ xrJiU kpPtpO internal-button"
+                data-testid="cookie-banner-accept"
+              >
+                <div
+                  class="sc-bdvwhi sc-jRQBiJ hPWTKU fLWKpS"
+                >
+                  <span
+                    class="sc-iCfNyT gaSeFZ"
+                  >
+                    Accept all cookies
+                  </span>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+`;
