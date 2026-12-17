@@ -9,7 +9,7 @@ import { matchOakHref, resolveOakHref } from "@/common-lib/urls";
 import withPageErrorHandling, {
   AppPageProps,
 } from "@/hocs/withPageErrorHandling";
-import { cacheData } from "@/node-lib/cache";
+import { cacheData, CURRICULUM_API_CACHE_TAG } from "@/node-lib/cache";
 import curriculumApi2023 from "@/node-lib/curriculum-api-2023";
 import { allowNotFoundError } from "@/pages-helpers/shared/lesson-pages/allowNotFoundError";
 import {
@@ -19,13 +19,17 @@ import {
 
 type LessonMediaHubParams = { lessonSlug: string };
 
+const PAGE_KEY = "canonical-lesson-media";
 const getCachedCanonicalLessonMedia = cache(
   cacheData(
     (lessonSlug: string) =>
       curriculumApi2023.canonicalLessonMedia({
         lessonSlug,
       }),
-    ["canonical-lesson-media"],
+    [PAGE_KEY],
+    {
+      tags: [PAGE_KEY, CURRICULUM_API_CACHE_TAG],
+    },
   ),
 );
 
@@ -34,6 +38,9 @@ const getCachedCanonicalRedirect = cache(
     (incomingPath: string) =>
       curriculumApi2023.canonicalLessonRedirectQuery({ incomingPath }),
     ["canonical-redirect"],
+    {
+      tags: ["canonical-redirect", CURRICULUM_API_CACHE_TAG],
+    },
   ),
 );
 

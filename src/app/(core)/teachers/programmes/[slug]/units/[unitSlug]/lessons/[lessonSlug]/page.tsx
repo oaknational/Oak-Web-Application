@@ -16,7 +16,7 @@ import withPageErrorHandling, {
   AppPageProps,
 } from "@/hocs/withPageErrorHandling";
 import { getTeacherSubjectPhaseSlug } from "@/utils/curriculum/slugs";
-import { cacheData } from "@/node-lib/cache";
+import { cacheData, CURRICULUM_API_CACHE_TAG } from "@/node-lib/cache";
 import curriculumApi2023 from "@/node-lib/curriculum-api-2023";
 import { TeacherBrowseAnalyticsStoreProvider } from "@/context/TeacherBrowseAnalytics/TeacherBrowseAnalyticsProvider";
 import { getProgrammeStateForLesson } from "@/context/TeacherBrowseAnalytics/utils/getProgrammeState";
@@ -31,6 +31,7 @@ type LessonPageParams = {
 
 export const dynamic = "force-dynamic";
 
+const PAGE_KEY = "teachers-lesson-overview";
 const getCachedLessonData = cache(
   cacheData(
     async (programmeSlug: string, unitSlug: string, lessonSlug: string) => {
@@ -40,7 +41,8 @@ const getCachedLessonData = cache(
         lessonSlug,
       });
     },
-    ["teachers-lesson-overview"],
+    [PAGE_KEY],
+    { tags: [PAGE_KEY, CURRICULUM_API_CACHE_TAG] },
   ),
 );
 

@@ -9,7 +9,7 @@ import { LessonShare } from "@/components/TeacherViews/LessonShare/LessonShare.v
 import withPageErrorHandling, {
   AppPageProps,
 } from "@/hocs/withPageErrorHandling";
-import { cacheData } from "@/node-lib/cache";
+import { cacheData, CURRICULUM_API_CACHE_TAG } from "@/node-lib/cache";
 import curriculumApi2023 from "@/node-lib/curriculum-api-2023";
 import type { LessonShareData } from "@/node-lib/curriculum-api-2023/queries/lessonShare/lessonShare.schema";
 import { getTeacherSubjectPhaseSlug } from "@/utils/curriculum/slugs";
@@ -25,6 +25,7 @@ type LessonSharePageParams = {
 
 export const dynamic = "force-static";
 
+const PAGE_KEY = "lesson-share";
 const getCachedLessonShareData = cache(
   cacheData(
     async (
@@ -38,7 +39,8 @@ const getCachedLessonShareData = cache(
         lessonSlug,
       });
     },
-    ["lesson-share"],
+    [PAGE_KEY],
+    { tags: [PAGE_KEY, CURRICULUM_API_CACHE_TAG] },
   ),
 );
 

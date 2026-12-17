@@ -12,7 +12,7 @@ import withPageErrorHandling, {
 import { populateMediaClipsWithTranscripts } from "@/utils/handleTranscript";
 import { getTeacherSubjectPhaseSlug } from "@/utils/curriculum/slugs";
 import { LessonMediaClipsData } from "@/node-lib/curriculum-api-2023/queries/lessonMediaClips/lessonMediaClips.schema";
-import { cacheData } from "@/node-lib/cache";
+import { cacheData, CURRICULUM_API_CACHE_TAG } from "@/node-lib/cache";
 import curriculumApi2023 from "@/node-lib/curriculum-api-2023";
 import { getProgrammeStateForLesson } from "@/context/TeacherBrowseAnalytics/utils/getProgrammeState";
 import { TeacherBrowseAnalyticsStoreProvider } from "@/context/TeacherBrowseAnalytics/TeacherBrowseAnalyticsProvider";
@@ -28,6 +28,7 @@ type LessonMediaPageParams = {
 
 export const dynamic = "force-dynamic";
 
+const PAGE_KEY = "lesson-media-clips";
 const getCachedLessonMediaClipsData = cache(
   cacheData(
     async (programmeSlug: string, unitSlug: string, lessonSlug: string) => {
@@ -37,7 +38,8 @@ const getCachedLessonMediaClipsData = cache(
         lessonSlug,
       });
     },
-    ["lesson-media-clips"],
+    [PAGE_KEY],
+    { tags: [PAGE_KEY, CURRICULUM_API_CACHE_TAG] },
   ),
 );
 

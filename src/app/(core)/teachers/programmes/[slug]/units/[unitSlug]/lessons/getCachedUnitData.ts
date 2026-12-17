@@ -2,7 +2,7 @@ import { cache } from "react";
 import { permanentRedirect } from "next/navigation";
 
 import curriculumApi2023 from "@/node-lib/curriculum-api-2023";
-import { cacheData } from "@/node-lib/cache";
+import { cacheData, CURRICULUM_API_CACHE_TAG } from "@/node-lib/cache";
 import { resolveOakHref } from "@/common-lib/urls";
 import { getUnitDownloadFileExistence } from "@/components/SharedComponents/helpers/downloadAndShareHelpers/getDownloadResourcesExistence";
 import errorReporter from "@/common-lib/error-reporter";
@@ -10,6 +10,7 @@ import { UnitDownloadExistence } from "@/components/TeacherComponents/types/down
 
 const reportError = errorReporter("unit-download-existence");
 
+const PAGE_KEY = "teachers-unit-overview";
 export const getCachedUnitData = cache(
   cacheData(
     async (programmeSlug: string, unitSlug: string) => {
@@ -18,7 +19,8 @@ export const getCachedUnitData = cache(
         unitSlug,
       });
     },
-    ["teachers-unit-overview"],
+    [PAGE_KEY],
+    { tags: [PAGE_KEY, CURRICULUM_API_CACHE_TAG] },
   ),
 );
 
@@ -44,7 +46,8 @@ export const getCachedProgrammesForUnit = cache(
     async (unitSlug: string) => {
       return curriculumApi2023.teachersUnitProgramme({ unitSlug });
     },
-    ["teachers-unit-programme"],
+    [PAGE_KEY],
+    { tags: [PAGE_KEY, CURRICULUM_API_CACHE_TAG] },
   ),
 );
 

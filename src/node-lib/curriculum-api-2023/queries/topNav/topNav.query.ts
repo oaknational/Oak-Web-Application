@@ -8,7 +8,7 @@ import {
   PupilsSubNavData,
 } from "./topNav.schema";
 
-import { cacheData } from "@/node-lib/cache";
+import { cacheData, CURRICULUM_API_CACHE_TAG } from "@/node-lib/cache";
 import errorReporter from "@/common-lib/error-reporter";
 import { resolveOakHref } from "@/common-lib/urls";
 import { TopNavProps } from "@/components/AppComponents/TopNav/TopNav";
@@ -17,10 +17,11 @@ import OakError from "@/errors/OakError";
 const reportError = errorReporter("curriculum-api-2023::topNav");
 
 const topNavQuery = (sdk: Sdk) => {
-  const cachedTopNav = cacheData(sdk.topNav, [
-    "curriculum-api",
-    "top-nav-query",
-  ]);
+  const cachedTopNav = cacheData(
+    sdk.topNav,
+    ["curriculum-api", "top-nav-query"],
+    { tags: ["top-nav-query", CURRICULUM_API_CACHE_TAG] },
+  );
 
   /**
    * @param withCache - whether to cache the query results (only officially supported under app router)
