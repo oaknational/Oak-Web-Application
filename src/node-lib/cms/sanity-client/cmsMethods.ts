@@ -6,6 +6,8 @@ import { parseResults } from "./parseResults";
 import { resolveHubspotFromReferences } from "./resolveHubspotFromReferences";
 import { resolveSanityReferences } from "./resolveSanityReferences";
 
+import getServerConfig from "@/node-lib/getServerConfig";
+
 type GQLMethod = (typeof sanityGraphqlApi)[keyof typeof sanityGraphqlApi];
 
 export type Params = {
@@ -93,6 +95,33 @@ export const getByParams = <
     }
 
     const withResolvedReferences = await resolveEmbeddedReferences(pageData);
+
+    return parseResults(schema, withResolvedReferences, previewMode);
+  };
+};
+
+export const getGroq = <Schema extends z.ZodType>(
+  query: string,
+  schema: Schema,
+) => {
+  return async ({ previewMode, ...params }: Params = {}) => {
+    const { createClient } = await import("@sanity/client");
+    const client = createClient({
+      projectId: getServerConfig("sanityProjectId"),
+      dataset: getServerConfig("sanityDataset"),
+      apiVersion: "2026-08-05",
+      useCdn: getServerConfig("sanityUseCDN") === "true" && !previewMode,
+      token: getServerConfig("sanityGraphqlApiSecret"),
+    });
+    const response = await client.fetch(query, {
+      ...params,
+    });
+
+    if (!response) {
+      return null;
+    }
+
+    const withResolvedReferences = await resolveEmbeddedReferences(response);
 
     return parseResults(schema, withResolvedReferences, previewMode);
   };
