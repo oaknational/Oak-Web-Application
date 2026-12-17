@@ -1,3 +1,4 @@
+import { browserSessionIntegration } from "@sentry/browser";
 import * as Sentry from "@sentry/nextjs";
 
 import { initialiseSentry, getSentryBeforeSend } from "./sentry";
@@ -9,6 +10,10 @@ import {
 
 jest.mock("@sentry/nextjs", () => ({
   init: jest.fn(),
+}));
+
+jest.mock("@sentry/browser", () => ({
+  browserSessionIntegration: jest.fn(() => ({ name: "BrowserSession" })),
 }));
 
 jest.mock("@/common-lib/error-reporter/errorFiltering", () => ({
@@ -62,6 +67,19 @@ describe("common-lib/error-reporter/sentry", () => {
   });
 
   describe("initialiseSentry", () => {
+    it("should count browser sessions per page load", () => {
+      initialiseSentry(null);
+
+      expect(browserSessionIntegration).toHaveBeenCalledWith({
+        lifecycle: "page",
+      });
+      expect(Sentry.init).toHaveBeenCalledWith(
+        expect.objectContaining({
+          integrations: [{ name: "BrowserSession" }],
+        }),
+      );
+    });
+
     it("should initialise Sentry with a userId when provided", () => {
       const userId = "test-user";
       initialiseSentry(userId);

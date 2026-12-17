@@ -1,3 +1,4 @@
+import { browserSessionIntegration } from "@sentry/browser";
 import * as Sentry from "@sentry/nextjs";
 import { BrowserOptions, ErrorEvent } from "@sentry/nextjs";
 
@@ -54,6 +55,9 @@ const getSentryConfig = ({
     beforeSend: getSentryBeforeSend(),
     sendDefaultPii: false,
     tracesSampleRate: 0.2,
+    ...(typeof window !== "undefined" && {
+      integrations: [browserSessionIntegration({ lifecycle: "page" })],
+    }),
     initialScope: {
       user: userId ? { id: userId } : undefined,
     },
