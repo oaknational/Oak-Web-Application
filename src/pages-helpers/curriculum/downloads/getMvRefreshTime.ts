@@ -23,7 +23,9 @@ export async function getMvRefreshTime({ withCache }: { withCache: boolean }) {
 
   // If no refresh times are found, report an error
   if (!mvRefreshTimes || mvRefreshTimes.length === 0 || !mvRefreshTimes[0]) {
-    await connection();
+    if (withCache) {
+      await connection();
+    }
     const latestRefreshTime = Math.floor(Date.now());
     const reportError = errorReporter("getMvRefreshTime");
     reportError(
