@@ -1,9 +1,16 @@
 # Written by oak-skills init. Fails a pull request if a synced agent skill was edited, is out of
-# date, or sits beside something oak-skills didn't write. Make it a required check.
+# date, or sits beside something oak-skills didn't write.
 name: oak-skills check
 
 on:
   pull_request:
+    paths:
+      - .agents/skills/**
+      - .claude/skills/**
+      - package.json
+      - pnpm-lock.yaml
+      - "**/AGENTS.md"
+      - .github/workflows/oak-skills-check.yml
 
 permissions:
   contents: read
