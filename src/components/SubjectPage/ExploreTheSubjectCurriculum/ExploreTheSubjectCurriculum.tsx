@@ -10,15 +10,17 @@ import { PortableTextComponents } from "@portabletext/react";
 import ExploreTheSubjectCurriculumCard from "./ExploreTheSubjectCurriculumCard";
 
 import { SubjectPageBlock } from "@/common-lib/cms-types";
+import type { CurriculumPhaseOptions } from "@/node-lib/curriculum-api-2023/queries/curriculumPhaseOptions/curriculumPhaseOptions.query";
 import { NewGutterMaxWidth } from "@/components/GenericPagesComponents/NewGutterMaxWidth";
 import { PortableTextWithDefaults } from "@/components/SharedComponents/PortableText/PortableText";
+import { formatSubjectName } from "@/components/TeacherComponents/helpers/seoTextHelpers/seoText.helpers";
 
-type SubjectPagesExploreTheSubjectCurriculumProps = {
-  subjectTitle: string;
-} & Omit<
-  SubjectPageBlock<"SubjectPageExploreTheSubjectCurriculum">,
-  "__typename" | "_key"
->;
+type SubjectPagesExploreTheSubjectCurriculumProps =
+  CurriculumPhaseOptions[number] &
+    Omit<
+      SubjectPageBlock<"SubjectPageExploreTheSubjectCurriculum">,
+      "__typename" | "_key"
+    >;
 
 const portableTextComponents: PortableTextComponents = {
   block: {
@@ -29,7 +31,7 @@ const portableTextComponents: PortableTextComponents = {
 };
 
 export default function ExploreTheSubjectCurriculum({
-  subjectTitle,
+  title,
   bodyRaw,
   enablePrimaryBody,
   primaryBodyRaw,
@@ -51,7 +53,7 @@ export default function ExploreTheSubjectCurriculum({
             $gap={["spacing-16", "spacing-24"]}
           >
             <OakHeading tag="h2" $font={["heading-4", "heading-3"]}>
-              Explore the {subjectTitle.toLowerCase()} curriculum
+              Explore the {formatSubjectName(title)} curriculum
             </OakHeading>
             <PortableTextWithDefaults
               components={portableTextComponents}
