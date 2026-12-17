@@ -1,6 +1,7 @@
 {
   "onlyChanged": true,
   "debug": true,
+  "onlyStoryFiles": ["**/*.view.stories.@(js|jsx|ts|tsx)"],
   "$schema": "https://www.chromatic.com/config-file.schema.json",
   "projectId": "Project:6a734b32ff683c57acf4f7d8",
   "externals": [

@@ -3,10 +3,10 @@ import pathLib from "node:path";
 import { devices, type TestInfo } from "@playwright/test";
 import { test, takeSnapshot } from "@chromatic-com/playwright";
 
-const getDeploymentTestUrls: () => (
+const getChromaticSnapshotUrls: () => (
   | string
   | { url: string; timeout: number }
-)[] = require("../../common-lib/urls/getDeploymentTestUrls");
+)[] = require("../../common-lib/urls/getChromaticSnapshotUrls");
 
 const visualConfigs = [
   { id: "desktop", ...devices["Desktop Chrome"] },
@@ -32,7 +32,7 @@ for (const config of visualConfigs) {
       hasTouch: config.hasTouch,
     });
 
-    for (const entry of getDeploymentTestUrls()) {
+    for (const entry of getChromaticSnapshotUrls()) {
       const path = typeof entry === "string" ? entry : entry.url;
       const timeout = typeof entry === "string" ? 60_000 : entry.timeout;
 

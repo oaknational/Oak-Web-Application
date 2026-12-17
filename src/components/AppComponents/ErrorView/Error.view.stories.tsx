@@ -1,22 +1,23 @@
 import { Meta, StoryObj } from "@storybook/react";
 
+import ErrorView from "./ErrorView";
+
 import { topNavFixture } from "@/node-lib/curriculum-api-2023/fixtures/topNav.fixture";
-import ErrorPage from "@/pages/_error";
 
 const meta = {
-  component: ErrorPage,
-  title: "Full Pages/404",
+  component: ErrorView,
+  title: "Full Pages/Error Page",
   parameters: {
     nextjs: {
       appDirectory: false,
     },
     layout: "fullscreen",
   },
-} satisfies Meta<typeof ErrorPage>;
+} satisfies Meta<typeof ErrorView>;
 
 export default meta;
 
-export const Default: StoryObj<typeof ErrorPage> = {
+export const Default: StoryObj<typeof ErrorView> = {
   args: {
     statusCode: 404,
     topNav: topNavFixture,

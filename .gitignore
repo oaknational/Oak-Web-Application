@@ -72,6 +72,7 @@ firestore-debug.log
 /storybook-static
 doctor-storybook.log
 build-storybook.log
+debug-storybook.log
 
 # Chromatic
 chromatic.log
