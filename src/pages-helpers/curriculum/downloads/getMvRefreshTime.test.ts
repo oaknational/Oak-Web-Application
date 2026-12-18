@@ -17,6 +17,11 @@ jest.mock("next/server", () => ({
 }));
 
 describe("getMvRefreshTime", () => {
+  beforeEach(() => {
+    jest.mocked(connection).mockClear();
+    mockErrorReporter.mockClear();
+  });
+
   it("should query the api", async () => {
     await getMvRefreshTime({ withCache: false });
     expect(curriculumApi2023.default.refreshedMVTime).toHaveBeenCalled();
@@ -44,12 +49,23 @@ describe("getMvRefreshTime", () => {
     expect(cacheTag).toHaveBeenCalledWith("curriculum-api");
   });
 
-  it("should record error when query returns no records", async () => {
+  it("should record error and opt into dynamic rendering when cached query returns no records", async () => {
     (
       curriculumApi2023.default.refreshedMVTime as jest.Mock
-    ).mockResolvedValueOnce([]);
-    await getMvRefreshTime({ withCache: false });
+    ).mockResolvedValueOnce({ data: [] });
+    await getMvRefreshTime({ withCache: true });
     expect(connection).toHaveBeenCalled();
+    expect(mockErrorReporter).toHaveBeenCalledWith(
+      "Could not find MV refresh time for curriculum downloads cache",
+    );
+  });
+
+  it("should record error without calling connection when uncached query returns no records", async () => {
+    (
+      curriculumApi2023.default.refreshedMVTime as jest.Mock
+    ).mockResolvedValueOnce({ data: [] });
+    await getMvRefreshTime({ withCache: false });
+    expect(connection).not.toHaveBeenCalled();
     expect(mockErrorReporter).toHaveBeenCalledWith(
       "Could not find MV refresh time for curriculum downloads cache",
     );
