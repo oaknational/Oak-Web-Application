@@ -170,7 +170,7 @@ Unless stated otherwise, the codebase is released under the [MIT License][mit]. 
 
 Any documentation included is © [Oak National Academy][oak] and available under the terms of the [Open Government Licence v3.0][ogl], except where otherwise stated.
 
-[mit]: LICENCE
+[mit]: LICENSE
 [oak]: https://www.thenational.academy/
 [ogl]: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
 [brand]: https://support.thenational.academy/using-the-oak-brand
