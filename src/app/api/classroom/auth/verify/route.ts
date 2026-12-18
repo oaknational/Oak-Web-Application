@@ -1,3 +1,4 @@
+import { unstable_rethrow } from "next/navigation";
 import { NextRequest, NextResponse } from "next/server";
 
 import {
@@ -38,6 +39,9 @@ export async function GET(request: NextRequest) {
       { status: authenticated ? 200 : 401 },
     );
   } catch (error) {
+    // Next signals prerendering bail-outs (e.g. reading request.url) by throwing.
+    // They are not failures, so pass them through without reporting.
+    unstable_rethrow(error);
     if (isOakGoogleClassroomException(error)) {
       const errorObject = error.toObject();
       reportError(errorObject);

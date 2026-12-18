@@ -165,4 +165,6 @@ jest.mock("next/navigation", () => ({
   usePathname: jest.fn(),
   useRouter: jest.fn(),
   useSearchParams: jest.fn(),
+  // Real implementation: only rethrows Next's internal control-flow errors
+  unstable_rethrow: jest.requireActual("next/navigation").unstable_rethrow,
 }));

@@ -1,4 +1,5 @@
 import { ClientError, GraphQLClient } from "graphql-request";
+import { unstable_rethrow } from "next/navigation";
 
 import getServerConfig from "../getServerConfig";
 
@@ -42,6 +43,8 @@ export const withErrorReporting = async <T>(
   try {
     return await action();
   } catch (error: unknown) {
+    unstable_rethrow(error);
+
     const status = getResponseStatus(error);
     // A 403 is an expected response (e.g. WAF block), not an error state
     if (status === 403) {
