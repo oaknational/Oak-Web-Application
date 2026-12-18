@@ -28,7 +28,7 @@ type ProgrammeNavigationContextValue = {
   ) => ProgrammeNavigationIntent | null;
 };
 
-const ProgrammeNavigationContext =
+export const ProgrammeNavigationContext =
   createContext<ProgrammeNavigationContextValue | null>(null);
 
 /** Carries one-time UI intent across programme page remounts, never into URLs. */
