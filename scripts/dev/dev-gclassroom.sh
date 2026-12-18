@@ -4,7 +4,7 @@ set -m
 ./scripts/dev/firestore-emulator.sh &
 FIREBASE_PID=$!
 
-next dev --webpack --experimental-https &
+next dev --experimental-https &
 NEXT_PID=$!
 
 # On Ctrl+C: stop next, then tell firebase to shut down and export data.
