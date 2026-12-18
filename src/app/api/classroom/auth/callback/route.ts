@@ -1,5 +1,5 @@
+import { unstable_rethrow, redirect } from "next/navigation";
 import { NextRequest, NextResponse } from "next/server";
-import { redirect } from "next/navigation";
 import { codeSchema } from "@oaknational/google-classroom-addon/types";
 
 import {
@@ -121,6 +121,10 @@ export async function GET(request: NextRequest) {
     if (error instanceof Error && error.message === "NEXT_REDIRECT") {
       throw error;
     }
+
+    // Next signals prerendering bail-outs (e.g. reading request.url) by throwing.
+    // They are not failures, so pass them through without reporting.
+    unstable_rethrow(error);
 
     if (isOakGoogleClassroomException(error)) {
       const errorObject = error.toObject();

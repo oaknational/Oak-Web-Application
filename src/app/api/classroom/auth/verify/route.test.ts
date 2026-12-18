@@ -214,5 +214,22 @@ describe("POST /api/classroom/auth/verify", () => {
         { status: 401 },
       );
     });
+
+    it("rethrows Next prerender bail-outs without reporting them", async () => {
+      const prerenderBailout = Object.assign(
+        new Error("Dynamic server usage"),
+        { digest: "DYNAMIC_SERVER_USAGE" },
+      );
+      mockRequestHeadersGet.mockImplementation((name) => {
+        if (name === "Authorization") return mockValidToken;
+        if (name === "X-Oakgc-Session") return mockValidSession;
+        return null;
+      });
+      mockVerifyAuthSession.mockRejectedValue(prerenderBailout);
+
+      await expect(GET(mockRequest)).rejects.toBe(prerenderBailout);
+
+      expect(mockedReportError).not.toHaveBeenCalled();
+    });
   });
 });

@@ -208,5 +208,17 @@ describe("GET /api/classroom/auth/sign-in", () => {
         { status: 500 },
       );
     });
+
+    it("rethrows Next prerender bail-outs without reporting them", async () => {
+      const prerenderBailout = Object.assign(
+        new Error("Dynamic server usage"),
+        { digest: "DYNAMIC_SERVER_USAGE" },
+      );
+      mockGetGoogleSignInUrl.mockRejectedValue(prerenderBailout);
+
+      await expect(GET(mockRequest)).rejects.toBe(prerenderBailout);
+
+      expect(mockedReportError).not.toHaveBeenCalled();
+    });
   });
 });
