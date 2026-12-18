@@ -1,14 +1,13 @@
 "use server";
 
+import { MyLibraryView } from "./MyLibraryView";
+
 import { GetToken } from "clerk";
 import errorReporter from "@/common-lib/error-reporter";
 import OakError from "@/errors/OakError";
 import { getUserListContent } from "@/node-lib/educator-api/queries/getUserListContent/getUserListContent";
 import { TeacherBrowseAnalyticsStoreProvider } from "@/context/TeacherBrowseAnalytics/TeacherBrowseAnalyticsProvider";
-import { buildCollectionData } from "@/node-lib/educator-api/helpers/saveUnits/buildCollectionData";
-import MyLibrary, {
-  CollectionData,
-} from "@/components/TeacherViews/MyLibrary/MyLibrary";
+import { UserlistContentApiResponse } from "@/node-lib/educator-api/queries/getUserListContent/getUserListContent.types";
 
 const reportError = errorReporter("educatorApi");
 
@@ -21,10 +20,9 @@ export async function MyLibraryContent({
   getToken,
   userId,
 }: Readonly<MyLibraryContentProps>) {
-  let collectionData: CollectionData = [];
+  let savedUnits: UserlistContentApiResponse | null = null;
   try {
-    const savedUnits = await getUserListContent(getToken, userId);
-    collectionData = buildCollectionData(savedUnits);
+    savedUnits = await getUserListContent(getToken, userId);
   } catch (err) {
     void reportError(
       new OakError({
@@ -39,7 +37,7 @@ export async function MyLibraryContent({
       programmeState={null}
       accessLevel="my_library"
     >
-      <MyLibrary collectionData={collectionData} />
+      <MyLibraryView savedUnits={savedUnits} />
     </TeacherBrowseAnalyticsStoreProvider>
   );
 }
