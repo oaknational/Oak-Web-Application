@@ -1,23 +1,12 @@
 import { readFileSync, writeFileSync, appendFileSync } from "node:fs";
 import { join } from "node:path";
 
-import { withSentryConfig } from "@sentry/nextjs";
-import { sentryWebpackPlugin } from "@sentry/webpack-plugin";
-import buildWithBundleAnalyzer from "@next/bundle-analyzer";
-import StatoscopeWebpackPlugin from "@statoscope/webpack-plugin";
-import CopyPlugin from "copy-webpack-plugin";
-import type { NextConfig } from "next";
-import { PHASE_TEST, PHASE_PRODUCTION_BUILD } from "next/constants.js";
-import type { WebpackConfigContext } from "next/dist/server/config-shared";
 import {
-  BugsnagBuildReporterPlugin,
-  BugsnagSourceMapUploaderPlugin,
-} from "webpack-bugsnag-plugins";
-import type {
-  RuleSetRule,
-  Configuration as WebpackConfig,
-  WebpackPluginInstance,
-} from "webpack";
+  withSentryConfig,
+  type SentryBuildOptions,
+} from "@sentry/nextjs/config";
+import type { NextConfig } from "next";
+import { PHASE_TEST } from "next/constants.js";
 
 import {
   getAppVersion,
@@ -33,10 +22,6 @@ import {
   reportingEndpointsHeader,
 } from "@/config/contentSecurityPolicy";
 
-const withBundleAnalyzer = buildWithBundleAnalyzer({
-  enabled: process.env.ANALYSE_BUNDLE === "on",
-});
-
 // https://nextjs.org/docs/api-reference/next.config.js/introduction
 const createNextConfig = async (phase: string): Promise<NextConfig> => {
   let oakConfig: OakConfig;
@@ -44,7 +29,6 @@ const createNextConfig = async (phase: string): Promise<NextConfig> => {
   let releaseStage;
   let appVersion;
   let isProductionBuild = false;
-  const isNextjsProductionBuildPhase = phase === PHASE_PRODUCTION_BUILD;
   const isTestBuild = phase === PHASE_TEST || process.env.NODE_ENV === "test";
   const disableSourceMaps = process.env.DISABLE_SOURCE_MAPS === "true";
 
@@ -118,6 +102,7 @@ const createNextConfig = async (phase: string): Promise<NextConfig> => {
 
   const nextConfig: NextConfig = {
     cacheComponents: true,
+    agentRules: false,
     partialPrefetching: true,
     cacheLife: {
       curriculum: {
@@ -222,160 +207,43 @@ const createNextConfig = async (phase: string): Promise<NextConfig> => {
       "@ooxml-tools/units",
       "@ooxml-tools/xml",
       "@oaknational/oak-components",
+      // Under Turbopack, the Pages Router server bundle otherwise resolves a
+      // second copy of styled-components for the (bundled) oak-components, so
+      // its theme context is empty and token lookups throw, e.g.
+      // "Cannot read properties of undefined (reading 'border-neutral-lighter')".
+      ...(process.env.TURBOPACK ? ["styled-components"] : []),
     ],
 
-    webpack: function getWebpackConfig(
-      config: WebpackConfig,
-      { dev, defaultLoaders, isServer }: WebpackConfigContext,
-    ) {
-      /**
-       * Enable inlining of SVGs as components
-       * @see https://react-svgr.com/docs/next/
-       */
-      // Grab the existing rule that handles SVG imports
-      const fileLoaderRule = config.module?.rules?.find((rule) => {
-        if (!rule) {
-          return false;
-        }
-        const test = (rule as RuleSetRule)?.test;
-        if (test instanceof RegExp) {
-          return test.test(".svg");
-        }
-        return false;
-      });
-      if (!fileLoaderRule) {
-        console.error("rules", config.module?.rules);
-        throw new Error("Could not find file loader rule");
-      }
-      config.module?.rules?.push(
-        // Reapply the existing rule, but only for svg imports ending in ?url
-        {
-          ...(fileLoaderRule as RuleSetRule),
-          test: /\.svg$/i,
-          resourceQuery: /url/, // *.svg?url
-        },
-        // Convert all other *.svg imports to React components
-        {
-          test: /\.svg$/i,
-          issuer: /\.[jt]sx?$/,
-          resourceQuery: { not: /url/ }, // exclude if *.svg?url
-          use: [
-            defaultLoaders.babel,
+    /**
+     * Turbopack loader rules (dev and production builds).
+     * Import *.svg as React components via SVGR.
+     * @see https://react-svgr.com/docs/next/
+     */
+    turbopack: {
+      rules: {
+        // Import *.svg as React components; *.svg?url keeps Next's default
+        // static asset handling.
+        "*.svg": {
+          condition: { not: { query: /url/ } },
+          loaders: [
             {
               loader: "@svgr/webpack",
               options: {
                 babel: false,
                 svgoConfig: {
                   plugins: [
-                    {
-                      name: "cleanupIds",
-                      params: {
-                        active: false,
-                      },
-                    },
-                    {
-                      name: "prefixIds",
-                      params: {
-                        prefixIds: false,
-                      },
-                    },
+                    { name: "cleanupIds", params: { active: false } },
+                    { name: "prefixIds", params: { prefixIds: false } },
                   ],
                 },
               },
             },
           ],
+          as: "*.js",
         },
-      );
-      // Modify the file loader rule to ignore *.svg, since we have it handled now.
-      (fileLoaderRule as RuleSetRule).exclude = /\.svg$/i;
-
-      if (!dev && !isServer) {
-        config.plugins?.push(
-          new StatoscopeWebpackPlugin({
-            saveReportTo: "./reports/report-[name]-[hash].html",
-            saveStatsTo: "./reports/stats-[name]-[hash].json",
-            open: false,
-            statsOptions: {
-              all: true,
-              source: true,
-            },
-          }),
-        );
-      }
-
-      config.plugins?.push(
-        new CopyPlugin({
-          patterns: [
-            {
-              from: join(__dirname, "node_modules/mathjax/es5"),
-              to: join(__dirname, "public/mathjax"),
-            },
-          ],
-        }),
-      );
-
-      // Production and preview builds
-      if (!dev && !isTestBuild && !disableSourceMaps) {
-        // Add source maps.
-        config.devtool = "source-map";
-        console.log("Building source-maps");
-      }
-      // Production builds only.
-      if (
-        !dev &&
-        isProductionBuild &&
-        isNextjsProductionBuildPhase &&
-        !disableSourceMaps
-      ) {
-        // Tell Bugsnag about the build.
-        const bugsnagBuildInfo = {
-          apiKey: oakConfig.bugsnag.apiKey,
-          appVersion,
-          releaseStage,
-        };
-        const bugsnagBuildReporterPlugin = new BugsnagBuildReporterPlugin(
-          bugsnagBuildInfo,
-          {
-            logLevel: "error",
-          },
-          // Blarg, Bugsnag.
-        ) as unknown as WebpackPluginInstance;
-        config.plugins?.push(bugsnagBuildReporterPlugin);
-
-        // Upload production sourcemaps
-        const bugsnagSourcemapInfo = {
-          apiKey: oakConfig.bugsnag.apiKey,
-          appVersion,
-          publicPath: "https://*/_next/",
-          overwrite: true,
-        };
-
-        if (process.env.NEXT_PUBLIC_SENTRY_ENABLED === "true") {
-          // Upload production sourcemaps to Sentry
-          config.plugins?.push(
-            sentryWebpackPlugin({
-              authToken: process.env.SENTRY_AUTH_TOKEN,
-              org: oakConfig.sentry.organisationIdentifier,
-              project: oakConfig.sentry.projectIdentifier,
-              release: {
-                name: appVersion,
-              },
-              reactComponentAnnotation: {
-                enabled: true,
-              },
-            }) as unknown as WebpackPluginInstance,
-          );
-        } else {
-          const bugsnagSourcemapUploaderPlugin =
-            new BugsnagSourceMapUploaderPlugin(
-              bugsnagSourcemapInfo,
-            ) as unknown as WebpackPluginInstance;
-          config.plugins?.push(bugsnagSourcemapUploaderPlugin);
-        }
-      }
-
-      return config;
+      },
     },
+
     poweredByHeader: false,
     reactStrictMode: true,
     compiler: {
@@ -402,7 +270,7 @@ const createNextConfig = async (phase: string): Promise<NextConfig> => {
     },
     // Need this so static URLs and dynamic URLs match.
     trailingSlash: false,
-    // Make sure production source maps exist for e.g. Bugsnag
+    // Make sure production source maps exist for e.g. Sentry
     productionBrowserSourceMaps: !disableSourceMaps,
     images: {
       remotePatterns: imageRemotePatterns,
@@ -644,25 +512,45 @@ const createNextConfig = async (phase: string): Promise<NextConfig> => {
     throw err;
   }
 
-  return withBundleAnalyzer(nextConfig);
+  return nextConfig;
 };
 
-if (process.env.NEXT_PUBLIC_SENTRY_ENABLED === "true") {
-  module.exports = withSentryConfig(module.exports, {
-    org: process.env.NEXT_PUBLIC_SENTRY_ORGANISATION_IDENTIFIER,
-    project: process.env.NEXT_PUBLIC_SENTRY_PROJECT_IDENTIFIER,
+// Sourcemaps are only uploaded for production releases. Sentry uploads them
+// itself after `next build` (via `compiler.runAfterProductionCompile`).
+const isProductionRelease =
+  getReleaseStage(
+    process.env.OVERRIDE_RELEASE_STAGE ||
+      process.env.VERCEL_ENV ||
+      // Netlify
+      process.env.CONTEXT,
+  ) === RELEASE_STAGE_PRODUCTION;
+const uploadSentrySourcemaps =
+  isProductionRelease && process.env.DISABLE_SOURCE_MAPS !== "true";
 
-    // Tunnel requests to Sentry through our own server
-    tunnelRoute: "/monitoring",
+const sentryBuildOptions: SentryBuildOptions = {
+  org: process.env.NEXT_PUBLIC_SENTRY_ORGANISATION_IDENTIFIER,
+  project: process.env.NEXT_PUBLIC_SENTRY_PROJECT_IDENTIFIER,
 
-    // Disable sourcemaps as they're handled manually by webpack above
-    sourcemaps: {
-      disable: true,
-    },
+  // Tunnel requests to Sentry through our own server
+  tunnelRoute: "/monitoring",
 
-    // Automatically tree-shake Sentry logger statements to reduce bundle size
-    disableLogger: true,
-  });
+  sourcemaps: {
+    disable: !uploadSentrySourcemaps,
+  },
+  ...(uploadSentrySourcemaps && {
+    release: { name: getAppVersion(true) },
+  }),
+};
+
+// Wrap the resolved config rather than `module.exports`: under Next's TS config
+// loading, `module.exports` is the exports object, whose `default` getter is not
+// initialised yet when this module is first evaluated.
+export default async function getNextConfig(
+  phase: string,
+): Promise<NextConfig> {
+  const nextConfig = await createNextConfig(phase);
+
+  return process.env.NEXT_PUBLIC_SENTRY_ENABLED === "true"
+    ? withSentryConfig(nextConfig, sentryBuildOptions)
+    : nextConfig;
 }
-
-export default createNextConfig;
