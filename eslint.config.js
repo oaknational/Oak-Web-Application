@@ -158,6 +158,15 @@ module.exports = [
     },
   },
   {
+    // ES modules (e.g. the GitHub Actions scripts) use top-level await
+    files: ["**/*.mjs"],
+
+    languageOptions: {
+      ecmaVersion: "latest",
+      sourceType: "module",
+    },
+  },
+  {
     files: ["scripts/build/**/*.{js,ts,tsx}"],
 
     languageOptions: {
