@@ -120,4 +120,27 @@ describe("GET /api/classroom/submission", () => {
       { status: 500 },
     );
   });
+
+  it("rethrows Next prerender bail-outs without reporting them", async () => {
+    const prerenderBailout = Object.assign(new Error("Dynamic server usage"), {
+      digest: "DYNAMIC_SERVER_USAGE",
+    });
+    mockGetPostSubmissionState.mockRejectedValueOnce(prerenderBailout);
+    const { __mockReportError } = jest.requireMock(
+      "@/node-lib/google-classroom",
+    ) as { __mockReportError: jest.Mock };
+
+    const mockRequest = {
+      headers: mockHeaders,
+      url: "http://localhost/api/classroom/submission?courseId=course-123&itemId=item-456&attachmentId=attachment-789&submissionId=submission-012",
+    } as unknown as NextRequest;
+
+    await expect(GET(mockRequest)).rejects.toBe(prerenderBailout);
+
+    expect(__mockReportError).not.toHaveBeenCalled();
+    expect(NextResponse.json).not.toHaveBeenCalledWith(
+      expect.objectContaining({ error: expect.anything() }),
+      { status: 500 },
+    );
+  });
 });

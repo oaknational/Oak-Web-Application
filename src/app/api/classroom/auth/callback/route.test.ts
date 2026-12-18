@@ -31,6 +31,8 @@ jest.mock("next/server", () => ({
 // Mock redirect
 jest.mock("next/navigation", () => ({
   redirect: jest.fn(),
+  // Real implementation: only rethrows Next's internal control-flow errors
+  unstable_rethrow: jest.requireActual("next/navigation").unstable_rethrow,
 }));
 const mockedRedirect = redirect as unknown as jest.Mock;
 
@@ -289,6 +291,22 @@ describe("GET /api/classroom/auth/callback", () => {
         },
         { status: 500 },
       );
+    });
+
+    it("rethrows Next prerender bail-outs without reporting them", async () => {
+      const prerenderBailout = Object.assign(
+        new Error("Dynamic server usage"),
+        { digest: "DYNAMIC_SERVER_USAGE" },
+      );
+      mockSearchParamsGet.mockImplementation((key: string) => {
+        if (key === "code") return mockCode;
+        return null;
+      });
+      mockHandleGoogleSignInCallback.mockRejectedValue(prerenderBailout);
+
+      await expect(GET(mockRequest)).rejects.toBe(prerenderBailout);
+
+      expect(mockedReportError).not.toHaveBeenCalled();
     });
   });
 });

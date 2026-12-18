@@ -1,17 +1,23 @@
 import { cache } from "react";
 
-import { cacheData } from "@/node-lib/cache";
-import curriculumApi2023 from "@/node-lib/curriculum-api-2023";
+import {
+  CURRICULUM_API_CACHE_TAG,
+  curriculumApiWithCache,
+} from "@/node-lib/cache";
 
 export const getCachedLessonDownloadsData = cache(
-  cacheData(
-    async (programmeSlug: string, unitSlug: string, lessonSlug: string) => {
-      return curriculumApi2023.lessonDownloads({
-        programmeSlug,
-        unitSlug,
-        lessonSlug,
-      });
-    },
-    ["lesson-downloads"],
-  ),
+  ({
+    programmeSlug,
+    unitSlug,
+    lessonSlug,
+  }: {
+    programmeSlug: string;
+    unitSlug: string;
+    lessonSlug: string;
+  }) =>
+    curriculumApiWithCache({
+      queryKey: "lessonDownloads",
+      args: [{ programmeSlug, unitSlug, lessonSlug }],
+      tags: ["lesson-download", CURRICULUM_API_CACHE_TAG],
+    }),
 );

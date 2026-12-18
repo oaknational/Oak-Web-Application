@@ -6,7 +6,7 @@ import { getCurriculumChangeExplainedMetadata } from "../getCurriculumChangeExpl
 import { getNationalCurriculumInsightsRouteData } from "@/app/(core)/teachers/national-curriculum-insights/[[...segments]]/helpers/getRouteData";
 import { NationalCurriculumInsightsView } from "@/app/(core)/teachers/national-curriculum-insights/[[...segments]]/components/View";
 
-export const dynamic = "force-dynamic";
+export const instant = false;
 
 const guidanceRoute = { kind: "guidance" } as const;
 

@@ -3,26 +3,11 @@ import { Sdk } from "../../sdk";
 
 import { searchPageMVSchema } from "./searchPage.schema";
 
-import { cacheData } from "@/node-lib/cache";
 import OakError from "@/errors/OakError";
 
 const searchPageQuery = (sdk: Sdk) => {
-  const cachedSearchQuery = cacheData(sdk.searchPage, [
-    "curriculum-api",
-    "search-page-query",
-  ]);
-
-  /**
-   * @param withCache - whether to cache the query results
-   */
-  return async (options?: { withCache?: boolean }): Promise<SearchPageData> => {
-    let res: Awaited<ReturnType<typeof sdk.searchPage>>;
-
-    if (options?.withCache) {
-      res = await cachedSearchQuery();
-    } else {
-      res = await sdk.searchPage();
-    }
+  return async (): Promise<SearchPageData> => {
+    const res = await sdk.searchPage();
 
     const searchResponse = res;
     const parsed = searchPageMVSchema.parse(searchResponse);

@@ -10,14 +10,10 @@ import {
 
 import useLocalStorageForDownloads from "./useLocalStorageForDownloads";
 
-import errorReporter from "@/common-lib/error-reporter";
-
 type HubspotSchool = {
   schoolId: string;
   schoolName: string;
 };
-
-const reportError = errorReporter("fetchHubspotContact");
 
 const getHubspotSchool = (hubspotContact: {
   schoolId?: string | null;
@@ -103,9 +99,10 @@ export const useSyncHubspotAndLocalStorage = ({
           setValue("schoolName", school.schoolName);
           setValue("school", school.schoolId);
         }
-      } catch (err) {
-        reportError(err);
-      } finally {
+        if (!cancelled) {
+          setHubspotLookupCompleted(true);
+        }
+      } catch {
         if (!cancelled) {
           setHubspotLookupCompleted(true);
         }

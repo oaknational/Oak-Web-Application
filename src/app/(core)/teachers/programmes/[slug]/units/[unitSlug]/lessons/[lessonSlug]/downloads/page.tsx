@@ -14,13 +14,14 @@ import { getTeacherSubjectPhaseSlug } from "@/utils/curriculum/slugs";
 import { TeacherBrowseAnalyticsStoreProvider } from "@/context/TeacherBrowseAnalytics/TeacherBrowseAnalyticsProvider";
 import { getProgrammeStateForLesson } from "@/context/TeacherBrowseAnalytics/utils/getProgrammeState";
 
+// We are using dynamic route segments so we can't enable instant navigation as-is.
+export const instant = false;
+
 type LessonDownloadsPageParams = {
   slug: string;
   unitSlug: string;
   lessonSlug: string;
 };
-
-export const dynamic = "force-static";
 
 export async function generateMetadata(
   props: AppPageProps<LessonDownloadsPageParams>,
@@ -28,11 +29,11 @@ export async function generateMetadata(
   const { slug: programmeSlug, unitSlug, lessonSlug } = await props.params;
 
   try {
-    const data = await getCachedLessonDownloadsData(
+    const data = await getCachedLessonDownloadsData({
       programmeSlug,
       unitSlug,
       lessonSlug,
-    );
+    });
     const title = `Lesson Download: ${data.lessonTitle} | ${data.keyStageSlug.toUpperCase()} ${data.subjectTitle}`;
     const description =
       "Select and download free lesson resources, including slide decks, worksheets and quizzes";
@@ -56,11 +57,11 @@ const InnerLessonDownloadsPage = async (
   props: AppPageProps<LessonDownloadsPageParams>,
 ) => {
   const { slug: programmeSlug, unitSlug, lessonSlug } = await props.params;
-  const data = await getCachedLessonDownloadsData(
+  const data = await getCachedLessonDownloadsData({
     programmeSlug,
     unitSlug,
     lessonSlug,
-  );
+  });
   const breadcrumbsSubjectPhaseSlug = getTeacherSubjectPhaseSlug({
     subjectSlug: data.subjectSlug,
     phaseSlug: data.phaseSlug,

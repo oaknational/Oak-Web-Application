@@ -3,10 +3,18 @@ import userEvent from "@testing-library/user-event";
 
 import MyLibrary from "./MyLibrary";
 
-import renderWithProviders from "@/__tests__/__helpers__/renderWithProviders";
+import renderWithProviders, {
+  allProviders,
+} from "@/__tests__/__helpers__/renderWithProviders";
 import { generateMockCollectionData } from "@/fixtures/teachers/myLibrary/collectionData";
 
-const render = renderWithProviders();
+const render = renderWithProviders({
+  ...allProviders,
+  teacherBrowseAnalytics: {
+    programmeState: null,
+    accessLevel: "my_library",
+  },
+});
 
 const mockTrackUnitAccessed = jest.fn();
 const mockTrackLessonAccessed = jest.fn();
@@ -180,7 +188,7 @@ describe("MyLibrary", () => {
       accessLevel: "my_library",
       googleLoginHint: null,
       clientEnvironment: null,
-      journeyId: null,
+      journeyId: "mockJourneyId",
       navigationType: "narrow",
     });
   });

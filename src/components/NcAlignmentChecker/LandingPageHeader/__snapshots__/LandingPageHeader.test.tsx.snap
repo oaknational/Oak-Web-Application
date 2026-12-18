@@ -188,7 +188,7 @@ exports[`NcAlignmentCheckerLandingPageHeader renders correct data 1`] = `
                         >
                           <input
                             class="sc-jOxwkF hPlvmB"
-                            id=":r0:"
+                            id="_r_0_"
                             name="subjectSlug"
                             type="radio"
                             value="art"
@@ -213,7 +213,7 @@ exports[`NcAlignmentCheckerLandingPageHeader renders correct data 1`] = `
                       </span>
                       <label
                         class="sc-ehCMcF sc-lcerzc sc-gGCErr hSUfpK jGWCdh jOAjVW"
-                        for=":r0:"
+                        for="_r_0_"
                         pointer-events="none"
                       >
                         Art and design
@@ -230,7 +230,7 @@ exports[`NcAlignmentCheckerLandingPageHeader renders correct data 1`] = `
                         >
                           <input
                             class="sc-jOxwkF hPlvmB"
-                            id=":r1:"
+                            id="_r_1_"
                             name="subjectSlug"
                             type="radio"
                             value="computing"
@@ -255,7 +255,7 @@ exports[`NcAlignmentCheckerLandingPageHeader renders correct data 1`] = `
                       </span>
                       <label
                         class="sc-ehCMcF sc-lcerzc sc-gGCErr hSUfpK jGWCdh jOAjVW"
-                        for=":r1:"
+                        for="_r_1_"
                         pointer-events="none"
                       >
                         Computing
@@ -272,7 +272,7 @@ exports[`NcAlignmentCheckerLandingPageHeader renders correct data 1`] = `
                         >
                           <input
                             class="sc-jOxwkF hPlvmB"
-                            id=":r2:"
+                            id="_r_2_"
                             name="subjectSlug"
                             type="radio"
                             value="design-technology"
@@ -297,7 +297,7 @@ exports[`NcAlignmentCheckerLandingPageHeader renders correct data 1`] = `
                       </span>
                       <label
                         class="sc-ehCMcF sc-lcerzc sc-gGCErr hSUfpK jGWCdh jOAjVW"
-                        for=":r2:"
+                        for="_r_2_"
                         pointer-events="none"
                       >
                         Design and technology
@@ -314,7 +314,7 @@ exports[`NcAlignmentCheckerLandingPageHeader renders correct data 1`] = `
                         >
                           <input
                             class="sc-jOxwkF hPlvmB"
-                            id=":r3:"
+                            id="_r_3_"
                             name="subjectSlug"
                             type="radio"
                             value="food-nutrition"
@@ -339,7 +339,7 @@ exports[`NcAlignmentCheckerLandingPageHeader renders correct data 1`] = `
                       </span>
                       <label
                         class="sc-ehCMcF sc-lcerzc sc-gGCErr hSUfpK jGWCdh jOAjVW"
-                        for=":r3:"
+                        for="_r_3_"
                         pointer-events="none"
                       >
                         Food and nutrition
@@ -356,7 +356,7 @@ exports[`NcAlignmentCheckerLandingPageHeader renders correct data 1`] = `
                         >
                           <input
                             class="sc-jOxwkF hPlvmB"
-                            id=":r4:"
+                            id="_r_4_"
                             name="subjectSlug"
                             type="radio"
                             value="history"
@@ -381,7 +381,7 @@ exports[`NcAlignmentCheckerLandingPageHeader renders correct data 1`] = `
                       </span>
                       <label
                         class="sc-ehCMcF sc-lcerzc sc-gGCErr hSUfpK jGWCdh jOAjVW"
-                        for=":r4:"
+                        for="_r_4_"
                         pointer-events="none"
                       >
                         History
@@ -398,7 +398,7 @@ exports[`NcAlignmentCheckerLandingPageHeader renders correct data 1`] = `
                         >
                           <input
                             class="sc-jOxwkF hPlvmB"
-                            id=":r5:"
+                            id="_r_5_"
                             name="subjectSlug"
                             type="radio"
                             value="maths"
@@ -423,7 +423,7 @@ exports[`NcAlignmentCheckerLandingPageHeader renders correct data 1`] = `
                       </span>
                       <label
                         class="sc-ehCMcF sc-lcerzc sc-gGCErr hSUfpK jGWCdh jOAjVW"
-                        for=":r5:"
+                        for="_r_5_"
                         pointer-events="none"
                       >
                         Maths
@@ -440,7 +440,7 @@ exports[`NcAlignmentCheckerLandingPageHeader renders correct data 1`] = `
                         >
                           <input
                             class="sc-jOxwkF hPlvmB"
-                            id=":r6:"
+                            id="_r_6_"
                             name="subjectSlug"
                             type="radio"
                             value="science"
@@ -465,7 +465,7 @@ exports[`NcAlignmentCheckerLandingPageHeader renders correct data 1`] = `
                       </span>
                       <label
                         class="sc-ehCMcF sc-lcerzc sc-gGCErr hSUfpK jGWCdh jOAjVW"
-                        for=":r6:"
+                        for="_r_6_"
                         pointer-events="none"
                       >
                         Science

@@ -1,39 +1,39 @@
 import { Cue, WebVTTParser } from "webvtt-parser";
 
 import { MediaClipListCamelCase } from "@/node-lib/curriculum-api-2023/queries/lessonMediaClips/lessonMediaClips.schema";
-import { cacheData } from "@/node-lib/cache";
 import { getFileFromBucket } from "@/utils/gCloudStorage";
 import { formatSentences } from "@/utils/formatTranscriptSentences";
 import type { TeachersLessonOverviewPageData } from "@/node-lib/curriculum-api-2023/queries/teachersLessonOverview/teachersLessonOverview.schema";
 
-const CAPTIONS_BUCKET_NAME = "oak-captions-2023-production";
+export const CAPTIONS_BUCKET_NAME = "oak-captions-2023-production";
 
-const getCachedCaptionFile = cacheData(
-  (bucketName: string, fileName: string) =>
-    getFileFromBucket(bucketName, fileName),
-  ["lesson-caption-file"],
-);
-
-export const getCaptionsFromFile = async (fileName: string) => {
-  const file = await getCachedCaptionFile(CAPTIONS_BUCKET_NAME, fileName);
-  if (file) {
-    const parser = new WebVTTParser();
-
-    const tree = parser.parse(file, "metadata");
-
-    if (tree.errors.length) {
-      console.error(
-        `Error parsing captions file: ${fileName}, errors: ${JSON.stringify(
-          tree.errors,
-        )}`,
-      );
-      return;
-    }
-
-    const transcript = getTextFromCues(tree.cues);
-    return formatSentences(removeWebVttCharacters(transcript));
+export const parseCaptions = (file: string | undefined, fileName: string) => {
+  if (!file) {
+    return;
   }
+
+  const parser = new WebVTTParser();
+  const tree = parser.parse(file, "metadata");
+
+  if (tree.errors.length) {
+    console.error(
+      `Error parsing captions file: ${fileName}, errors: ${JSON.stringify(
+        tree.errors,
+      )}`,
+    );
+    return;
+  }
+
+  const transcript = getTextFromCues(tree.cues);
+  return formatSentences(removeWebVttCharacters(transcript));
 };
+
+/** Uncached. Safe in both routers (e.g. Pages Router `getStaticProps`). */
+export const getCaptionsFromFile = async (fileName: string) =>
+  parseCaptions(
+    await getFileFromBucket(CAPTIONS_BUCKET_NAME, fileName),
+    fileName,
+  );
 
 export const removeWebVttCharacters = (
   sentences: Array<string>,
@@ -86,14 +86,21 @@ export const extractIdFromUrl = (url: string): string => {
   return id ?? "";
 };
 
+/**
+ * @param getCaptions - caption reader; defaults to the uncached one. App Router
+ * callers can pass `getCachedCaptionsFromFile` from `@/utils/getCachedCaptions`.
+ */
 export const populateMediaClipsWithTranscripts = async (
   mediaClips: MediaClipListCamelCase,
+  getCaptions: (
+    fileName: string,
+  ) => Promise<string[] | undefined> = getCaptionsFromFile,
 ): Promise<MediaClipListCamelCase> => {
   const populatedMediaClip: MediaClipListCamelCase = {};
   for (const [cycle, cycleClips] of Object.entries(mediaClips)) {
     const populateMediaClip = cycleClips.map(async (mediaClip) => {
       const id = extractIdFromUrl(mediaClip?.mediaObject?.url ?? "");
-      const transcriptSentences = await getCaptionsFromFile(`${id}.vtt`);
+      const transcriptSentences = await getCaptions(`${id}.vtt`);
 
       return { ...mediaClip, transcriptSentences: transcriptSentences ?? null };
     });

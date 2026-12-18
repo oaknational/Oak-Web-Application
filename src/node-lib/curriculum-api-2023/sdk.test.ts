@@ -49,6 +49,17 @@ describe("curriculum-api-2023 sdk", () => {
       expect(mockErrorReporter).not.toHaveBeenCalled();
     });
 
+    it("does not report Next prerender control-flow errors, and rethrows them", async () => {
+      const error = Object.assign(
+        new Error("During prerendering, fetch() rejects"),
+        { digest: "HANGING_PROMISE_REJECTION" },
+      );
+      const action = jest.fn().mockRejectedValue(error);
+
+      await expect(callWithErrorReporting(action)).rejects.toBe(error);
+      expect(mockErrorReporter).not.toHaveBeenCalled();
+    });
+
     it("does not report a 403", async () => {
       const error = clientError(403);
       const action = jest.fn().mockRejectedValue(error);

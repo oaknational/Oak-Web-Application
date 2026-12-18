@@ -4,44 +4,36 @@ import { cache } from "react";
 
 import { SubjectPage } from "./Components/SubjectPage";
 
-import { cacheData, CURRICULUM_API_CACHE_TAG } from "@/node-lib/cache";
+import {
+  cmsWithCache,
+  CURRICULUM_API_CACHE_TAG,
+  curriculumApiWithCache,
+} from "@/node-lib/cache";
 import { cookiesToObject } from "@/utils/cookiesToObject";
 import withPageErrorHandling, {
   AppPageProps,
 } from "@/hocs/withPageErrorHandling";
 import { isFeatureFlagEnabledServer } from "@/utils/featureFlagChecks/server";
-import curriculumApi2023 from "@/node-lib/curriculum-api-2023";
-import CMSClient from "@/node-lib/cms";
 
 const PAGE_KEY = "subject-page";
 
 const getCachedSubjectCms = cache(
-  cacheData(
-    async ({ isPreviewMode }: { isPreviewMode?: boolean }) => {
-      const pageData = await CMSClient.subjectPage({
-        previewMode: isPreviewMode,
-      });
-
-      return pageData;
-    },
-    ["nc-alignment-checker-cms"],
-    // TODO: Re-address in chat with teach squad
-    { revalidate: 300 },
-  ),
+  ({ isPreviewMode }: { isPreviewMode?: boolean }) =>
+    cmsWithCache({
+      queryKey: "subjectPage",
+      args: [{ previewMode: isPreviewMode }],
+      tags: ["nc-alignment-checker-cms"],
+    }),
 );
 
-const getCachedCurriculumPhaseOptions = cacheData(
-  async (slug: string) => {
-    const data = await curriculumApi2023.curriculumPhaseOptions({
-      includeNonCurriculum: true,
-    });
-    return data.find((item) => item.slug === slug);
-  },
-  [PAGE_KEY, "curriculum-phase-options"],
-  {
+const getCachedCurriculumPhaseOptions = cache(async (slug: string) => {
+  const data = await curriculumApiWithCache({
+    queryKey: "curriculumPhaseOptions",
+    args: [{ includeNonCurriculum: true }],
     tags: [PAGE_KEY, CURRICULUM_API_CACHE_TAG],
-  },
-);
+  });
+  return data.find((item) => item.slug === slug);
+});
 
 export type SchoolsServerPageParams = {
   subjectSlug: string;

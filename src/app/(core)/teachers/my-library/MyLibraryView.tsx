@@ -7,17 +7,18 @@ import { buildCollectionData } from "@/node-lib/educator-api/helpers/saveUnits/b
 import { useGetEducatorData } from "@/node-lib/educator-api/helpers/useGetEducatorData";
 import { UserlistContentApiResponse } from "@/node-lib/educator-api/queries/getUserListContent/getUserListContent.types";
 
-/**
- * Renders the server-fetched units immediately, then picks up saves made
- * elsewhere via SWR revalidation (on mount, focus and reconnect)
- */
 export function MyLibraryView({
   savedUnits,
 }: Readonly<{ savedUnits: UserlistContentApiResponse | null }>) {
-  const { data } = useGetEducatorData<UserlistContentApiResponse>(
+  const { data, error } = useGetEducatorData<UserlistContentApiResponse>(
     "/api/educator/getSavedContentLists",
     { fallbackData: savedUnits ?? undefined },
   );
+
+  if (!data && error) {
+    // Throw to error boundary
+    throw error;
+  }
 
   const collectionData = useMemo(
     () => (data ? buildCollectionData(data) : null),

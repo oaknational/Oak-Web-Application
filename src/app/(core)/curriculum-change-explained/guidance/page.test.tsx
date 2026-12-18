@@ -2,8 +2,8 @@
 import { draftMode } from "next/headers";
 
 import CurriculumChangeGuidancePage, {
-  dynamic,
   generateMetadata,
+  instant,
 } from "./page";
 
 import { localNationalCurriculumInsightsFixtures } from "@/app/(core)/teachers/national-curriculum-insights/[[...segments]]/__fixtures__/nationalCurriculumInsights";
@@ -35,8 +35,8 @@ describe("curriculum change guidance route", () => {
     });
   });
 
-  it("renders at request time without a loading page", () => {
-    expect(dynamic).toBe("force-dynamic");
+  it("allows request-time blocking for draft-mode content", () => {
+    expect(instant).toBe(false);
   });
 
   it("uses the independent guidance route and its Sanity metadata", async () => {

@@ -9,11 +9,11 @@ export const getSuccessData = async (
   try {
     const unitData = await getCachedUnitData(programmeSlug, unitSlug);
 
-    const lessonData = await getCachedLessonDownloadsData(
+    const lessonData = await getCachedLessonDownloadsData({
       programmeSlug,
       unitSlug,
       lessonSlug,
-    );
+    });
 
     if (!unitData || !lessonData) {
       return null;

@@ -9,32 +9,29 @@ import { matchOakHref, resolveOakHref } from "@/common-lib/urls";
 import withPageErrorHandling, {
   AppPageProps,
 } from "@/hocs/withPageErrorHandling";
-import { cacheData } from "@/node-lib/cache";
-import curriculumApi2023 from "@/node-lib/curriculum-api-2023";
 import { allowNotFoundError } from "@/pages-helpers/shared/lesson-pages/allowNotFoundError";
 import {
   isEyfsPathway,
   redirectToEyfsPage,
 } from "@/pages-helpers/shared/lesson-pages/eyfsRedirect";
+import { curriculumApiWithCache } from "@/node-lib/cache";
 
 type LessonMediaHubParams = { lessonSlug: string };
 
-const getCachedCanonicalLessonMedia = cache(
-  cacheData(
-    (lessonSlug: string) =>
-      curriculumApi2023.canonicalLessonMedia({
-        lessonSlug,
-      }),
-    ["canonical-lesson-media"],
-  ),
+const getCachedCanonicalLessonMedia = cache((lessonSlug: string) =>
+  curriculumApiWithCache({
+    queryKey: "canonicalLessonMedia",
+    args: [{ lessonSlug }],
+    tags: ["canonical-lesson-media"],
+  }),
 );
 
-const getCachedCanonicalRedirect = cache(
-  cacheData(
-    (incomingPath: string) =>
-      curriculumApi2023.canonicalLessonRedirectQuery({ incomingPath }),
-    ["canonical-redirect"],
-  ),
+const getCachedCanonicalRedirect = cache((incomingPath: string) =>
+  curriculumApiWithCache({
+    queryKey: "canonicalLessonRedirectQuery",
+    args: [{ incomingPath }],
+    tags: ["canonical-redirect"],
+  }),
 );
 
 export async function generateMetadata(

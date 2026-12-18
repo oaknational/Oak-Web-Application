@@ -1,10 +1,7 @@
 /** @jest-environment node */
 import { draftMode } from "next/headers";
 
-import CurriculumChangeExplainedPage, {
-  dynamic,
-  generateMetadata,
-} from "./page";
+import CurriculumChangeExplainedPage, { generateMetadata } from "./page";
 
 import { localNationalCurriculumInsightsFixtures } from "@/app/(core)/teachers/national-curriculum-insights/[[...segments]]/__fixtures__/nationalCurriculumInsights";
 import CMSClient from "@/node-lib/cms";
@@ -46,10 +43,6 @@ describe("curriculum change explained routes", () => {
     jest
       .mocked(CMSClient.nationalCurriculumInsightsSubjectBySlug)
       .mockResolvedValue(subjects[0]!);
-  });
-
-  it("renders at request time", () => {
-    expect(dynamic).toBe("force-dynamic");
   });
 
   it.each([

@@ -1,17 +1,17 @@
-import { NextApiRequest, NextApiResponse } from "next";
-import { createMocks } from "node-mocks-http";
+/**
+ * @jest-environment node
+ */
+import { GET } from "./route";
 
-import handler from "@/pages/api/educator/getSavedContentLists";
 import {
-  setGetAuth,
   mockGetAuthSignedOut,
-  installMockClerkClient,
   mockGetAuthSignedIn,
-  mockServerUser,
 } from "@/__tests__/__helpers__/mockClerkServer";
 
-const updateUserMetadata = jest.fn();
-const getUser = jest.fn();
+const mockAuth = jest.fn();
+jest.mock("@clerk/nextjs/server", () => ({
+  auth: () => mockAuth(),
+}));
 
 jest.mock("@/node-lib/educator-api", () => ({
   getAuthenticatedEducatorApi: jest.fn().mockResolvedValue({
@@ -61,25 +61,15 @@ jest.mock("@/node-lib/educator-api", () => ({
 }));
 
 describe("api/educator-api/getSavedContentLists", () => {
-  installMockClerkClient({
-    updateUserMetadata,
-    getUser,
-    mockUser: mockServerUser,
-  });
-
   beforeEach(() => {
-    setGetAuth(mockGetAuthSignedIn);
+    mockAuth.mockResolvedValue(mockGetAuthSignedIn);
   });
 
   it("should return 200 with valid response for a signed in user", async () => {
-    const { req, res } = createMocks<NextApiRequest, NextApiResponse>({
-      method: "GET",
-    });
+    const response = await GET();
 
-    await handler(req, res);
-
-    expect(res._getStatusCode()).toBe(200);
-    expect(res._getJSONData()).toEqual({
+    expect(response.status).toBe(200);
+    await expect(response.json()).resolves.toEqual({
       "mock-programme": {
         programmeSlug: "mock-programme",
         keystage: "KS2",
@@ -123,13 +113,9 @@ describe("api/educator-api/getSavedContentLists", () => {
     });
   });
   it("should return 401 with an empty record for a signed out user", async () => {
-    setGetAuth(mockGetAuthSignedOut);
-    const { req, res } = createMocks<NextApiRequest, NextApiResponse>({
-      method: "GET",
-    });
-
-    await handler(req, res);
-    expect(res._getStatusCode()).toBe(401);
-    expect(res._getJSONData()).toEqual({});
+    mockAuth.mockResolvedValue(mockGetAuthSignedOut);
+    const response = await GET();
+    expect(response.status).toBe(401);
+    await expect(response.json()).resolves.toEqual({});
   });
 });

@@ -77,4 +77,46 @@ describe("MyLibraryView", () => {
     );
     expect(screen.queryByText("No units yet")).not.toBeInTheDocument();
   });
+
+  it("throws to the error boundary, rather than showing the empty state, when the server and client fetches both fail", () => {
+    const consoleError = jest
+      .spyOn(console, "error")
+      .mockImplementation(() => undefined);
+    const error = new Error("failed");
+    mockUseGetEducatorData.mockReturnValue({
+      data: undefined,
+      error,
+      isLoading: false,
+      mutate: jest.fn(),
+    });
+
+    expect(() => render(<MyLibraryView savedUnits={null} />)).toThrow(error);
+
+    consoleError.mockRestore();
+  });
+
+  it("keeps showing saved units when a revalidation fails", () => {
+    mockUseGetEducatorData.mockReturnValue({
+      data: userListContentFixture("programme1"),
+      error: new Error("failed"),
+      isLoading: false,
+      mutate: jest.fn(),
+    });
+
+    render(<MyLibraryView savedUnits={userListContentFixture("programme1")} />);
+
+    expect(screen.getByText("Maths KS1")).toBeInTheDocument();
+  });
+
+  it("shows the empty state when the library is genuinely empty", () => {
+    mockUseGetEducatorData.mockReturnValue({
+      data: {},
+      isLoading: false,
+      mutate: jest.fn(),
+    });
+
+    render(<MyLibraryView savedUnits={{}} />);
+
+    expect(screen.getByText("No units yet")).toBeInTheDocument();
+  });
 });

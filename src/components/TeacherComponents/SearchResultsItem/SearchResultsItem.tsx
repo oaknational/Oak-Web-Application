@@ -1,4 +1,4 @@
-import React, { FC, MutableRefObject, useState } from "react";
+import React, { FC, RefObject, useState } from "react";
 import {
   OakHeading,
   OakP,
@@ -40,7 +40,7 @@ export type SearchResultsItemProps = {
   isToggleOpen?: boolean;
   pathways: PathwaySchemaCamel[] | [];
   onClick?: (searchHit: SearchResultsItemProps) => void;
-  firstItemRef?: React.RefObject<HTMLAnchorElement> | null;
+  firstItemRef?: RefObject<HTMLAnchorElement | null> | null;
   legacy?: boolean;
 } & (
   | {
@@ -117,7 +117,7 @@ const SearchResultsItem: FC<SearchResultsItemProps> = (props) => {
 
   const ClickableSearchCard = (
     props: ClickableSearchCardProps & {
-      firstItemRef?: MutableRefObject<HTMLAnchorElement | null> | null;
+      firstItemRef?: RefObject<HTMLAnchorElement | null> | null;
     },
   ) => {
     const isDesktop = useMediaQuery("desktop");

@@ -10,15 +10,18 @@ import withPageErrorHandling, {
   AppPageProps,
 } from "@/hocs/withPageErrorHandling";
 import { populateMediaClipsWithTranscripts } from "@/utils/handleTranscript";
+import { getCachedCaptionsFromFile } from "@/utils/getCachedCaptions";
 import { getTeacherSubjectPhaseSlug } from "@/utils/curriculum/slugs";
 import { LessonMediaClipsData } from "@/node-lib/curriculum-api-2023/queries/lessonMediaClips/lessonMediaClips.schema";
-import { cacheData } from "@/node-lib/cache";
-import curriculumApi2023 from "@/node-lib/curriculum-api-2023";
+import { curriculumApiWithCache } from "@/node-lib/cache";
 import { getProgrammeStateForLesson } from "@/context/TeacherBrowseAnalytics/utils/getProgrammeState";
 import { TeacherBrowseAnalyticsStoreProvider } from "@/context/TeacherBrowseAnalytics/TeacherBrowseAnalyticsProvider";
 import { filterRestrictedLessonMediaData } from "@/utils/complexCopyright/filterRestrictedLessonMediaData";
 import { getLessonCopyrightState } from "@/utils/complexCopyright/getLessonCopyrightState";
 import { getServerAuthState } from "@/utils/complexCopyright/getServerAuthState";
+
+// We are using dynamic route segments so we can't enable instant navigation as-is.
+export const instant = false;
 
 type LessonMediaPageParams = {
   slug: string;
@@ -26,19 +29,13 @@ type LessonMediaPageParams = {
   lessonSlug: string;
 };
 
-export const dynamic = "force-dynamic";
-
 const getCachedLessonMediaClipsData = cache(
-  cacheData(
-    async (programmeSlug: string, unitSlug: string, lessonSlug: string) => {
-      return curriculumApi2023.lessonMediaClips<LessonMediaClipsData>({
-        programmeSlug,
-        unitSlug,
-        lessonSlug,
-      });
-    },
-    ["lesson-media-clips"],
-  ),
+  async (programmeSlug: string, unitSlug: string, lessonSlug: string) => {
+    return curriculumApiWithCache({
+      queryKey: "teachersLessonMediaClips",
+      args: [{ programmeSlug, unitSlug, lessonSlug }],
+    });
+  },
 );
 
 export async function generateMetadata(
@@ -96,6 +93,7 @@ const InnerLessonMediaPage = async (
     ...filteredData,
     mediaClips: await populateMediaClipsWithTranscripts(
       filteredData.mediaClips,
+      getCachedCaptionsFromFile,
     ),
   };
 

@@ -14,6 +14,18 @@ jest.mock("@/common-lib/error-reporter", () => ({
       mockReportError(...args),
 }));
 
+// Run queries straight through, as the cache itself isn't under test
+jest.mock("@/node-lib/cache", () => ({
+  curriculumApiWithCache: ({
+    queryKey,
+    args,
+  }: {
+    queryKey: "teachersSitemap" | "curriculumPhaseOptions";
+    args: unknown[];
+  }) =>
+    (curriculumApi2023[queryKey] as (...args: unknown[]) => unknown)(...args),
+}));
+
 jest.mock("@/node-lib/curriculum-api-2023", () => ({
   __esModule: true,
   default: {
@@ -56,5 +68,19 @@ describe("teachers sitemap", () => {
     await expect(sitemap()).rejects.toThrow("sitemap API failed");
 
     expect(mockReportError).toHaveBeenCalledWith(apiError, {});
+  });
+
+  it("does not report Next prerender control-flow errors, and rethrows them", async () => {
+    const hangingPromiseError = Object.assign(
+      new Error("During prerendering, fetch() rejects"),
+      { digest: "HANGING_PROMISE_REJECTION" },
+    );
+    jest
+      .mocked(curriculumApi2023.teachersSitemap)
+      .mockRejectedValue(hangingPromiseError);
+
+    await expect(sitemap()).rejects.toBe(hangingPromiseError);
+
+    expect(mockReportError).not.toHaveBeenCalled();
   });
 });

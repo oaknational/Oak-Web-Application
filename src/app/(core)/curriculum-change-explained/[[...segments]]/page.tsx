@@ -8,8 +8,6 @@ import { getNationalCurriculumInsightsRouteData } from "@/app/(core)/teachers/na
 import { NationalCurriculumInsightsView } from "@/app/(core)/teachers/national-curriculum-insights/[[...segments]]/components/View";
 import { parseCurriculumChangeExplainedRoute } from "@/common-lib/urls/nationalCurriculumInsights";
 
-export const dynamic = "force-dynamic";
-
 type PageProps = Readonly<{
   params: Promise<{ segments?: string[] }>;
 }>;
