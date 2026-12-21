@@ -1,10 +1,12 @@
 export const exploreTheSubjectCurriculumFixtureOnePhase = {
   _key: "6a887ac43d32",
   __typename: "SubjectPageExploreTheSubjectCurriculum",
-  title: "Maths" as const,
   slug: "maths" as const,
-  ks4_options: [],
+  title: "Maths" as const,
   phases: [],
+  keystages: [],
+  ks4_options: [],
+  non_curriculum: false,
   bodyRaw: [
     {
       _type: "block",
