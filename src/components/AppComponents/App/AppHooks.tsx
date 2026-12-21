@@ -15,6 +15,7 @@ import getBrowserConfig from "@/browser-lib/getBrowserConfig";
 import { ServicePolicyMap } from "@/browser-lib/cookie-consent/ServicePolicyMap";
 import { useCheckUserMetadata } from "@/hooks/useCheckUserMetadata";
 import { usePostHogAlias } from "@/hooks/usePostHogAlias";
+import { useTrackSessionActivity } from "@/components/TeacherComponents/LastVisited/useTrackSessionActivity";
 
 /**
  * Anything code that should run once in the browser should be placed here
@@ -54,6 +55,7 @@ const useAppHooks = () => {
   useAxe({ enabled: getBrowserConfig("axeA11yLogging") === "on" });
   useCheckUserMetadata();
   usePostHogAlias();
+  useTrackSessionActivity();
 };
 
 const AppHooks = () => {

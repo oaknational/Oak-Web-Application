@@ -22,6 +22,7 @@ import { TeacherBrowseAnalyticsStoreProvider } from "@/context/TeacherBrowseAnal
 import { getProgrammeStateForLesson } from "@/context/TeacherBrowseAnalytics/utils/getProgrammeState";
 import { filterRestrictedLessonData } from "@/utils/complexCopyright/filterRestrictedLessonData";
 import { getServerAuthState } from "@/utils/complexCopyright/getServerAuthState";
+import { RecordLastVisited } from "@/components/TeacherComponents/LastVisited/RecordLastVisited";
 
 type LessonPageParams = {
   slug: string;
@@ -125,6 +126,18 @@ const InnerLessonPage = async (props: AppPageProps<LessonPageParams>) => {
         }
         georestricted={data.geoRestricted}
         loginRequired={data.loginRequired}
+      />
+      <RecordLastVisited
+        item={{
+          type: "lesson",
+          programmeSlug: data.programmeSlug,
+          unitSlug: data.unitSlug,
+          lessonSlug: data.lessonSlug,
+          unitTitle: data.unitTitle,
+          lessonTitle: data.lessonTitle,
+          subjectTitle: data.subjectTitle,
+          keyStageTitle: data.keyStageTitle,
+        }}
       />
       <LessonView props={filteredData} authState={authState} />
     </TeacherBrowseAnalyticsStoreProvider>

@@ -18,6 +18,7 @@ import { TopNavProps } from "@/components/AppComponents/TopNav/TopNav";
 import { SubjectPhasePickerData } from "@/components/SharedComponents/SubjectPhasePicker/SubjectPhasePicker";
 import { filterValidCurriculumPhaseOptions } from "@/pages-helpers/curriculum/docx/tab-helpers";
 import { TeacherBrowseAnalyticsStoreProvider } from "@/context/TeacherBrowseAnalytics/TeacherBrowseAnalyticsProvider";
+import { LastVisitedBanner } from "@/components/TeacherComponents/LastVisited/LastVisitedBanner";
 
 export type HomePageProps = BlogPostProps & {
   curriculumPhaseOptions: SubjectPhasePickerData;
@@ -63,6 +64,7 @@ const HomePage: NextPage<HomePageProps> = (props) => {
         topNavProps={topNav}
       >
         {displayTopBanner && <TopBanner {...topBanner} />}
+        <LastVisitedBanner />
         <TeachersTab
           curriculumPhaseOptions={curriculumPhaseOptions}
           aria-current="page"
