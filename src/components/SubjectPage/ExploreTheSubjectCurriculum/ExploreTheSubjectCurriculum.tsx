@@ -14,12 +14,14 @@ import { NewGutterMaxWidth } from "@/components/GenericPagesComponents/NewGutter
 import { PortableTextWithDefaults } from "@/components/SharedComponents/PortableText/PortableText";
 import { formatSubjectName } from "@/components/TeacherComponents/helpers/seoTextHelpers/seoText.helpers";
 
-type SubjectPagesExploreTheSubjectCurriculumProps =
-  CurriculumPhaseOptions[number] &
-    Omit<
-      SubjectPageBlock<"SubjectPageExploreTheSubjectCurriculum">,
-      "__typename" | "_key"
-    >;
+type SubjectPagesExploreTheSubjectCurriculumProps = Pick<
+  CurriculumPhaseOptions[number],
+  "title"
+> &
+  Omit<
+    SubjectPageBlock<"SubjectPageExploreTheSubjectCurriculum">,
+    "__typename" | "_key"
+  >;
 
 export default function ExploreTheSubjectCurriculum({
   title,

@@ -15,7 +15,10 @@ import { resolveOakHref } from "@/common-lib/urls/urls";
 import getProxiedSanityAssetUrl from "@/common-lib/urls/getProxiedSanityAssetUrl";
 import { formatSubjectName } from "@/components/TeacherComponents/helpers/seoTextHelpers/seoText.helpers";
 
-type SubjectPagesCaseStudiesProps = CurriculumPhaseOptions[number] &
+type SubjectPagesCaseStudiesProps = Pick<
+  CurriculumPhaseOptions[number],
+  "title"
+> &
   Omit<SubjectPageBlock<"SubjectPageCaseStudies">, "__typename" | "_key">;
 
 export default function CaseStudies({

@@ -1,12 +1,5 @@
 export const caseStudiesFixture = {
-  _key: "4b226b46c11",
-  __typename: "SubjectPageCaseStudies",
-  slug: "maths" as const,
   title: "Maths" as const,
-  phases: [],
-  keystages: [],
-  ks4_options: [],
-  non_curriculum: false,
   caseStudies: [
     {
       title:
