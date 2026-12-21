@@ -3,10 +3,11 @@ import pathLib from "node:path";
 import { devices, type TestInfo } from "@playwright/test";
 import { test, takeSnapshot } from "@chromatic-com/playwright";
 
-const getChromaticSnapshotUrls: () => (
-  | string
-  | { url: string; timeout: number }
-)[] = require("../../common-lib/urls/getChromaticSnapshotUrls");
+const getChromaticSnapshotUrls: () => {
+  url: string;
+  name: string;
+  timeout?: number;
+}[] = require("../../common-lib/urls/getChromaticSnapshotUrls");
 
 const visualConfigs = [
   { id: "desktop", ...devices["Desktop Chrome"] },
@@ -33,18 +34,17 @@ for (const config of visualConfigs) {
     });
 
     for (const entry of getChromaticSnapshotUrls()) {
-      const path = typeof entry === "string" ? entry : entry.url;
-      const timeout = typeof entry === "string" ? 60_000 : entry.timeout;
+      const { url, name, timeout = 60_000 } = entry;
 
       test.use({
-        delay: path.includes("/teachers/lessons/") ? 5000 : 0,
+        delay: url.includes("/teachers/lessons/") ? 5000 : 0,
       });
 
       test(
-        `[${config.id}] ${path}`,
+        `[${config.id}] ${name}: ${url}`,
         { tag: "@visual" },
         async ({ page }, testInfo: TestInfo) => {
-          await page.goto(path, {
+          await page.goto(url, {
             waitUntil: "domcontentloaded",
             timeout,
           });
@@ -57,7 +57,7 @@ for (const config of visualConfigs) {
             .locator("#__next:not(:has([data-testid='loading']))")
             .waitFor();
 
-          await takeSnapshot(page, config.id, testInfo);
+          await takeSnapshot(page, name, testInfo);
         },
       );
     }
