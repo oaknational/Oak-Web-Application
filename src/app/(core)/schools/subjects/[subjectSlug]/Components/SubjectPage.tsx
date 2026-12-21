@@ -2,6 +2,7 @@
 import { OakBox, OakFlex } from "@oaknational/oak-components";
 import { Fragment } from "react";
 
+import ExploreTheSubjectCurriculum from "@/components/SubjectPage/ExploreTheSubjectCurriculum";
 import { CurriculumPhaseOptions } from "@/node-lib/curriculum-api-2023/queries/curriculumPhaseOptions/curriculumPhaseOptions.query";
 import {
   SubjectPageBlockType,
@@ -42,19 +43,26 @@ function DefaultComponent(block: SubjectPageBlock<SubjectPageBlockType>) {
 }
 
 const pageComponents: {
-  [K in SubjectPageBlockType]: (props: SubjectPageBlock<K>) => React.ReactNode;
+  [K in SubjectPageBlockType]: (
+    props: SubjectPageBlock<K> & CurriculumPhaseOptions[number],
+  ) => React.ReactNode;
 } = {
   SubjectPageHeader: DefaultComponent,
   SubjectPageIntroducingOurSubjectCurriculum: DefaultComponent,
-  SubjectPageExploreTheSubjectCurriculum: DefaultComponent,
+  SubjectPageExploreTheSubjectCurriculum: ExploreTheSubjectCurriculum,
   SubjectPageCaseStudies: DefaultComponent,
   SubjectPageFeaturedBlogs: DefaultComponent,
 };
 
 function renderBlock<K extends SubjectPageBlockType>(
   block: SubjectPageBlock<K>,
+  context: CurriculumPhaseOptions[number],
 ) {
-  return pageComponents[block.__typename](block);
+  const Component: (
+    props: SubjectPageBlock<K> & CurriculumPhaseOptions[number],
+  ) => React.ReactNode = pageComponents[block.__typename];
+
+  return <Component {...block} {...context} />;
 }
 
 export type SubjectPageProps = {
@@ -75,7 +83,11 @@ export function SubjectPage({
       />
       <OakFlex $flexDirection="column">
         {pageData.blocks?.map((block) => {
-          return <Fragment key={block._key}>{renderBlock(block)}</Fragment>;
+          return (
+            <Fragment key={block._key}>
+              {renderBlock(block, subjectPhaseOptions)}
+            </Fragment>
+          );
         })}
       </OakFlex>
     </OakBox>
