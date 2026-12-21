@@ -13,6 +13,7 @@ import type { CurriculumPhaseOptions } from "@/node-lib/curriculum-api-2023/quer
 import { NewGutterMaxWidth } from "@/components/GenericPagesComponents/NewGutterMaxWidth";
 import { resolveOakHref } from "@/common-lib/urls/urls";
 import getProxiedSanityAssetUrl from "@/common-lib/urls/getProxiedSanityAssetUrl";
+import { formatSubjectName } from "@/components/TeacherComponents/helpers/seoTextHelpers/seoText.helpers";
 
 type SubjectPagesCaseStudiesProps = CurriculumPhaseOptions[number] &
   Omit<SubjectPageBlock<"SubjectPageCaseStudies">, "__typename" | "_key">;
@@ -38,17 +39,21 @@ export default function CaseStudies({
               $font={["heading-5", "heading-3"]}
               $mb="spacing-16"
             >
-              See how other schools have implemented Oak's {title} curriculum
+              See how other schools have implemented Oak's{" "}
+              {formatSubjectName(title)} curriculum
             </OakHeading>
           </OakGridArea>
           <OakGridArea
+            as="ul"
             $colSpan={[12, 10, 10]}
             $colStart={[1, 2, 1]}
             $gap="spacing-16"
+            $pa="spacing-0"
           >
             {caseStudies.map((caseStudy) => (
               <OakCard
                 key={caseStudy.slug.current}
+                as="li"
                 heading={caseStudy.title ?? ""}
                 headingLevel="div"
                 href={resolveOakHref({
