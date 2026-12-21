@@ -11,6 +11,7 @@ import withPageErrorHandling, {
 import { TeacherBrowseAnalyticsStoreProvider } from "@/context/TeacherBrowseAnalytics/TeacherBrowseAnalyticsProvider";
 import { getProgrammeStateForUnit } from "@/context/TeacherBrowseAnalytics/utils/getProgrammeState";
 import { getUnitDownloadFileId } from "@/utils/getUnitDownloadFileId";
+import { RecordLastVisited } from "@/components/TeacherComponents/LastVisited/RecordLastVisited";
 
 type LessonsPageParams = { slug: string; unitSlug: string };
 
@@ -35,6 +36,16 @@ const InnerUnitPage = async (props: AppPageProps<LessonsPageParams>) => {
       programmeState={programmeState}
       accessLevel="unit"
     >
+      <RecordLastVisited
+        item={{
+          type: "unit",
+          programmeSlug: data.programmeSlug,
+          unitSlug: data.unitSlug,
+          unitTitle: data.unitTitle,
+          subjectTitle: data.subjectTitle,
+          keyStageTitle: data.keyStageTitle,
+        }}
+      />
       <UnitView {...data} unitDownloadExistence={unitDownloadExistence} />
     </TeacherBrowseAnalyticsStoreProvider>
   );
