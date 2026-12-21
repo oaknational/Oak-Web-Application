@@ -2,6 +2,7 @@ import z from "zod";
 
 import { seoSchema, videoSchema, imageSchema } from "./base";
 import { portableTextSchema } from "./portableText";
+import { blogPostPreviewSchema } from "./blog";
 
 export const subjectPageBlockTypeSchema = z.enum([
   "SubjectPageHeader",
@@ -53,6 +54,7 @@ export const SubjectPageFeaturedBlogsSchema = z.object({
   __typename: z.literal(
     subjectPageBlockTypeSchema.enum.SubjectPageFeaturedBlogs,
   ),
+  blogPosts: z.array(blogPostPreviewSchema).nullish(),
 });
 
 export const subjectPageBlockSchemas = z.discriminatedUnion("__typename", [
