@@ -1,7 +1,7 @@
 import type { ReactElement } from "react";
 
 import SubjectPage from "./page";
-import { fixture } from "./fixture";
+import { fixture } from "./fixtures";
 
 import "@/__tests__/__helpers__/ResizeObserverMock";
 import { isFeatureFlagEnabledServer } from "@/utils/featureFlagChecks/server";

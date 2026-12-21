@@ -1,0 +1,13 @@
+fragment CaseStudyCard on CaseStudyCard {
+  video {
+    ...Video
+  }
+  slug {
+    current
+  }
+  image {
+    ...ImageWithAltText
+  }
+  title
+  tag
+}
