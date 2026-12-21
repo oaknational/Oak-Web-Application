@@ -21,6 +21,22 @@ export type BlogsPreviewProps = {
   blogs: SerializedBlogPostPreview[];
   blogPostCategorySlug?: string;
   backgroundColor?: OakUiColorToken;
+  layout?: "horizontal" | "vertical";
+};
+
+const layoutConfig = {
+  vertical: {
+    colSpan: [12, 10, 8],
+    colStart: [1, 2, 3],
+    flexDirection: "column",
+    cardOrientation: ["column", "row", "row"],
+  },
+  horizontal: {
+    colSpan: 12,
+    colStart: 1,
+    flexDirection: ["column", "row", "row"],
+    cardOrientation: "column",
+  },
 };
 
 export function BlogsPreview({
@@ -29,64 +45,71 @@ export function BlogsPreview({
   blogs,
   blogPostCategorySlug,
   backgroundColor,
+  layout = "horizontal",
 }: Readonly<BlogsPreviewProps>) {
   return (
     <NewGutterMaxWidth>
-      <OakFlex
-        $flexDirection={"column"}
-        $background={backgroundColor}
-        $borderRadius={"border-radius-m2"}
-        $gap={["spacing-8", "spacing-0"]}
-      >
-        <OakFlex
-          $alignItems={["flex-start", "center"]}
-          $justifyContent={"space-between"}
-          $pt="spacing-32"
-          $ph="spacing-16"
-          $flexDirection={["column", "row"]}
-          $gap="spacing-24"
-        >
-          <OakHeading tag="h2" $font={["heading-5", "heading-4"]}>
-            {title}
-          </OakHeading>
-          <OakLink
-            variant="secondary"
-            href={resolveOakHref({
-              page: "blog-index",
-              categorySlug: blogPostCategorySlug,
-            })}
-            $font="heading-7"
-            iconName="chevron-right"
-            isTrailingIcon
-          >
-            {label}
-          </OakLink>
-        </OakFlex>
-        <OakGrid
-          as="ul"
-          $cg={"spacing-16"}
-          $rg={"spacing-16"}
+      <OakGrid>
+        <OakGridArea
+          $colSpan={layoutConfig[layout].colSpan}
+          $colStart={layoutConfig[layout].colStart}
           $pa={"spacing-16"}
-          $ma={"spacing-0"}
+          $gap={"spacing-16"}
+          $background={backgroundColor}
+          $borderRadius={"border-radius-m2"}
         >
-          {blogs.map((blog) => (
-            <OakGridArea as="li" key={blog.id} $colSpan={[12, 4]}>
-              <OakCard
-                heading={blog.title}
-                subCopy={formatDate(blog.date)}
-                href={resolveOakHref({
-                  page: "blog-single",
-                  blogSlug: blog.slug,
-                })}
-                imageSrc={getProxiedSanityAssetUrl(
-                  blog.mainImage?.asset?.url ?? "",
-                )}
-                aspectRatio="4/3"
-              />
-            </OakGridArea>
-          ))}
-        </OakGrid>
-      </OakFlex>
+          <OakFlex
+            $alignItems={["flex-start", "center"]}
+            $justifyContent={"space-between"}
+            $pt="spacing-16"
+            $flexDirection={["column", "row"]}
+            $gap="spacing-24"
+          >
+            <OakHeading tag="h2" $font={["heading-5", "heading-4"]}>
+              {title}
+            </OakHeading>
+            <OakLink
+              variant="secondary"
+              href={resolveOakHref({
+                page: "blog-index",
+                categorySlug: blogPostCategorySlug,
+              })}
+              $font="heading-7"
+              iconName="chevron-right"
+              isTrailingIcon
+            >
+              {label}
+            </OakLink>
+          </OakFlex>
+          <OakFlex
+            $flexDirection={layoutConfig[layout].flexDirection}
+            $gap="spacing-16"
+          >
+            {blogs.map((blog) => (
+              <OakFlex
+                key={blog.slug}
+                $flexDirection="column"
+                $flexGrow="1"
+                $flexBasis="spacing-0"
+              >
+                <OakCard
+                  heading={blog.title}
+                  subCopy={formatDate(blog.date)}
+                  href={resolveOakHref({
+                    page: "blog-single",
+                    blogSlug: blog.slug,
+                  })}
+                  imageSrc={getProxiedSanityAssetUrl(
+                    blog.mainImage?.asset?.url ?? "",
+                  )}
+                  aspectRatio="4/3"
+                  cardOrientation={layoutConfig[layout].cardOrientation}
+                />
+              </OakFlex>
+            ))}
+          </OakFlex>
+        </OakGridArea>
+      </OakGrid>
     </NewGutterMaxWidth>
   );
 }
