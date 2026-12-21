@@ -3,7 +3,7 @@ import React from "react";
 /**
  * Mutable auth state so stories can override it
  */
-let mockAuthState = {
+export const defaultMockAuthState = {
   isSignedIn: true,
   isLoaded: true,
   userId: "user_123",
@@ -11,8 +11,22 @@ let mockAuthState = {
   isRegionAuthorised: true,
 };
 
-export const __setMockAuthState = (state: Partial<typeof mockAuthState>) => {
+export type MockAuthState = typeof defaultMockAuthState;
+
+let mockAuthState: MockAuthState = { ...defaultMockAuthState };
+
+export const __setMockAuthState = (state: Partial<MockAuthState>) => {
   mockAuthState = { ...mockAuthState, ...state };
+};
+
+/**
+ * Resets to defaults, then applies overrides. Called before every story from
+ * .storybook/preview.tsx using `parameters.auth`, so state never leaks between stories.
+ */
+export const __resetMockAuthState = (
+  overrides: Partial<MockAuthState> = {},
+) => {
+  mockAuthState = { ...defaultMockAuthState, ...overrides };
 };
 
 /**

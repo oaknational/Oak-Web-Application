@@ -4,7 +4,6 @@ import { RouterContext } from "next/dist/shared/lib/router-context.shared-runtim
 import { fn } from "storybook/test";
 import { Lexend } from "next/font/google";
 import { withThemeFromJSXProvider } from "@storybook/addon-themes";
-import { OakGlobalStyle, parseColor } from "@oaknational/oak-components";
 
 import "../src/browser-lib/oak-globals/oakGlobals";
 import GlobalStyle from "../src/styles/GlobalStyle";
@@ -16,9 +15,13 @@ import "./jest-mock";
 import {
   oakDarkTheme,
   oakDefaultTheme,
+  OakGlobalStyle,
   OakThemeProvider,
+  parseColor,
 } from "@oaknational/oak-components";
-import { Decorator, ReactRenderer } from "@storybook/nextjs";
+import { Decorator, Parameters, ReactRenderer } from "@storybook/nextjs";
+
+import { __resetMockAuthState } from "../src/storybook-mocks/clerk";
 
 const lexend = Lexend({
   subsets: ["latin"],
@@ -107,6 +110,14 @@ export const decorators = [
   }),
   globalDecorator,
 ];
+
+/**
+ * Runs before every story (before any story-level beforeEach). Resets the
+ * Clerk mock and applies `parameters.auth`, e.g. `parameters: { auth: { isSignedIn: false } }`.
+ */
+export const beforeEach = ({ parameters }: { parameters: Parameters }) => {
+  __resetMockAuthState(parameters.auth);
+};
 
 export const globalTypes = {};
 export const tags = ["autodocs", "autodocs", "autodocs"];
