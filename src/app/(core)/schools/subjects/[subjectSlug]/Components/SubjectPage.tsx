@@ -3,6 +3,7 @@ import { OakBox, OakFlex } from "@oaknational/oak-components";
 import { Fragment } from "react";
 
 import ExploreTheSubjectCurriculum from "@/components/SubjectPage/ExploreTheSubjectCurriculum";
+import CaseStudies from "@/components/SubjectPage/CaseStudies";
 import { CurriculumPhaseOptions } from "@/node-lib/curriculum-api-2023/queries/curriculumPhaseOptions/curriculumPhaseOptions.query";
 import {
   SubjectPageBlockType,
@@ -50,7 +51,7 @@ const pageComponents: {
   SubjectPageHeader: DefaultComponent,
   SubjectPageIntroducingOurSubjectCurriculum: DefaultComponent,
   SubjectPageExploreTheSubjectCurriculum: ExploreTheSubjectCurriculum,
-  SubjectPageCaseStudies: DefaultComponent,
+  SubjectPageCaseStudies: CaseStudies,
   SubjectPageFeaturedBlogs: DefaultComponent,
 };
 
