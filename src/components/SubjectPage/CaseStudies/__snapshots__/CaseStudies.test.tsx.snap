@@ -1,0 +1,143 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`CaseStudies renders case studies correctly 1`] = `
+<body>
+  <div>
+    <div
+      class="sc-bdvwhi iCLAYs"
+    >
+      <div
+        class="sc-bdvwhi iatEdD"
+      >
+        <div
+          class="sc-bdvwhi sc-cTAoCz hPWTKU gLmhut"
+        >
+          <div
+            class="sc-bdvwhi sc-jRQBiJ sc-jObTYW hPWTKU fmPzBU llFNmi"
+          >
+            <h2
+              class="sc-hGPAwl CXzSc"
+            >
+              See how other schools have implemented Oak's 
+              maths
+               curriculum
+            </h2>
+          </div>
+          <ul
+            class="sc-bdvwhi sc-jRQBiJ sc-jObTYW bKxefW fmPzBU jAQuDT"
+          >
+            <li
+              class="sc-bdvwhi sc-iUKrAm gJwBUw cLnstv"
+            >
+              <a
+                class="sc-bdvwhi sc-jRQBiJ sc-dVNjkB fTGdcc fmPzBU icQzOG"
+                href="/about-us/case-studies/how-preston-park-primary-school-is-building-teacher-confidence-in-design-and-technology-with-oak"
+              >
+                <div
+                  class="sc-bdvwhi hPWTKU"
+                >
+                  <span
+                    class="sc-bdvwhi LoEut sc-xiKmI GtioE"
+                  >
+                    <img
+                      alt=""
+                      class="sc-gsDMPd ctfyuj"
+                      data-nimg="fill"
+                      decoding="async"
+                      loading="lazy"
+                      sizes="100vw"
+                      src="http://localhost/_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Fproduction%2Fcc25a34dd3fb5f57b5aa2a5d204710721d94ab70-2999x2000.jpg&w=3840&q=75"
+                      srcset="/_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Fproduction%2Fcc25a34dd3fb5f57b5aa2a5d204710721d94ab70-2999x2000.jpg&w=640&q=75 640w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Fproduction%2Fcc25a34dd3fb5f57b5aa2a5d204710721d94ab70-2999x2000.jpg&w=750&q=75 750w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Fproduction%2Fcc25a34dd3fb5f57b5aa2a5d204710721d94ab70-2999x2000.jpg&w=828&q=75 828w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Fproduction%2Fcc25a34dd3fb5f57b5aa2a5d204710721d94ab70-2999x2000.jpg&w=1080&q=75 1080w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Fproduction%2Fcc25a34dd3fb5f57b5aa2a5d204710721d94ab70-2999x2000.jpg&w=1200&q=75 1200w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Fproduction%2Fcc25a34dd3fb5f57b5aa2a5d204710721d94ab70-2999x2000.jpg&w=1920&q=75 1920w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Fproduction%2Fcc25a34dd3fb5f57b5aa2a5d204710721d94ab70-2999x2000.jpg&w=2048&q=75 2048w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Fproduction%2Fcc25a34dd3fb5f57b5aa2a5d204710721d94ab70-2999x2000.jpg&w=3840&q=75 3840w"
+                      style="position: absolute; height: 100%; width: 100%; left: 0px; top: 0px; right: 0px; bottom: 0px; color: transparent;"
+                    />
+                  </span>
+                </div>
+                <div
+                  class="sc-bdvwhi sc-jRQBiJ sc-kYHdiH hPWTKU frNXTM"
+                >
+                  <div
+                    class="sc-bdvwhi sc-jRQBiJ hPWTKU gCDeec"
+                  >
+                    <div
+                      class="sc-hGPAwl rcDEW"
+                    >
+                      How Preston Park Primary School is building teacher confidence in design and technology with Oak
+                    </div>
+                  </div>
+                  <div
+                    class="sc-bdvwhi sc-jRQBiJ hPWTKU efUxCg"
+                  >
+                    <div
+                      class="sc-bdvwhi sc-jRQBiJ qIlM gndHqq"
+                    >
+                      <div
+                        class="sc-bdvwhi hPWTKU"
+                      >
+                        Primary
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </a>
+            </li>
+            <li
+              class="sc-bdvwhi sc-iUKrAm gJwBUw cLnstv"
+            >
+              <a
+                class="sc-bdvwhi sc-jRQBiJ sc-dVNjkB fTGdcc fmPzBU icQzOG"
+                href="/about-us/case-studies/how-oak-s-maths-curriculum-is-helping-to-reduce-teachers-planning-time-by-a-couple-of-hours-a-week"
+              >
+                <div
+                  class="sc-bdvwhi hPWTKU"
+                >
+                  <span
+                    class="sc-bdvwhi LoEut sc-xiKmI GtioE"
+                  >
+                    <img
+                      alt=""
+                      class="sc-gsDMPd ctfyuj"
+                      data-nimg="fill"
+                      decoding="async"
+                      loading="lazy"
+                      sizes="100vw"
+                      src="http://localhost/_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Fproduction%2F133d92d4f0c9d16e8cbd502e5a187ad25a61519d-3255x2253.png&w=3840&q=75"
+                      srcset="/_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Fproduction%2F133d92d4f0c9d16e8cbd502e5a187ad25a61519d-3255x2253.png&w=640&q=75 640w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Fproduction%2F133d92d4f0c9d16e8cbd502e5a187ad25a61519d-3255x2253.png&w=750&q=75 750w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Fproduction%2F133d92d4f0c9d16e8cbd502e5a187ad25a61519d-3255x2253.png&w=828&q=75 828w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Fproduction%2F133d92d4f0c9d16e8cbd502e5a187ad25a61519d-3255x2253.png&w=1080&q=75 1080w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Fproduction%2F133d92d4f0c9d16e8cbd502e5a187ad25a61519d-3255x2253.png&w=1200&q=75 1200w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Fproduction%2F133d92d4f0c9d16e8cbd502e5a187ad25a61519d-3255x2253.png&w=1920&q=75 1920w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Fproduction%2F133d92d4f0c9d16e8cbd502e5a187ad25a61519d-3255x2253.png&w=2048&q=75 2048w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_SANITY_ASSET_CDN_HOST%2Fimages%2Fcuvjke51%2Fproduction%2F133d92d4f0c9d16e8cbd502e5a187ad25a61519d-3255x2253.png&w=3840&q=75 3840w"
+                      style="position: absolute; height: 100%; width: 100%; left: 0px; top: 0px; right: 0px; bottom: 0px; color: transparent;"
+                    />
+                  </span>
+                </div>
+                <div
+                  class="sc-bdvwhi sc-jRQBiJ sc-kYHdiH hPWTKU frNXTM"
+                >
+                  <div
+                    class="sc-bdvwhi sc-jRQBiJ hPWTKU gCDeec"
+                  >
+                    <div
+                      class="sc-hGPAwl rcDEW"
+                    >
+                      How Oak's maths curriculum is helping to reduce teachers' planning time by a couple of hours a week
+                    </div>
+                  </div>
+                  <div
+                    class="sc-bdvwhi sc-jRQBiJ hPWTKU efUxCg"
+                  >
+                    <div
+                      class="sc-bdvwhi sc-jRQBiJ qIlM gndHqq"
+                    >
+                      <div
+                        class="sc-bdvwhi hPWTKU"
+                      >
+                        Primary
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+`;
