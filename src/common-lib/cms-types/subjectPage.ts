@@ -2,6 +2,7 @@ import z from "zod";
 
 import { seoSchema, videoSchema, imageSchema } from "./base";
 import { portableTextSchema } from "./portableText";
+import { caseStudyCardSchema } from "./caseStudy";
 
 export const subjectPageBlockTypeSchema = z.enum([
   "SubjectPageHeader",
@@ -46,6 +47,7 @@ export const subjectPageExploreTheSubjectCurriculumSchema = z.object({
 export const SubjectPageCaseStudiesSchema = z.object({
   _key: z.string(),
   __typename: z.literal(subjectPageBlockTypeSchema.enum.SubjectPageCaseStudies),
+  caseStudies: z.array(caseStudyCardSchema),
 });
 
 export const SubjectPageFeaturedBlogsSchema = z.object({
