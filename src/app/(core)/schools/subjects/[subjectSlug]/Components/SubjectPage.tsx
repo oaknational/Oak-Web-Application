@@ -4,6 +4,7 @@ import { Fragment } from "react";
 
 import ExploreTheSubjectCurriculum from "@/components/SubjectPage/ExploreTheSubjectCurriculum";
 import { BlogsPreview } from "@/components/GenericPagesComponents/BlogsPreview";
+import { serializeDate } from "@/utils/serializeDate";
 import { CurriculumPhaseOptions } from "@/node-lib/curriculum-api-2023/queries/curriculumPhaseOptions/curriculumPhaseOptions.query";
 import {
   SubjectPageBlockType,
@@ -57,7 +58,7 @@ const pageComponents: {
       <BlogsPreview
         title="Blogs"
         label="All blogs"
-        blogs={block.blogPosts ?? []}
+        blogs={(block.blogPosts ?? []).map(serializeDate)}
         // to do - not sure what the slug should be or who agrees this/where it's used?
         blogPostCategorySlug="research-and-insights"
         backgroundColor="bg-decorative3-very-subdued"

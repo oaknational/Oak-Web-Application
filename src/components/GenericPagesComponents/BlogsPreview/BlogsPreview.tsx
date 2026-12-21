@@ -6,6 +6,7 @@ import {
   OakHeading,
   OakLink,
 } from "@oaknational/oak-components";
+import type { ComponentProps } from "react";
 
 import { NewGutterMaxWidth } from "../NewGutterMaxWidth";
 
@@ -24,6 +25,13 @@ export type BlogsPreviewProps = {
   layout?: "horizontal" | "vertical";
 };
 
+type LayoutConfig = {
+  colSpan: ComponentProps<typeof OakGridArea>["$colSpan"];
+  colStart: ComponentProps<typeof OakGridArea>["$colStart"];
+  flexDirection: ComponentProps<typeof OakFlex>["$flexDirection"];
+  cardOrientation: ComponentProps<typeof OakCard>["cardOrientation"];
+};
+
 const layoutConfig = {
   vertical: {
     colSpan: [12, 10, 8],
@@ -37,7 +45,7 @@ const layoutConfig = {
     flexDirection: ["column", "row", "row"],
     cardOrientation: "column",
   },
-};
+} satisfies Record<NonNullable<BlogsPreviewProps["layout"]>, LayoutConfig>;
 
 export function BlogsPreview({
   title,
