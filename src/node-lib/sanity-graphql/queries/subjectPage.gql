@@ -33,17 +33,7 @@ query subjectPage($isDraftFilter: Sanity_DocumentFilter) {
       ... on SubjectPageCaseStudies {
         _key
         caseStudies {
-          video {
-            ...Video
-          }
-          slug {
-            current
-          }
-          image {
-            ...ImageWithAltText
-          }
-          title
-          tag
+          ...CaseStudyCard
         }
       }
       ... on SubjectPageFeaturedBlogs {
