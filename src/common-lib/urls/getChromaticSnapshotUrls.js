@@ -59,10 +59,6 @@ function getChromaticSnapshotUrls() {
 
     // Programme pages
     {
-      url: "/teachers/programmes/history-primary/units",
-      name: "Programme primary history",
-    }, // primary
-    {
       url: "/teachers/programmes/physical-education-primary/units",
       name: "Programme primary PE",
     }, // with all years

@@ -12,16 +12,13 @@ import { resolveOakHref } from "@/common-lib/urls";
 import curriculumUnitsTabFixture from "@/node-lib/curriculum-api-2023/fixtures/curriculumUnits.fixture";
 import { formatCurriculumUnitsData } from "@/pages-helpers/curriculum/docx/tab-helpers";
 import {
-  curriculumOverviewCMSFixture,
-  curriculumOverviewMVFixture,
-} from "@/node-lib/curriculum-api-2023/fixtures/curriculumOverview.fixture";
-import {
   CurriculumSelectionSlugs,
   CurriculumSelectionTitles,
 } from "@/utils/curriculum/slugs";
 import { BrowseFiltersProvider } from "@/context/BrowseFilters";
 import { getDefaultBrowseFilter } from "@/context/BrowseFilters/utils/getDefaultBrowseFilter";
 import { BrowseFilters } from "@/context/BrowseFilters/types";
+import { chemistryKS4AQAProps as defaultProps } from "src/fixtures/teachers/programme/programme";
 
 const curriculumResourcesAccessed = jest.fn();
 
@@ -31,6 +28,7 @@ jest.mock("@/context/Analytics/useAnalytics", () => ({
     track: {
       curriculumResourcesAccessed: (...args: []) =>
         curriculumResourcesAccessed(...args),
+      curriculumResourcesDownloadRefined: jest.fn(),
     },
   }),
 }));
@@ -66,7 +64,7 @@ const usePathnameMock = jest.fn(() => {
   );
 });
 const useSearchParamsMock = jest.fn().mockReturnValue({ get: () => null });
-const useRouterMock = jest.fn();
+const useRouterMock = { prefetch: jest.fn(), replace: jest.fn() };
 const mockUseFetchResult = { data: [], error: null, isLoading: false };
 
 jest.mock("next/navigation", () => {
@@ -111,44 +109,6 @@ beforeEach(() => {
 afterEach(() => {
   pushSpy.mockRestore();
 });
-
-const defaultProps = {
-  curriculumSelectionSlugs: {
-    phaseSlug: "secondary",
-    subjectSlug: "science",
-    ks4OptionSlug: "aqa",
-  } as CurriculumSelectionSlugs,
-  curriculumSelectionTitles: {
-    subjectTitle: "Science",
-    phaseTitle: "Secondary",
-    examboardTitle: "AQA",
-  } as CurriculumSelectionTitles,
-  subjectPhaseSlug,
-  ks4Options: [],
-  ks4OptionFilterDimensions: {},
-  curriculumUnitsFormattedData: formatCurriculumUnitsData(
-    curriculumUnitsTabFixture(),
-  ),
-  curriculumDownloadsTabData: {
-    tiers: [],
-    child_subjects: [],
-  },
-  mvRefreshTime: 0,
-  nonCurriculum: curriculumOverviewMVFixture().nonCurriculum,
-  curriculumCMSInfo: curriculumOverviewCMSFixture(),
-  subjectPhaseSanityData: null,
-  tabSlug: "units" as const,
-  trackingData: {
-    phaseSlug: "secondary",
-    subjectSlug: "maths",
-    ks4OptionSlug: "aqa",
-    subjectTitle: "Science",
-    ks4OptionTitle: "AQA",
-  },
-  implementationGuides: {},
-  fileSizes: [],
-  activeFlags: [],
-};
 
 const lightweightUnitsProps = {
   ...defaultProps,
@@ -212,7 +172,7 @@ describe("ProgrammeView", () => {
     const heading = screen.getByRole("heading", { name: "Aims and purpose" });
     expect(heading).toBeInTheDocument();
   });
-  it("renders the correct tab content for download", () => {
+  it("renders the correct tab content for download", async () => {
     setMockedPathname(
       resolveOakHref({
         page: "teacher-programme",
@@ -221,6 +181,7 @@ describe("ProgrammeView", () => {
       }),
     );
     renderProgrammeView({ tabSlug: "download" });
+    await userEvent.click(screen.getByRole("button", { name: "Next step" }));
     const content = screen.getByText("Downloads");
     expect(content).toBeInTheDocument();
   });
