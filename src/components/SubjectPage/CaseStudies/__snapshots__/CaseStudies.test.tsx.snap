@@ -18,7 +18,8 @@ exports[`CaseStudies renders case studies correctly 1`] = `
             <h2
               class="sc-hGPAwl CXzSc"
             >
-              See how other schools have implemented Oak's 
+              See how other schools have implemented Oak's
+               
               maths
                curriculum
             </h2>
