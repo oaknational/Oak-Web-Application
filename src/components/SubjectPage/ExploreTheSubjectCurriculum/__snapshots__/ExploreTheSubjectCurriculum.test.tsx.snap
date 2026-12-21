@@ -1,0 +1,215 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`ExploreTheSubjectCurriculum renders correctly for both phases 1`] = `
+<body>
+  <div>
+    <div
+      class="sc-bdvwhi iatEdD"
+    >
+      <div
+        class="sc-bdvwhi sc-cTAoCz hPWTKU gLmhut"
+      >
+        <div
+          class="sc-bdvwhi sc-jRQBiJ sc-jObTYW QzlgI heSanc hxtfXp"
+        >
+          <div
+            class="sc-bdvwhi sc-jRQBiJ cGXRKv qEoNl"
+          >
+            <h2
+              class="sc-hGPAwl ppSSh"
+            >
+              Explore the 
+              maths
+               curriculum
+            </h2>
+            <p
+              class="sc-fKVoIy gRmakQ"
+            >
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi eu ipsum a nibh dapibus viverra in non mi. Aliquam erat volutpat. Proin nec arcu vestibulum, maximus sem id, congue est. 
+            </p>
+          </div>
+          <div
+            class="sc-bdvwhi sc-cTAoCz hPWTKU dpsQTO"
+          >
+            <div
+              class="sc-bdvwhi sc-jRQBiJ sc-jObTYW dNXtYh gWwcpR iZqvhb"
+            >
+              <span
+                class="sc-bdvwhi cLwKvf"
+              >
+                <img
+                  alt=""
+                  class="sc-gsDMPd ctfyuj"
+                  data-nimg="fill"
+                  decoding="async"
+                  loading="lazy"
+                  sizes="100vw"
+                  src="http://localhost/_next/image?url=https%3A%2F%2FNEXT_PUBLIC_OAK_ASSETS_HOST%2FNEXT_PUBLIC_OAK_ASSETS_PATH%2Fsvg-illustrations%2Fks1.png&w=3840&q=75"
+                  srcset="/_next/image?url=https%3A%2F%2FNEXT_PUBLIC_OAK_ASSETS_HOST%2FNEXT_PUBLIC_OAK_ASSETS_PATH%2Fsvg-illustrations%2Fks1.png&w=640&q=75 640w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_OAK_ASSETS_HOST%2FNEXT_PUBLIC_OAK_ASSETS_PATH%2Fsvg-illustrations%2Fks1.png&w=750&q=75 750w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_OAK_ASSETS_HOST%2FNEXT_PUBLIC_OAK_ASSETS_PATH%2Fsvg-illustrations%2Fks1.png&w=828&q=75 828w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_OAK_ASSETS_HOST%2FNEXT_PUBLIC_OAK_ASSETS_PATH%2Fsvg-illustrations%2Fks1.png&w=1080&q=75 1080w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_OAK_ASSETS_HOST%2FNEXT_PUBLIC_OAK_ASSETS_PATH%2Fsvg-illustrations%2Fks1.png&w=1200&q=75 1200w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_OAK_ASSETS_HOST%2FNEXT_PUBLIC_OAK_ASSETS_PATH%2Fsvg-illustrations%2Fks1.png&w=1920&q=75 1920w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_OAK_ASSETS_HOST%2FNEXT_PUBLIC_OAK_ASSETS_PATH%2Fsvg-illustrations%2Fks1.png&w=2048&q=75 2048w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_OAK_ASSETS_HOST%2FNEXT_PUBLIC_OAK_ASSETS_PATH%2Fsvg-illustrations%2Fks1.png&w=3840&q=75 3840w"
+                  style="position: absolute; height: 100%; width: 100%; left: 0px; top: 0px; right: 0px; bottom: 0px; color: transparent;"
+                />
+              </span>
+              <h3
+                class="sc-hGPAwl kKizZj"
+              >
+                Primary
+              </h3>
+              <p
+                class="sc-fKVoIy gRmakQ"
+              >
+                Mauris consequat faucibus risus at ultrices. Aenean tristique mattis lacus, quis aliquam elit tempor non. Praesent tempus pharetra condimentum. Donec varius suscipit sollicitudin. Fusce congue in lorem a hendrerit. Mauris congue suscipit ultrices.
+              </p>
+              <ul>
+                <li
+                  class="sc-dlVwtM iVcydY"
+                >
+                  Donec at magna consectetur, ultricies diam ac, fringilla purus.
+                </li>
+                <li
+                  class="sc-dlVwtM iVcydY"
+                >
+                  Ut felis erat, tincidunt ut nisl vel, sodales fermentum urna. Morbi non nisl sit amet libero sagittis pretium quis id purus.
+                </li>
+                <li
+                  class="sc-dlVwtM iVcydY"
+                >
+                  Suspendisse venenatis, arcu vitae porta ultricies, mauris odio hendrerit lorem, non fringilla nunc quam facilisis ligula.
+                </li>
+              </ul>
+            </div>
+            <div
+              class="sc-bdvwhi sc-jRQBiJ sc-jObTYW dNXtYh gWwcpR iZqvhb"
+            >
+              <span
+                class="sc-bdvwhi cLwKvf"
+              >
+                <img
+                  alt=""
+                  class="sc-gsDMPd ctfyuj"
+                  data-nimg="fill"
+                  decoding="async"
+                  loading="lazy"
+                  src="https://next_public_oak_assets_host/NEXT_PUBLIC_OAK_ASSETS_PATH/icons/teacher-whiteboard-illustration_qumdkt.svg"
+                  style="position: absolute; height: 100%; width: 100%; left: 0px; top: 0px; right: 0px; bottom: 0px; color: transparent;"
+                />
+              </span>
+              <h3
+                class="sc-hGPAwl kKizZj"
+              >
+                Secondary
+              </h3>
+              <p
+                class="sc-fKVoIy gRmakQ"
+              >
+                Aliquam sed molestie eros. Ut eu accumsan augue. Curabitur maximus lacinia nisl ac molestie.
+              </p>
+              <ul>
+                <li
+                  class="sc-dlVwtM iVcydY"
+                >
+                  Suspendisse pellentesque diam non tempor pellentesque. Nam sit amet nibh libero. Vestibulum quam neque, cursus sit amet nibh in, semper sodales mi. Sed pellentesque placerat massa et volutpat. Morbi imperdiet vehicula varius. Sed imperdiet urna dui, efficitur convallis dolor dapibus non. Nullam in ullamcorper velit.
+                </li>
+                <li
+                  class="sc-dlVwtM iVcydY"
+                >
+                  Donec sagittis porta purus, maximus ullamcorper ante pulvinar et. Integer nunc est, tristique a finibus vel, lacinia id magna.
+                </li>
+                <li
+                  class="sc-dlVwtM iVcydY"
+                >
+                  Donec posuere lacus mi, eget accumsan mi consectetur blandit.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+`;
+
+exports[`ExploreTheSubjectCurriculum renders correctly for only one phase 1`] = `
+<body>
+  <div>
+    <div
+      class="sc-bdvwhi iatEdD"
+    >
+      <div
+        class="sc-bdvwhi sc-cTAoCz hPWTKU gLmhut"
+      >
+        <div
+          class="sc-bdvwhi sc-jRQBiJ sc-jObTYW QzlgI heSanc hxtfXp"
+        >
+          <div
+            class="sc-bdvwhi sc-jRQBiJ cGXRKv qEoNl"
+          >
+            <h2
+              class="sc-hGPAwl ppSSh"
+            >
+              Explore the 
+              maths
+               curriculum
+            </h2>
+            <p
+              class="sc-fKVoIy gRmakQ"
+            >
+              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi eu ipsum a nibh dapibus viverra in non mi. Aliquam erat volutpat. Proin nec arcu vestibulum, maximus sem id, congue est. 
+            </p>
+          </div>
+          <div
+            class="sc-bdvwhi sc-cTAoCz hPWTKU dpsQTO"
+          >
+            <div
+              class="sc-bdvwhi sc-jRQBiJ sc-jObTYW dNXtYh gWwcpR iZqvhb"
+            >
+              <span
+                class="sc-bdvwhi cLwKvf"
+              >
+                <img
+                  alt=""
+                  class="sc-gsDMPd ctfyuj"
+                  data-nimg="fill"
+                  decoding="async"
+                  loading="lazy"
+                  sizes="100vw"
+                  src="http://localhost/_next/image?url=https%3A%2F%2FNEXT_PUBLIC_OAK_ASSETS_HOST%2FNEXT_PUBLIC_OAK_ASSETS_PATH%2Fsvg-illustrations%2Fks1.png&w=3840&q=75"
+                  srcset="/_next/image?url=https%3A%2F%2FNEXT_PUBLIC_OAK_ASSETS_HOST%2FNEXT_PUBLIC_OAK_ASSETS_PATH%2Fsvg-illustrations%2Fks1.png&w=640&q=75 640w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_OAK_ASSETS_HOST%2FNEXT_PUBLIC_OAK_ASSETS_PATH%2Fsvg-illustrations%2Fks1.png&w=750&q=75 750w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_OAK_ASSETS_HOST%2FNEXT_PUBLIC_OAK_ASSETS_PATH%2Fsvg-illustrations%2Fks1.png&w=828&q=75 828w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_OAK_ASSETS_HOST%2FNEXT_PUBLIC_OAK_ASSETS_PATH%2Fsvg-illustrations%2Fks1.png&w=1080&q=75 1080w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_OAK_ASSETS_HOST%2FNEXT_PUBLIC_OAK_ASSETS_PATH%2Fsvg-illustrations%2Fks1.png&w=1200&q=75 1200w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_OAK_ASSETS_HOST%2FNEXT_PUBLIC_OAK_ASSETS_PATH%2Fsvg-illustrations%2Fks1.png&w=1920&q=75 1920w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_OAK_ASSETS_HOST%2FNEXT_PUBLIC_OAK_ASSETS_PATH%2Fsvg-illustrations%2Fks1.png&w=2048&q=75 2048w, /_next/image?url=https%3A%2F%2FNEXT_PUBLIC_OAK_ASSETS_HOST%2FNEXT_PUBLIC_OAK_ASSETS_PATH%2Fsvg-illustrations%2Fks1.png&w=3840&q=75 3840w"
+                  style="position: absolute; height: 100%; width: 100%; left: 0px; top: 0px; right: 0px; bottom: 0px; color: transparent;"
+                />
+              </span>
+              <h3
+                class="sc-hGPAwl kKizZj"
+              >
+                Primary
+              </h3>
+              <p
+                class="sc-fKVoIy gRmakQ"
+              >
+                Mauris consequat faucibus risus at ultrices. Aenean tristique mattis lacus, quis aliquam elit tempor non. Praesent tempus pharetra condimentum. Donec varius suscipit sollicitudin. Fusce congue in lorem a hendrerit. Mauris congue suscipit ultrices.
+              </p>
+              <ul>
+                <li
+                  class="sc-dlVwtM iVcydY"
+                >
+                  Donec at magna consectetur, ultricies diam ac, fringilla purus.
+                </li>
+                <li
+                  class="sc-dlVwtM iVcydY"
+                >
+                  Ut felis erat, tincidunt ut nisl vel, sodales fermentum urna. Morbi non nisl sit amet libero sagittis pretium quis id purus.
+                </li>
+                <li
+                  class="sc-dlVwtM iVcydY"
+                >
+                  Suspendisse venenatis, arcu vitae porta ultricies, mauris odio hendrerit lorem, non fringilla nunc quam facilisis ligula.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+`;
