@@ -82,11 +82,13 @@ export function BlogsPreview({
             </OakLink>
           </OakFlex>
           <OakFlex
+            as="ul"
             $flexDirection={layoutConfig[layout].flexDirection}
             $gap="spacing-16"
           >
             {blogs.map((blog) => (
               <OakFlex
+                as="li"
                 key={blog.slug}
                 $flexDirection="column"
                 $flexGrow="1"
