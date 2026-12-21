@@ -8181,7 +8181,7 @@ export type SubjectPageQueryVariables = Exact<{
 }>;
 
 
-export type SubjectPageQuery = { __typename?: 'RootQuery', allSubjectPage: Array<{ __typename?: 'SubjectPage', subjectSlug?: string | null, id?: string | null, blocks?: Array<{ __typename: 'SubjectPageCaseStudies', _key?: string | null } | { __typename: 'SubjectPageExploreTheSubjectCurriculum', _key?: string | null, bodyRaw?: any | null, enablePrimaryBody?: boolean | null, primaryBodyRaw?: any | null, enableSecondaryBody?: boolean | null, secondaryBodyRaw?: any | null } | { __typename: 'SubjectPageFeaturedBlogs', _key?: string | null } | { __typename: 'SubjectPageHeader', _key?: string | null, bodyRaw?: any | null, videoDescription?: string | null, video?: { __typename?: 'Video', title?: string | null, transcript?: any | null, video?: { __typename?: 'MuxVideo', asset?: { __typename?: 'MuxVideoAsset', assetId?: string | null, thumbTime?: number | null, playbackId?: string | null } | null } | null } | null } | { __typename: 'SubjectPageIntroducingOurSubjectCurriculum', _key?: string | null, bodyRaw?: any | null, image?: { __typename?: 'ImageWithAltText', altText?: string | null, isPresentational?: boolean | null, asset?: { __typename?: 'SanityImageAsset', _id?: string | null, url?: string | null } | null, hotspot?: { __typename?: 'SanityImageHotspot', x?: number | null, y?: number | null, width?: number | null, height?: number | null } | null } | null, logo?: { __typename?: 'ImageWithAltText', altText?: string | null, isPresentational?: boolean | null, asset?: { __typename?: 'SanityImageAsset', _id?: string | null, url?: string | null } | null, hotspot?: { __typename?: 'SanityImageHotspot', x?: number | null, y?: number | null, width?: number | null, height?: number | null } | null } | null } | null> | null, seo?: { __typename?: 'Seo', title?: string | null, description?: string | null, canonicalURL?: string | null } | null }> };
+export type SubjectPageQuery = { __typename?: 'RootQuery', allSubjectPage: Array<{ __typename?: 'SubjectPage', subjectSlug?: string | null, id?: string | null, blocks?: Array<{ __typename: 'SubjectPageCaseStudies', _key?: string | null, caseStudies?: Array<{ __typename?: 'CaseStudy', title?: string | null, tag?: string | null, slug?: { __typename?: 'Slug', current?: string | null } | null, video?: { __typename?: 'Video', title?: string | null, transcript?: any | null, video?: { __typename?: 'MuxVideo', asset?: { __typename?: 'MuxVideoAsset', assetId?: string | null, thumbTime?: number | null, playbackId?: string | null } | null } | null } | null, image?: { __typename?: 'ImageWithAltText', altText?: string | null, isPresentational?: boolean | null, asset?: { __typename?: 'SanityImageAsset', _id?: string | null, url?: string | null } | null, hotspot?: { __typename?: 'SanityImageHotspot', x?: number | null, y?: number | null, width?: number | null, height?: number | null } | null } | null } | null> | null } | { __typename: 'SubjectPageExploreTheSubjectCurriculum', _key?: string | null, bodyRaw?: any | null, enablePrimaryBody?: boolean | null, primaryBodyRaw?: any | null, enableSecondaryBody?: boolean | null, secondaryBodyRaw?: any | null } | { __typename: 'SubjectPageFeaturedBlogs', _key?: string | null } | { __typename: 'SubjectPageHeader', _key?: string | null, bodyRaw?: any | null, videoDescription?: string | null, video?: { __typename?: 'Video', title?: string | null, transcript?: any | null, video?: { __typename?: 'MuxVideo', asset?: { __typename?: 'MuxVideoAsset', assetId?: string | null, thumbTime?: number | null, playbackId?: string | null } | null } | null } | null } | { __typename: 'SubjectPageIntroducingOurSubjectCurriculum', _key?: string | null, bodyRaw?: any | null, image?: { __typename?: 'ImageWithAltText', altText?: string | null, isPresentational?: boolean | null, asset?: { __typename?: 'SanityImageAsset', _id?: string | null, url?: string | null } | null, hotspot?: { __typename?: 'SanityImageHotspot', x?: number | null, y?: number | null, width?: number | null, height?: number | null } | null } | null, logo?: { __typename?: 'ImageWithAltText', altText?: string | null, isPresentational?: boolean | null, asset?: { __typename?: 'SanityImageAsset', _id?: string | null, url?: string | null } | null, hotspot?: { __typename?: 'SanityImageHotspot', x?: number | null, y?: number | null, width?: number | null, height?: number | null } | null } | null } | null> | null, seo?: { __typename?: 'Seo', title?: string | null, description?: string | null, canonicalURL?: string | null } | null }> };
 
 export type TeamMemberFragment = { __typename?: 'TeamMember', name?: string | null, role?: string | null, id?: string | null, bioPortableText?: any | null, slug?: { __typename?: 'Slug', current?: string | null } | null, image?: { __typename?: 'Image', hotspot?: { __typename?: 'SanityImageHotspot', height?: number | null, width?: number | null, x?: number | null, y?: number | null } | null, asset?: { __typename?: 'SanityImageAsset', _id?: string | null, url?: string | null } | null } | null, socials?: { __typename?: 'TeamMemberSocials', twitterUsername?: string | null, linkedinUrl?: string | null } | null };
 
@@ -9608,6 +9608,19 @@ export const SubjectPageDocument = gql`
       }
       ... on SubjectPageCaseStudies {
         _key
+        caseStudies {
+          title
+          slug {
+            current
+          }
+          tag
+          video {
+            ...Video
+          }
+          image {
+            ...ImageWithAltText
+          }
+        }
       }
       ... on SubjectPageFeaturedBlogs {
         _key
