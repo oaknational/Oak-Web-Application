@@ -6,8 +6,7 @@ import { z } from "zod";
  * Stores the most recent unit or lesson page a signed-in teacher viewed in
  * this browser, so we can surface a "jump back in" prompt elsewhere.
  *
- * - Only written for signed-in users who have consented to statistics cookies
- *   (see useCanStoreLastVisited).
+ * - Only written for signed-in users (see useLastVisitedUserId).
  * - The record is tagged with the Clerk user id so a different teacher signing
  *   in on a shared school computer never sees someone else's history.
  * - Records expire after LAST_VISITED_TTL_MS.
@@ -37,7 +36,7 @@ const lastVisitedItemSchema = z.discriminatedUnion("type", [
   }),
 ]);
 
-const lastVisitedRecordSchema = z.object({
+export const lastVisitedRecordSchema = z.object({
   userId: z.string(),
   viewedAt: z.number(),
   item: lastVisitedItemSchema,
@@ -46,7 +45,7 @@ const lastVisitedRecordSchema = z.object({
 export type LastVisitedItem = z.infer<typeof lastVisitedItemSchema>;
 export type LastVisitedRecord = z.infer<typeof lastVisitedRecordSchema>;
 
-const getStorage = (): Storage | null => {
+export const getStorage = (): Storage | null => {
   try {
     return typeof window === "undefined" ? null : window.localStorage;
   } catch {
@@ -73,11 +72,24 @@ export function writeLastVisited(
 }
 
 /**
- * Returns the stored record if it belongs to `userId` and hasn't expired.
+ * Parses and validates a stored record, returning null if it's invalid or
+ * older than LAST_VISITED_TTL_MS. Doesn't check which user it belongs to.
+ */
+export function parseLastVisitedRecord(
+  value: unknown,
+  now: number = Date.now(),
+): LastVisitedRecord | null {
+  const result = lastVisitedRecordSchema.safeParse(value);
+  if (!result.success) return null;
+  if (now - result.data.viewedAt > LAST_VISITED_TTL_MS) return null;
+  return result.data;
+}
+
+/**
+ * Returns the stored record whoever it belongs to, if valid and unexpired.
  * Invalid or expired records are removed.
  */
-export function readLastVisited(
-  userId: string,
+export function readAnyLastVisited(
   now: number = Date.now(),
 ): LastVisitedRecord | null {
   const raw = getStorage()?.getItem(LAST_VISITED_STORAGE_KEY);
@@ -91,21 +103,20 @@ export function readLastVisited(
     return null;
   }
 
-  const result = lastVisitedRecordSchema.safeParse(parsed);
-  if (!result.success) {
-    clearLastVisited();
-    return null;
-  }
-
-  const record = result.data;
-  if (now - record.viewedAt > LAST_VISITED_TTL_MS) {
-    clearLastVisited();
-    return null;
-  }
-
-  // Belongs to a different user on this browser: don't show, but don't clear
-  // either, so switching accounts back and forth isn't destructive.
-  if (record.userId !== userId) return null;
-
+  const record = parseLastVisitedRecord(parsed, now);
+  if (!record) clearLastVisited();
   return record;
+}
+
+/**
+ * Returns the stored record if it belongs to `userId` and hasn't expired.
+ * Another user's record is left in place, so switching accounts back and
+ * forth on a shared browser isn't destructive.
+ */
+export function readLastVisited(
+  userId: string,
+  now: number = Date.now(),
+): LastVisitedRecord | null {
+  const record = readAnyLastVisited(now);
+  return record?.userId === userId ? record : null;
 }

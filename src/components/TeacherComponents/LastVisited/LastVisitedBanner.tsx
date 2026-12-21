@@ -2,7 +2,11 @@
 import { useEffect, useState } from "react";
 import { OakBox, OakInlineBanner, OakLink } from "@oaknational/oak-components";
 
-import { LastVisitedRecord, readLastVisited } from "./lastVisitedStorage";
+import { LastVisitedRecord } from "./lastVisitedStorage";
+import {
+  clearSessionCandidate,
+  getSessionCandidate,
+} from "./lastVisitedSession";
 import { useLastVisitedUserId } from "./useLastVisitedUserId";
 
 import { resolveOakHref } from "@/common-lib/urls";
@@ -25,8 +29,9 @@ const getContext = (item: LastVisitedRecord["item"]) =>
   [item.subjectTitle, item.keyStageTitle].filter(Boolean).join(", ");
 
 /**
- * SPIKE: "Jump back in" prompt for signed-in, consented teachers, driven by
- * the record written by <RecordLastVisited />.
+ * SPIKE: "Jump back in" prompt for signed-in teachers. Shows where they got
+ * to in their PREVIOUS session (see lastVisitedSession), never a page from
+ * the current one.
  */
 export function LastVisitedBanner() {
   const userId = useLastVisitedUserId();
@@ -35,7 +40,7 @@ export function LastVisitedBanner() {
 
   // Read after mount so server and first client render match
   useEffect(() => {
-    setRecord(userId ? readLastVisited(userId) : null);
+    setRecord(userId ? getSessionCandidate(userId) : null);
   }, [userId]);
 
   if (!record || isDismissed) return null;
@@ -65,7 +70,11 @@ export function LastVisitedBanner() {
         titleTag="h2"
         message={message}
         canDismiss
-        onDismiss={() => setIsDismissed(true)}
+        onDismiss={() => {
+          // Don't show again this session, on this or any other page
+          clearSessionCandidate();
+          setIsDismissed(true);
+        }}
         closeButtonOverrideProps={{
           "aria-label": "Dismiss jump back in banner",
         }}

@@ -8,7 +8,4 @@ export const ServicePolicyMap = {
   BUGSNAG: "statistics",
   SENTRY: "statistics",
   HUBSPOT: "statistics",
-  // Not a 3rd party service: first-party local storage of the last unit/lesson
-  // a signed-in teacher viewed. Gated on statistics consent to be safe.
-  LAST_VISITED: "statistics",
 } as const;
