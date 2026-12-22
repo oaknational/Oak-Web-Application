@@ -2,6 +2,8 @@
 import { fileURLToPath } from "node:url";
 import path, { dirname } from "path";
 
+import webpack from "webpack";
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
@@ -56,6 +58,15 @@ export default {
         "../src/storybook-mocks/clerk.tsx",
       ),
     };
+
+    // Pages-router pages import these server-only modules
+    config.plugins = [
+      ...(config.plugins ?? []),
+      new webpack.NormalModuleReplacementPlugin(
+        /[\\/]src[\\/](node-lib[\\/](cms[\\/]index|cms[\\/]ab-testing|curriculum-api-2023[\\/]index|isr[\\/]index|getPageProps|posthog[\\/]getFeatureFlag)|utils[\\/]gCloudStorage)\.ts$/,
+        path.resolve(__dirname, "../src/storybook-mocks/server-only.ts"),
+      ),
+    ];
 
     config.module.rules = [
       ...config.module.rules.map((rule) => {

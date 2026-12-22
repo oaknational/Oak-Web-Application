@@ -21,6 +21,8 @@ import {
 } from "@oaknational/oak-components";
 import { Decorator, Parameters, ReactRenderer } from "@storybook/nextjs";
 
+import { createNavigation } from "@storybook/nextjs/navigation.mock";
+
 import { __resetMockAuthState } from "../src/storybook-mocks/clerk";
 
 const lexend = Lexend({
@@ -117,6 +119,12 @@ export const decorators = [
  */
 export const beforeEach = ({ parameters }: { parameters: Parameters }) => {
   __resetMockAuthState(parameters.auth);
+
+  // In pages-router stories Storybook only mocks `next/router`, but real Next.js also supports `next/navigation`
+  // and shared code relies on it.
+  if (parameters.nextjs?.appDirectory === false) {
+    createNavigation({});
+  }
 };
 
 export const globalTypes = {};
