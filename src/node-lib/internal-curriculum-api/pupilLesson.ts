@@ -13,19 +13,18 @@ const reportError = errorReporter("internal-curriculum-api::pupilLesson");
  * What the pupil lesson pages read through the internal curriculum SDK.
  *
  * The result is passed to the pages in the SDK's own shape, not mapped onto
- * curriculum-api-2023's `LessonContent`. Select only the columns a migrated
- * component reads, and add to this as more components move over. Column docs
- * are in the SDK's CATALOG.md.
+ * curriculum-api-2023's `LessonContent`. Ask for only the columns a migrated
+ * component reads, and add to this as more components move over. Only those
+ * columns are returned, so `columns: {}` means none of the lesson's own.
+ * Column docs are in the SDK's CATALOG.md.
  */
 export const pupilLessonSdkArgs = (lessonSlug: string) =>
   ({
     key: { slug: lessonSlug },
-    select: {
-      slug: true,
-    },
+    columns: {},
     include: {
       contentGuidances: {
-        select: {
+        columns: {
           position: true,
           contentGuidanceLabel: true,
           supervisionLevelsTitle: true,
@@ -39,18 +38,9 @@ export type PupilLessonSdkLesson = NonNullable<
   CurriculumGetResult<"lesson", ReturnType<typeof pupilLessonSdkArgs>>
 >;
 
-/**
- * The columns of one content guidance item that the pupil components read.
- * The SDK's rows also carry the `slug` they are joined on, which components
- * don't need.
- */
-export type PupilLessonSdkContentGuidance = Pick<
-  PupilLessonSdkLesson["contentGuidances"][number],
-  | "position"
-  | "contentGuidanceLabel"
-  | "supervisionLevelsTitle"
-  | "supervisionLevelsSupervisionLevelRating"
->;
+/** One content guidance item, with the columns the pupil components read. */
+export type PupilLessonSdkContentGuidance =
+  PupilLessonSdkLesson["contentGuidances"][number];
 
 /**
  * Fetches the pupil lesson through the internal curriculum SDK.
