@@ -58,7 +58,7 @@ const pageComponents: {
       <BlogsPreview
         title="Blogs"
         label="All blogs"
-        blogs={(block.blogPosts ?? []).map(serializeDate)}
+        blogs={(block.blogPosts ?? []).map((blog) => serializeDate(blog))}
         // to do - not sure what the slug should be or who agrees this/where it's used?
         blogPostCategorySlug="research-and-insights"
         backgroundColor="bg-decorative3-very-subdued"
