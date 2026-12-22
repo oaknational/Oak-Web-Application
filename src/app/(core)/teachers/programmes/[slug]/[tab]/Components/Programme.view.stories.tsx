@@ -1,18 +1,21 @@
 import { Meta, StoryObj } from "@storybook/nextjs";
 
-import { ProgrammeView } from "./ProgrammeView";
+import type { TabSlug } from "../tabSchema";
+
+import { ProgrammeView, type ProgrammePageProps } from "./ProgrammeView";
 
 import {
-  scienceAQAProps,
-  chemistryKS4AQAProps,
+  artPrimaryProps,
+  mathsSecondaryProps,
+  pePrimaryProps,
   historyPrimaryProps,
 } from "@/fixtures/teachers/programme/programme";
-import TeacherBrowseAnalyticsDecorator from "@/storybook-decorators/TeacherBrowseAnalyticsDecorator";
+import { getBrowseFilterState } from "@/context/BrowseFilters/utils/getBrowseFilterState";
 import BrowseFiltersDecorator from "@/storybook-decorators/BrowseFiltersDecorator";
 import ProgrammeNavigationDecorator from "@/storybook-decorators/ProgrammeNavigationDecorator";
 import {
-  fullPageDecorators,
-  fullPageParameters,
+  coreLayoutPageDecorators,
+  appRouterParameters,
   type FullPageParameters,
 } from "@/storybook-decorators/FullPageProviders";
 
@@ -20,13 +23,12 @@ const meta = {
   component: ProgrammeView,
   title: "Full Pages/Programme Page",
   decorators: [
-    ...fullPageDecorators,
+    ...coreLayoutPageDecorators,
     BrowseFiltersDecorator,
     ProgrammeNavigationDecorator,
-    TeacherBrowseAnalyticsDecorator,
   ],
   parameters: {
-    ...fullPageParameters,
+    ...appRouterParameters,
     nextjs: {
       appDirectory: true,
     },
@@ -38,53 +40,50 @@ export default meta;
 
 type Story = StoryObj<typeof ProgrammeView>;
 
-export const BiologySecondaryAQA: Story = {
-  args: scienceAQAProps,
-  parameters: {
-    browseFilters: {
-      filters: {
-        childSubjects: ["biology"],
-        subjectCategories: ["biology"],
-        tiers: ["higher"],
-        years: ["7", "8", "9", "10", "11"],
-        threads: [],
-        pathways: [],
-        keystages: [],
+const programmeStory = (
+  props: ProgrammePageProps,
+  {
+    tab = "units",
+    query = {},
+  }: { tab?: TabSlug; query?: Record<string, string> } = {},
+): Story => {
+  const { resolvedFilter } = getBrowseFilterState({
+    data: props.curriculumUnitsFormattedData,
+    searchParams: query,
+  });
+  return {
+    args: { ...props, tabSlug: tab },
+    parameters: {
+      browseFilters: { filters: resolvedFilter },
+      nextjs: {
+        appDirectory: true,
+        navigation: {
+          pathname: `/teachers/programmes/${props.subjectPhaseSlug}/${tab}`,
+          query,
+        },
       },
-    },
-  },
+    } satisfies FullPageParameters,
+  };
 };
 
-export const ChemistryKS4AQA: Story = {
-  args: chemistryKS4AQAProps,
-  parameters: {
-    browseFilters: {
-      filters: {
-        childSubjects: ["chemistry"],
-        subjectCategories: ["chemistry"],
-        tiers: ["foundation"],
-        years: ["10", "11"],
-        threads: [],
-        pathways: [],
-        keystages: ["ks4"],
-      },
-    },
-  } satisfies FullPageParameters,
-};
+export const HistoryPrimary = programmeStory(historyPrimaryProps);
 
-export const HistoryPrimary: Story = {
-  args: historyPrimaryProps,
-  parameters: {
-    browseFilters: {
-      filters: {
-        childSubjects: [],
-        subjectCategories: [],
-        tiers: [],
-        years: ["1", "2", "3", "4", "5", "6"],
-        threads: [],
-        pathways: [],
-        keystages: ["ks1", "ks2"],
-      },
-    },
-  } satisfies FullPageParameters,
-};
+export const PEPrimary = programmeStory(pePrimaryProps);
+
+export const ArtPrimaryKeyStageFilter = programmeStory(artPrimaryProps, {
+  query: { keystages: "ks1" },
+});
+
+export const ArtPrimaryYearFilter = programmeStory(artPrimaryProps, {
+  query: { years: "2" },
+});
+
+export const MathsSecondaryTiers = programmeStory(mathsSecondaryProps);
+
+export const HistoryPrimaryExplainer = programmeStory(historyPrimaryProps, {
+  tab: "curriculum-explainer",
+});
+
+export const HistoryPrimaryDownloads = programmeStory(historyPrimaryProps, {
+  tab: "download",
+});

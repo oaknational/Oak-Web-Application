@@ -16,32 +16,6 @@ function getChromaticSnapshotUrls() {
       name: "Teacher search results",
     }, // results with tier and examboard drop downs
 
-    // Programme pages
-    {
-      url: "/teachers/programmes/physical-education-primary/units",
-      name: "Programme primary PE",
-    }, // with all years
-    {
-      url: "/teachers/programmes/art-primary/units?keystages=ks1",
-      name: "Programme key stage filter",
-    }, // keystage filter
-    {
-      url: "/teachers/programmes/art-primary/units?years=2",
-      name: "Programme year filter",
-    }, // year filter
-    {
-      url: "/teachers/programmes/maths-secondary/units",
-      name: "Programme units with tiers",
-    }, // with tiers
-    {
-      url: "/teachers/programmes/history-primary/curriculum-explainer",
-      name: "Programme curriculum explainer tab",
-    }, // curriculum explainer
-    {
-      url: "/teachers/programmes/history-primary/download",
-      name: "Programme downloads tab",
-    }, // download tab
-
     // National Curriculum Insights pages
     // "/teachers/national-curriculum-insights",
     {
