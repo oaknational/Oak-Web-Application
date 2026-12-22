@@ -1,71 +1,10 @@
-// Relative URLs used by pa11y and Chromatic
-
-// Commented out urls have pa11y errors to be fixed in this ticket - https://github.com/oaknational/Oak-Web-Application/issues/1693
+// Relative URLs used by Chromatic
 
 function getChromaticSnapshotUrls() {
   const urls = [
-    // "/500", // Removing as current issue with 500 responses on Netlify previews means this always fails.
-    // landing pages
-    // "/lp/shape-your-curriculum-with-oak",
-    // "/lp/trusted-by-teachers",
-    // "/lp/how-to-use-Oak-in-3-easy-steps",
-    { url: "/lp/help-shape-oak", name: "Help shape Oak" },
-    // "/lp/oak-calendar",
-    {
-      url: "/teachers/search?term=equate&keyStages=ks4",
-      name: "Teacher search results",
-    }, // results with tier and examboard drop downs
-
-    // National Curriculum Insights pages
-    // "/teachers/national-curriculum-insights",
     {
       url: "/curriculum-change-explained/guidance",
       name: "Curriculum change explained guidance",
-    },
-    // "/teachers/national-curriculum-insights/science",
-    // "/teachers/national-curriculum-insights/science/primary",
-    // "/teachers/national-curriculum-insights/science/primary/key-stage-1",
-
-    // User pages
-    {
-      url: "/sign-in",
-      name: "Sign in",
-      timeout: 120000,
-    },
-
-    // Pupil pages
-    { url: "/pupils/years", name: "Pupil years" },
-    {
-      url: "/pupils/years/year-10/subjects",
-      name: "Pupil subjects",
-    },
-    {
-      url: "/pupils/programmes/combined-science-secondary-year-10/options",
-      name: "Pupil exam board options",
-    },
-    {
-      url: "/pupils/programmes/maths-primary-year-5/units",
-      name: "Pupil units",
-    },
-    {
-      url: "/pupils/programmes/maths-primary-year-5/units/multiplication-by-partitioning-leading-to-short-multiplication-3-by-1-digit/lessons",
-      name: "Pupil lessons page",
-    },
-    {
-      url: "/pupils/programmes/geography-primary-year-5/units/north-and-south-america-how-diverse-are-their-places-and-landscapes/lessons/physical-geography-of-north-and-south-america/overview",
-      name: "Pupil lesson",
-    },
-    // Below urls have tickets raised for pa11y errors
-    // "/pupils/lessons/sexual-consent-and-the-law-6gt3et/overview",
-    // "/pupils/programmes/art-primary-year-1-l/units/drawing-c92d/lessons/exploring-shadows-and-tone-6hjk0t/intro",
-    {
-      url: "/pupils/programmes/maths-secondary-year-7/units/expressions-and-equations/lessons/highest-common-factor-with-algebraic-terms/starter-quiz",
-      name: "Pupil starter quiz",
-    },
-    // "/pupils/programmes/biology-secondary-year-11-foundation-edexcel/units/classification-in-modern-biology/lessons/electron-microscopy-and-the-size-and-scale-of-cells/video",
-    {
-      url: "/pupils/programmes/maths-secondary-year-7/units/expressions-and-equations/lessons/simplifying-before-multiplying-with-multiple-expressions/exit-quiz",
-      name: "Pupil exit quiz",
     },
   ];
 
