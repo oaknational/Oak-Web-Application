@@ -68,6 +68,7 @@ type DownloadPageWithAccordionProps = ResourcePageDetailsCompletedProps &
     validationSummaryKey?: number;
     initialOpen?: boolean;
     teachWithOak?: boolean;
+    // showRole?: boolean;
   };
 
 export type DownloadWrapperProps = {
@@ -137,6 +138,7 @@ export const DownloadPageWithAccordionContent = (
     | "email"
     | "schoolId"
     | "school"
+    | "eduRole"
     | "setSchool"
     | "showSavedDetails"
     | "onEditClick"
@@ -149,6 +151,7 @@ export const DownloadPageWithAccordionContent = (
     | "validationSummaryKey"
     | "initialOpen"
     | "teachWithOak"
+    // | "showRole"
   >,
 ) => {
   const {
@@ -170,6 +173,7 @@ export const DownloadPageWithAccordionContent = (
     email,
     schoolId,
     school,
+    eduRole,
     setSchool,
     showSavedDetails,
     onEditClick,
@@ -182,6 +186,7 @@ export const DownloadPageWithAccordionContent = (
     validationSummaryKey,
     initialOpen,
     teachWithOak,
+    // showRole = false,
   } = props;
 
   const hasFormErrors = Object.keys(errors).length > 0;
@@ -240,6 +245,7 @@ export const DownloadPageWithAccordionContent = (
           {showForm && (
             <>
               <TermsAgreementForm
+                // showRole={showRole}
                 form={{
                   control: control,
                   register: register,
@@ -250,6 +256,7 @@ export const DownloadPageWithAccordionContent = (
                 email={email}
                 schoolId={schoolId}
                 schoolName={school}
+                eduRole={eduRole}
                 setSchool={setSchool}
                 showSavedDetails={showSavedDetails}
                 handleEditDetailsCompletedClick={onEditClick}
