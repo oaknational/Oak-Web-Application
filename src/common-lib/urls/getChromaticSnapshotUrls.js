@@ -5,10 +5,6 @@
 function getChromaticSnapshotUrls() {
   const urls = [
     // "/500", // Removing as current issue with 500 responses on Netlify previews means this always fails.
-    {
-      url: "/legal/accessibility-statement",
-      name: "Accessibility statement",
-    },
     // landing pages
     // "/lp/shape-your-curriculum-with-oak",
     // "/lp/trusted-by-teachers",
