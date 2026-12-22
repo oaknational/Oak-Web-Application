@@ -38,55 +38,30 @@ jobs:
       - name: Install dependencies
         run: pnpm install --ignore-scripts --verbose
 
-      - name: Get Playwright version
-        id: playwright-version
-        run: |
-          PLAYWRIGHT_VERSION="$(node -p "require('./node_modules/playwright/package.json').version")"
-          echo "version=${PLAYWRIGHT_VERSION}" >> "$GITHUB_OUTPUT"
-
-      - name: Cache Playwright browsers
-        uses: actions/cache@v4
-        id: playwright-cache
-        with:
-          path: ~/.cache/ms-playwright
-          key: playwright-${{ runner.os }}-chromium-${{ steps.playwright-version.outputs.version }}
-
-      - name: Install Playwright system dependencies
-        run: ./node_modules/.bin/playwright install-deps chromium
-
-      - name: Install Playwright browser
-        if: steps.playwright-cache.outputs.cache-hit != 'true'
-        run: ./node_modules/.bin/playwright install chromium
-
-      - name: Wait for Vercel deployment
-        id: deployment
-        uses: vercel/wait-for-deployment-action@0e2b0c5c5cce31f1648108aeec56467187aca037
-        with:
-          environment: ${{ github.ref == 'refs/heads/main' && 'production' || 'preview' }}
-          project-slug: oak-web-application-website
-          require-deployment-id: false
-          timeout: 1200
-
-      - name: Run Playwright visual tests
-        id: playwright-visual
-        run: pnpm run test:visual
-        continue-on-error: true
+      # Storybook needs the app's env file to build, built from test config
+      - name: Write env file from test config
+        run: pnpm exec tsx scripts/build/write_env_file/index.ts
         env:
-          BASE_URL: ${{ steps.deployment.outputs.deployment-url }}
-          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+          NODE_ENV: test
+          USE_ONLY_LOCAL_SECRETS: "true"
 
+      # Builds Storybook and snapshots full pages
       - name: Run Chromatic
         uses: chromaui/action@2a0b63f30233c48591844a46d451b9cf68128186
         with:
-          playwright: true
           onlyChanged: true
+          onlyStoryFiles: "**/*.view.stories.@(js|jsx|ts|tsx)"
           projectToken: ${{ secrets.CHROMATIC_PROJECT_TOKEN }}
         env:
-          CHROMATIC_ARCHIVE_LOCATION: ./test-results
           CHROMATIC_BRANCH: ${{ github.event.pull_request.head.ref || github.ref_name }}
           CHROMATIC_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
           CHROMATIC_SLUG: ${{ github.repository }}
-
-      - name: Fail if visual tests failed
-        if: steps.playwright-visual.outcome == 'failure'
-        run: exit 1
+          OAK_CONFIG_LOCATION: oak-config/oak.config.test.json
+          NEXT_PUBLIC_CLIENT_APP_BASE_URL: http://localhost:3000
+          NEXT_PUBLIC_OAK_ASSETS_HOST: res.cloudinary.com
+          NEXT_PUBLIC_OAK_ASSETS_PATH: oak-web-application/image/upload
+          NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME: oaknationalacademy
+          NEXT_PUBLIC_CLOUDINARY_SECURE_DISTRIBUTION: cloudinary-res.thenational.academy
+          NEXT_PUBLIC_SANITY_PROJECT_ID: cuvjke51
+          NEXT_PUBLIC_SANITY_DATASET: production
+          NEXT_PUBLIC_SANITY_ASSET_CDN_HOST: sanity-asset-cdn.thenational.academy
