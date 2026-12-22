@@ -133,14 +133,14 @@ describe("TermsAgreementForm (School, email and terms form within the teacher an
       );
     };
 
-    const { getByText, getByRole } = render(<WrapperWithState />);
+    const { getByText, getByRole, getAllByRole } = render(<WrapperWithState />);
     expect(getByText("test-school-name")).toBeInTheDocument();
     const editButton = getByRole("button", { name: "Edit details" });
 
     await act(async () => {
       editButton.click();
     });
-    const schoolInput = getByRole("combobox") as HTMLInputElement;
+    const schoolInput = getAllByRole("combobox")[0] as HTMLInputElement;
 
     expect(schoolInput.value).toBe("Test-school-name");
   });
@@ -160,14 +160,14 @@ describe("TermsAgreementForm (School, email and terms form within the teacher an
       );
     };
 
-    const { getByText, getByRole } = render(<WrapperWithState />);
+    const { getByText, getByRole, getAllByRole } = render(<WrapperWithState />);
     expect(getByText("My school isn’t listed")).toBeInTheDocument();
     const editButton = getByRole("button", { name: "Edit details" });
 
     await act(async () => {
       editButton.click();
     });
-    const schoolInput = getByRole("combobox") as HTMLInputElement;
+    const schoolInput = getAllByRole("combobox")[0] as HTMLInputElement;
 
     expect(schoolInput.value).toBe("");
   });
