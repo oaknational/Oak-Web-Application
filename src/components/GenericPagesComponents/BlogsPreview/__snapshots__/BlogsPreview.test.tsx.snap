@@ -49,7 +49,7 @@ exports[`BlogsPreview should render the blogs preview 1`] = `
             </a>
           </div>
           <ul
-            class="sc-bdvwhi sc-jRQBiJ czrtxG hfnHNV"
+            class="sc-bdvwhi sc-jRQBiJ hXxXnx hfnHNV"
           >
             <li
               class="sc-bdvwhi sc-jRQBiJ hPWTKU fwPtXo"
@@ -267,7 +267,7 @@ exports[`BlogsPreview should render the vertical blogs preview 1`] = `
             </a>
           </div>
           <ul
-            class="sc-bdvwhi sc-jRQBiJ czrtxG gCDeec"
+            class="sc-bdvwhi sc-jRQBiJ hXxXnx gCDeec"
           >
             <li
               class="sc-bdvwhi sc-jRQBiJ hPWTKU fwPtXo"

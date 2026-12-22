@@ -95,6 +95,7 @@ export function BlogsPreview({
             $gap="spacing-16"
             $pa="spacing-0"
             $mt="spacing-8"
+            $mb="spacing-0"
           >
             {blogs.map((blog) => (
               <OakFlex
