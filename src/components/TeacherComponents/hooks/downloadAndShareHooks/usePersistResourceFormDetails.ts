@@ -9,11 +9,13 @@ const usePersistResourceFormDetails = () => {
     const {
       setEmailInLocalStorage,
       setSchoolInLocalStorage,
+      setEduRoleInLocalStorage,
       setTermsInLocalStorage,
     } = localStorage;
     const email = data.email;
     const schoolId = data.school;
     const schoolName = data.schoolName;
+    const eduRole = data.eduRole;
     const terms = data.terms;
 
     if (email) {
@@ -29,6 +31,10 @@ const usePersistResourceFormDetails = () => {
       } else if (schoolName) {
         setSchoolInLocalStorage({ schoolId, schoolName });
       }
+    }
+
+    if (eduRole) {
+      setEduRoleInLocalStorage(eduRole);
     }
 
     if (terms) {

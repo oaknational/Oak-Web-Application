@@ -248,10 +248,12 @@ const useResourceFormStateWithPreselected = (
     schoolIdFromLocalStorage,
     schoolNameFromLocalStorage,
     schoolUrn,
+    eduRoleFromLocalStorage,
     hubspotLoaded,
     isLocalStorageLoading,
     setEmailInLocalStorage,
     setSchoolInLocalStorage,
+    setEduRoleInLocalStorage,
     setTermsInLocalStorage,
     setSchoolUrn,
   } = useSyncHubspotAndLocalStorage({ setValue });
@@ -376,6 +378,7 @@ const useResourceFormStateWithPreselected = (
     schoolNameFromLocalStorage,
     schoolIdFromLocalStorage,
     setSchool,
+    eduRoleFromLocalStorage,
     shouldDisplayDetailsCompleted:
       !!hasDetailsFromLocalStorage && !editDetailsClicked,
     handleEditDetailsCompletedClick,
@@ -384,6 +387,7 @@ const useResourceFormStateWithPreselected = (
     hasFormErrors,
     setEmailInLocalStorage,
     setSchoolInLocalStorage,
+    setEduRoleInLocalStorage,
     setTermsInLocalStorage,
     localStorageDetails: hasLocalStorageDetails,
     editDetailsClicked,
