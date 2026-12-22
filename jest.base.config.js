@@ -26,6 +26,7 @@ module.exports = {
   testEnvironment: "jest-environment-jsdom",
   testPathIgnorePatterns: [
     String.raw`(\.|/)(fixtures?)\.[jt]sx?$`,
+    String.raw`\.stories\.[jt]sx?$`,
     "src/__tests__/__helpers__/*",
     "src/__tests__/e2e/",
     "src/__tests__/visual/",
