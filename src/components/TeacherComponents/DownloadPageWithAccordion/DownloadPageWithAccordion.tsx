@@ -68,7 +68,7 @@ type DownloadPageWithAccordionProps = ResourcePageDetailsCompletedProps &
     validationSummaryKey?: number;
     initialOpen?: boolean;
     teachWithOak?: boolean;
-    // showRole?: boolean;
+    showRole?: boolean;
   };
 
 export type DownloadWrapperProps = {
@@ -151,7 +151,7 @@ export const DownloadPageWithAccordionContent = (
     | "validationSummaryKey"
     | "initialOpen"
     | "teachWithOak"
-    // | "showRole"
+    | "showRole"
   >,
 ) => {
   const {
@@ -186,7 +186,7 @@ export const DownloadPageWithAccordionContent = (
     validationSummaryKey,
     initialOpen,
     teachWithOak,
-    // showRole = false,
+    showRole = false,
   } = props;
 
   const hasFormErrors = Object.keys(errors).length > 0;
@@ -245,7 +245,7 @@ export const DownloadPageWithAccordionContent = (
           {showForm && (
             <>
               <TermsAgreementForm
-                // showRole={showRole}
+                showRole={showRole}
                 form={{
                   control: control,
                   register: register,

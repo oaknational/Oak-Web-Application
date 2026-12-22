@@ -163,6 +163,22 @@ describe("Programme Downloads", () => {
     jest.clearAllMocks();
   });
 
+  it("should show edu role field for maths programmes", async () => {
+    renderComponent({
+      curriculumSelectionSlugs: parseSubjectPhaseSlug("maths-secondary")!,
+    });
+    expect(screen.getByRole("heading", { name: "Role" })).toBeInTheDocument();
+  });
+
+  it("should not show edu role field for non-maths programmes", async () => {
+    renderComponent({
+      curriculumSelectionSlugs: parseSubjectPhaseSlug("english-secondary-aqa")!,
+    });
+    expect(
+      screen.queryByRole("heading", { name: "Role" }),
+    ).not.toBeInTheDocument();
+  });
+
   describe("Curriculum Downloads Tab: Secondary Maths", () => {
     test("user can see the tier selector for secondary maths and nav forwards/backwards", async () => {
       renderComponent({

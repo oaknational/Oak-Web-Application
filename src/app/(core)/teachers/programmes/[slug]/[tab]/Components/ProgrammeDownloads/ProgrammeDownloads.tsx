@@ -76,6 +76,7 @@ export const ProgrammeDownloads = ({
   const { onHubspotSubmit } = useHubspotCurriculumDownloads();
   const onboardingStatus = useOnboardingStatus();
   const isLoading = onboardingStatus === "loading";
+  const showRole = curriculumSelectionSlugs.subjectSlug === "maths";
 
   const availableDownloadTypes = useMemo(() => {
     return DOWNLOAD_TYPE_LABELS.filter(({ id, group }) => {
@@ -324,7 +325,7 @@ export const ProgrammeDownloads = ({
               </OakBox>
             ) : (
               <DownloadPageWithAccordionContent
-                // showRole
+                showRole={showRole}
                 loginRequired={false}
                 geoRestricted={false}
                 downloadsRestricted={false}
