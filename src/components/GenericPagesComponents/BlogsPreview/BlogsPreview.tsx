@@ -11,7 +11,7 @@ import type { ComponentProps } from "react";
 import { NewGutterMaxWidth } from "../NewGutterMaxWidth";
 
 import { OakUiColorToken } from "@/__tests__/__helpers__/getOakUiColor";
-import { SerializedBlogPostPreview } from "@/common-lib/cms-types/blog";
+import { BlogPostPreview } from "@/common-lib/cms-types/blog";
 import { resolveOakHref } from "@/common-lib/urls";
 import getProxiedSanityAssetUrl from "@/common-lib/urls/getProxiedSanityAssetUrl";
 import formatDate from "@/utils/formatDate";
@@ -19,7 +19,7 @@ import formatDate from "@/utils/formatDate";
 export type BlogsPreviewProps = {
   title: string;
   label: string;
-  blogs: SerializedBlogPostPreview[];
+  blogs: (Omit<BlogPostPreview, "date"> & { date: Date | string })[];
   blogPostCategorySlug?: string;
   backgroundColor?: OakUiColorToken;
   layout?: "horizontal" | "vertical";
