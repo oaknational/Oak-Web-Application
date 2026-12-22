@@ -78,6 +78,7 @@ export type DownloadsHubspotFormData = {
   school: string;
   schoolName?: string | undefined;
   email?: string | undefined;
+  eduRole?: EduRole;
 } & UtmParams & { oakUserId?: string };
 export const getDownloadsSnakeCaseData = (data: DownloadsHubspotFormData) => {
   return {
@@ -87,6 +88,7 @@ export const getDownloadsSnakeCaseData = (data: DownloadsHubspotFormData) => {
       data.school === "homeschool" || data.school === "notListed"
         ? undefined
         : data.school.split("-")[0],
+    edu_user_role_type: data.eduRole,
     oak_user_id: data.oakUserId,
     ...getUtmSnakeCaseData(data),
   };
@@ -99,7 +101,7 @@ export type DownloadsSnakeCaseData = typeof getDownloadsSnakeCaseData extends (
   : never;
 
 export const getPayload = (
-  snakeCaseData: NewsletterSnakeCaseData | DownloadsSnakeCaseData,
+  snakeCaseData: Record<string, string | undefined>,
   hutk?: string,
 ) => {
   return {
