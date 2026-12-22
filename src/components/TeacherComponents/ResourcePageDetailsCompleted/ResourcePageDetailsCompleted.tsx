@@ -10,6 +10,7 @@ import {
 export type ResourcePageDetailsCompletedProps = {
   email?: string;
   school?: string;
+  eduRole?: string;
   onEditClick: () => void;
 };
 
@@ -26,6 +27,7 @@ const getSchoolName = (school: string | undefined) => {
 const ResourcePageDetailsCompleted: FC<ResourcePageDetailsCompletedProps> = ({
   email,
   school,
+  eduRole,
   onEditClick,
 }) => {
   return (
@@ -50,6 +52,14 @@ const ResourcePageDetailsCompleted: FC<ResourcePageDetailsCompletedProps> = ({
             </OakHeading>
             <OakP $font={"body-2"}>{getSchoolName(school)}</OakP>
           </OakFlex>
+          {eduRole && (
+            <OakFlex $flexDirection="column" $gap="spacing-4">
+              <OakHeading tag="h3" $font="heading-7">
+                Role
+              </OakHeading>
+              <OakP $font="body-2">{eduRole}</OakP>
+            </OakFlex>
+          )}
           <OakFlex
             $flexDirection="column"
             $gap="spacing-4"

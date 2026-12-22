@@ -56,7 +56,7 @@ const eduRoleTypeLabelMap: Record<EduRole, string> = {
   Other: "Other",
 };
 
-const eduRoleTypeOptions = EDU_ROLES.map((eduRole) => ({
+export const eduRoleTypeOptions = EDU_ROLES.map((eduRole) => ({
   value: eduRole,
   label: eduRoleTypeLabelMap[eduRole],
 }));

@@ -14,6 +14,8 @@ import {
   OakLink,
   OakTextInput,
   OakJauntyAngleLabel,
+  OakOption,
+  OakSelect,
   parseSpacing,
 } from "@oaknational/oak-components";
 
@@ -28,6 +30,7 @@ import {
 import { ResourceFormValues } from "@/components/TeacherComponents/types/downloadAndShare.types";
 import { resolveOakHref } from "@/common-lib/urls";
 import { NEWSLETTER_COUNT } from "@/components/GenericPagesComponents/NewsletterForm/newsletterConstants";
+import { eduRoleTypeOptions } from "@/components/GenericPagesComponents/NewsletterForm/NewsletterForm";
 
 export type TermsAgreementFormProps = {
   form: {
@@ -41,11 +44,13 @@ export type TermsAgreementFormProps = {
   schoolId?: string;
   schoolName?: string;
   setSchool?: (school: string) => void;
+  eduRole?: string;
   showSavedDetails?: boolean;
   handleEditDetailsCompletedClick?: () => void;
   showPostAlbCopyright?: boolean;
   oglCopyrightYear: string;
   useDownloadPageLayout?: boolean;
+  showRole?: boolean;
 };
 
 const TermsAgreementForm: FC<TermsAgreementFormProps> = ({
@@ -55,9 +60,11 @@ const TermsAgreementForm: FC<TermsAgreementFormProps> = ({
   schoolId = "",
   schoolName = "",
   setSchool = () => {},
+  eduRole,
   showSavedDetails = false,
   handleEditDetailsCompletedClick = () => {},
   useDownloadPageLayout = false,
+  showRole = false,
 }) => {
   const [emailHasFocus, setEmailHasFocus] = useState(false);
   const { ref, ...emailProps } = form.register("email");
@@ -92,6 +99,7 @@ const TermsAgreementForm: FC<TermsAgreementFormProps> = ({
             <ResourcePageDetailsCompleted
               email={email}
               school={schoolName}
+              eduRole={showRole ? eduRole : undefined}
               onEditClick={handleEditDetailsCompletedClick}
             />
           ) : (
@@ -115,6 +123,60 @@ const TermsAgreementForm: FC<TermsAgreementFormProps> = ({
                     : undefined
                 }
               />
+              {showRole && (
+                <Controller
+                  control={form.control}
+                  name="eduRole"
+                  render={({ field, fieldState: { error } }) => (
+                    <OakBox $mb="spacing-48">
+                      {error && (
+                        <FieldError id="edu-role-error">
+                          {error.message}
+                        </FieldError>
+                      )}
+                      <OakBox $position="relative" onBlur={field.onBlur}>
+                        <OakJauntyAngleLabel
+                          as="label"
+                          label="Role (optional)"
+                          htmlFor="edu-role"
+                          $color={error ? "text-inverted" : "text-primary"}
+                          $background={
+                            error ? "bg-error" : "bg-decorative5-main"
+                          }
+                          $font="heading-7"
+                          $position="absolute"
+                          $left="spacing-4"
+                          $zIndex="in-front"
+                          $borderRadius="border-radius-square"
+                          style={{ top: `-${parseSpacing("spacing-20")}` }}
+                        />
+                        <OakSelect
+                          id="edu-role"
+                          name={field.name}
+                          value={field.value ?? ""}
+                          onChange={(event) =>
+                            field.onChange(event.currentTarget.value)
+                          }
+                          $display="block"
+                          validity={error ? "invalid" : undefined}
+                          aria-describedby={
+                            error ? "edu-role-error" : undefined
+                          }
+                        >
+                          <OakOption asDefault value="" disabled>
+                            Select your role
+                          </OakOption>
+                          {eduRoleTypeOptions.map((option) => (
+                            <OakOption key={option.value} value={option.value}>
+                              {option.label}
+                            </OakOption>
+                          ))}
+                        </OakSelect>
+                      </OakBox>
+                    </OakBox>
+                  )}
+                />
+              )}
               <OakFlex
                 $position="relative"
                 $flexDirection="column"

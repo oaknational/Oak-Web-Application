@@ -75,10 +75,12 @@ jest.mock(
         schoolName: "Test school",
       },
       emailFromLocalStorage: "test@example.com",
+      eduRoleFromLocalStorage: "Classroom teacher",
       termsFromLocalStorage: true,
       hasDetailsFromLocalStorage: true,
       setEmailInLocalStorage: jest.fn(),
       setSchoolInLocalStorage: jest.fn(),
+      setEduRoleInLocalStorage: jest.fn(),
       setTermsInLocalStorage: jest.fn(),
     }),
   }),
@@ -106,6 +108,7 @@ jest.mock(
         schoolId: "SCHOOL_ID",
         schoolName: "SCHOOL_NAME",
         email: "EMAIL",
+        eduRole: "EDU_ROLE",
       };
     },
   }),
@@ -158,6 +161,22 @@ const renderComponent = (overrides: Partial<ProgrammeDownloadsProps>) => {
 describe("Programme Downloads", () => {
   beforeEach(() => {
     jest.clearAllMocks();
+  });
+
+  it("should show edu role field for maths programmes", async () => {
+    renderComponent({
+      curriculumSelectionSlugs: parseSubjectPhaseSlug("maths-secondary")!,
+    });
+    expect(screen.getByRole("heading", { name: "Role" })).toBeInTheDocument();
+  });
+
+  it("should not show edu role field for non-maths programmes", async () => {
+    renderComponent({
+      curriculumSelectionSlugs: parseSubjectPhaseSlug("english-secondary-aqa")!,
+    });
+    expect(
+      screen.queryByRole("heading", { name: "Role" }),
+    ).not.toBeInTheDocument();
   });
 
   describe("Curriculum Downloads Tab: Secondary Maths", () => {
@@ -352,6 +371,7 @@ describe("Programme Downloads", () => {
           school: "123456-Test school",
           schoolName: undefined,
           email: "test@example.com",
+          eduRole: "Classroom teacher",
           terms: true,
           resources: ["curriculumPlan"],
           phaseSlug: "secondary",

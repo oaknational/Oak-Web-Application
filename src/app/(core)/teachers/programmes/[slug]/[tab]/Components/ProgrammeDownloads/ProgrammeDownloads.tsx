@@ -76,6 +76,7 @@ export const ProgrammeDownloads = ({
   const { onHubspotSubmit } = useHubspotCurriculumDownloads();
   const onboardingStatus = useOnboardingStatus();
   const isLoading = onboardingStatus === "loading";
+  const showRole = curriculumSelectionSlugs.subjectSlug === "maths";
 
   const availableDownloadTypes = useMemo(() => {
     return DOWNLOAD_TYPE_LABELS.filter(({ id, group }) => {
@@ -126,6 +127,7 @@ export const ProgrammeDownloads = ({
     emailFromLocalStorage,
     schoolIdFromLocalStorage,
     schoolNameFromLocalStorage,
+    eduRoleFromLocalStorage,
     isLocalStorageLoading,
     setSchool,
     shouldDisplayDetailsCompleted,
@@ -227,6 +229,7 @@ export const ProgrammeDownloads = ({
         school: data.school,
         schoolName: data.schoolName,
         email: data.email,
+        eduRole: data.eduRole,
         terms: data.terms,
         resources: data.resources,
         phaseSlug: curriculumSelectionSlugs.phaseSlug,
@@ -322,6 +325,7 @@ export const ProgrammeDownloads = ({
               </OakBox>
             ) : (
               <DownloadPageWithAccordionContent
+                showRole={showRole}
                 loginRequired={false}
                 geoRestricted={false}
                 downloadsRestricted={false}
@@ -334,6 +338,7 @@ export const ProgrammeDownloads = ({
                 school={schoolNameFromLocalStorage}
                 schoolId={schoolIdFromLocalStorage}
                 setSchool={setSchool}
+                eduRole={eduRoleFromLocalStorage}
                 showSavedDetails={shouldDisplayDetailsCompleted}
                 onEditClick={handleEditDetailsCompletedClick}
                 register={form.register}

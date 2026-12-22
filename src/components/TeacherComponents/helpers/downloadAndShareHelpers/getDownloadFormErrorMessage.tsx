@@ -28,6 +28,7 @@ export const getDownloadFormErrorMessage = (errorsArray: ErrorKeysType[]) => {
     email: { order: 4, message: "enter a valid email address" },
     terms: { order: 5, message: "accept terms and conditions to continue" },
     schoolName: { order: 6, message: "" },
+    eduRole: { order: 6, message: "" },
   };
 
   const sortedErrorsArray = errorsArray.sort(

@@ -111,6 +111,7 @@ describe("getHubspotDownloadFormPayload()", () => {
           email: "email value",
           schoolName: "school_name value",
           school: "school_id value",
+          eduRole: "Classroom teacher",
           oakUserId: "oak_user_id value",
           utm_campaign: "a campaign",
           utm_content: "some content",
@@ -123,6 +124,7 @@ describe("getHubspotDownloadFormPayload()", () => {
       fields: [
         { name: "contact_school_name", value: "school_name value" },
         { name: "contact_school_urn", value: "school_id value" },
+        { name: "edu_user_role_type", value: "Classroom teacher" },
         { name: "email", value: "email value" },
         { name: "latest_utm_campaign", value: "a campaign" },
         { name: "latest_utm_content", value: "some content" },
@@ -146,6 +148,7 @@ describe("getHubspotDownloadFormPayload()", () => {
           email: "email value",
           schoolName: "school_name value",
           school: "notListed",
+          eduRole: "Classroom teacher",
           oakUserId: "oak_user_id value",
           utm_campaign: "a campaign",
           utm_content: "some content",
@@ -157,6 +160,7 @@ describe("getHubspotDownloadFormPayload()", () => {
     ).toEqual({
       fields: [
         { name: "contact_school_name", value: "school_name value" },
+        { name: "edu_user_role_type", value: "Classroom teacher" },
         { name: "email", value: "email value" },
         { name: "latest_utm_campaign", value: "a campaign" },
         { name: "latest_utm_content", value: "some content" },
@@ -182,6 +186,7 @@ describe("getHubspotCurriculumDownloadsFormPayload()", () => {
           email: "email value",
           schoolName: "school_name value",
           school: "school_id value",
+          eduRole: "Classroom teacher",
           oakUserId: "oak_user_id value",
           utm_campaign: "a campaign",
           utm_content: "some content",
@@ -206,6 +211,7 @@ describe("getHubspotCurriculumDownloadsFormPayload()", () => {
           value:
             "science-primary-curriculumPlan;science-primary-commonQuestions",
         },
+        { name: "edu_user_role_type", value: "Classroom teacher" },
         { name: "email", value: "email value" },
         { name: "latest_utm_campaign", value: "a campaign" },
         { name: "latest_utm_content", value: "some content" },

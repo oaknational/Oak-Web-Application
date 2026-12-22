@@ -4,11 +4,13 @@ import usePersistResourceFormDetails from "./usePersistResourceFormDetails";
 
 const mockSetEmailInLocalStorage = jest.fn();
 const mockSetSchoolInLocalStorage = jest.fn();
+const mockSetEduRoleInLocalStorage = jest.fn();
 const mockSetTermsInLocalStorage = jest.fn();
 
 jest.mock("./useLocalStorageForDownloads", () => () => ({
   setEmailInLocalStorage: mockSetEmailInLocalStorage,
   setSchoolInLocalStorage: mockSetSchoolInLocalStorage,
+  setEduRoleInLocalStorage: mockSetEduRoleInLocalStorage,
   setTermsInLocalStorage: mockSetTermsInLocalStorage,
 }));
 
@@ -24,6 +26,7 @@ describe("usePersistResourceFormDetails", () => {
       email: "test@test.com",
       school: "222-Sample school",
       schoolName: "Sample school",
+      eduRole: "Classroom teacher",
       terms: true,
       resources: ["intro-quiz-questions"],
     });
@@ -33,6 +36,9 @@ describe("usePersistResourceFormDetails", () => {
       schoolId: "222-Sample school",
       schoolName: "Sample school",
     });
+    expect(mockSetEduRoleInLocalStorage).toHaveBeenCalledWith(
+      "Classroom teacher",
+    );
     expect(mockSetTermsInLocalStorage).toHaveBeenCalledWith(true);
   });
 
