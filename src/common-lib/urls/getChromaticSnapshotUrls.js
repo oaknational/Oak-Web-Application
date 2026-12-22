@@ -74,11 +74,6 @@ function getChromaticSnapshotUrls() {
       name: "Unit copyright lesson",
     }, // copyright content
 
-    {
-      url: "/teachers/programmes/computing-primary-ks1/units/digital-writing/lessons/comparing-digital-writing-to-using-a-pencil/share",
-      name: "Lesson share page",
-    }, // lesson share page (PUPIL-1748)
-
     // User pages
     {
       url: "/sign-in",
