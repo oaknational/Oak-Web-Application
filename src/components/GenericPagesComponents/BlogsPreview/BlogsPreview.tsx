@@ -93,6 +93,8 @@ export function BlogsPreview({
             as="ul"
             $flexDirection={layoutConfig[layout].flexDirection}
             $gap="spacing-16"
+            $pa="spacing-0"
+            $mt="spacing-8"
           >
             {blogs.map((blog) => (
               <OakFlex
