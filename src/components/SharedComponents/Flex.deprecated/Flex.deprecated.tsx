@@ -18,12 +18,10 @@ export type FlexProps = FlexCssProps & BoxProps;
 /**
  * @deprecated use OakFlex from oak-components instead
  * */
-const Flex = styled(Box)<FlexProps>`
+const Flex = styled(Box).attrs<FlexProps>((props) => ({
+  $display: props.$display ?? "flex",
+}))<FlexProps>`
   ${flex}
 `;
-
-Flex.defaultProps = {
-  $display: "flex",
-};
 
 export default Flex;

@@ -7,11 +7,7 @@ import button, {
   getButtonStylesProps,
 } from "./button.styles";
 import ButtonInner, { ButtonCurrentStyles } from "./ButtonInner";
-import {
-  CommonButtonProps,
-  defaultButtonProps,
-  HTMLButtonProps,
-} from "./common";
+import { CommonButtonProps, HTMLButtonProps } from "./common";
 
 import { ResponsiveValues } from "@/styles/utils/responsive";
 import typography, { FontVariant } from "@/styles/utils/typography";
@@ -95,7 +91,5 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>((props, ref) => {
     </StyledButton>
   );
 });
-
-Button.defaultProps = defaultButtonProps;
 
 export default Button;

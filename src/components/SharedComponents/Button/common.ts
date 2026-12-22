@@ -338,12 +338,6 @@ export type CommonButtonProps = { children?: React.ReactNode } & OpacityProps &
     $hoverStyles?: ButtonHoverStyle[];
     disabled?: boolean;
   };
-export const defaultButtonProps: Partial<CommonButtonProps> = {
-  variant: DEFAULT_BUTTON_VARIANT,
-  $iconPosition: DEFAULT_ICON_POSITION,
-  size: DEFAULT_BUTTON_SIZE,
-};
-
 export type HTMLButtonProps = Omit<
   DetailedHTMLProps<ButtonHTMLAttributes<HTMLButtonElement>, HTMLButtonElement>,
   "ref"
