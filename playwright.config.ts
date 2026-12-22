@@ -1,5 +1,4 @@
 import { defineConfig, devices } from "@playwright/test";
-import type { ChromaticConfig } from "@chromatic-com/playwright";
 
 /**
  * In CI, BASE_URL is set to the Vercel preview/production deployment URL.
@@ -9,9 +8,7 @@ https://oak-web-application-website-git-test-lesq-2113playwright-setup.vercel.th
 const baseURL = process.env.BASE_URL ?? "http://localhost:3000";
 const shouldStartWebServer = !process.env.CI && !process.env.BASE_URL;
 
-const visualTestMatch = /visual\/(?:[^/]+\/)*[^/]+\.spec\.ts$/;
-
-export default defineConfig<ChromaticConfig>({
+export default defineConfig({
   testDir: "./src/__tests__/",
   testMatch: /\.spec\.ts$/,
   outputDir: "./test-results",
@@ -49,21 +46,12 @@ export default defineConfig<ChromaticConfig>({
 
     trace: "on-first-retry",
     screenshot: "only-on-failure",
-    disableAutoSnapshot: true,
   },
 
   projects: [
     {
       name: "e2e-desktop",
-      testIgnore: visualTestMatch,
       use: { ...devices["Desktop Chrome"] },
-    },
-    {
-      name: "visual-regression-tests",
-      testMatch: visualTestMatch,
-      timeout: 90_000,
-      use: { ...devices["Desktop Chrome"] },
-      fullyParallel: true,
     },
   ],
 

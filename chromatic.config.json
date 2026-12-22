@@ -1,14 +1,12 @@
 {
   "onlyChanged": true,
   "debug": true,
-  "onlyStoryFiles": ["**/*.view.stories.@(js|jsx|ts|tsx)"],
   "$schema": "https://www.chromatic.com/config-file.schema.json",
   "projectId": "Project:6a734b32ff683c57acf4f7d8",
   "externals": [
     "src/styles/app-global.css",
     "docs/images/sdlc_events.excalidraw.svg",
     "docs/images/sdlc_events_dark.excalidraw.svg",
-    "src/__tests__/visual/screenshot.css",
     "src/browser-lib/gleap/gleap.css",
     "src/pages-helpers/curriculum/docx/builder/images/arrow-bullet.png",
     "src/pages-helpers/curriculum/docx/builder/images/arrow.png",
