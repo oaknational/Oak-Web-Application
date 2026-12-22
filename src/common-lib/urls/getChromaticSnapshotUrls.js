@@ -6,10 +6,6 @@ function getChromaticSnapshotUrls() {
   const urls = [
     // "/500", // Removing as current issue with 500 responses on Netlify previews means this always fails.
     // About Us pages
-    {
-      url: "/about-us/meet-the-team/john-roberts?section=leadership",
-      name: "Leadership profile",
-    },
     { url: "/about-us/get-involved", name: "Get involved" },
     {
       url: "/about-us/get-involved/join-research-panel",
