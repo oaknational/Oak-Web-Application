@@ -25,11 +25,25 @@ export const mockBlogPreview = (id: string): BlogPostPreview => ({
   },
 });
 
-export const basic: BlogsPreviewProps = {
+export const horizontalBlogsPreview: BlogsPreviewProps = {
   title: "Blogs",
   label: "View all research and insights blogs",
   blogPostCategorySlug: "research-and-insights",
   backgroundColor: "bg-decorative3-very-subdued",
+  layout: "horizontal",
+  blogs: [
+    serializeDate(mockBlogPreview("1")),
+    serializeDate(mockBlogPreview("2")),
+    serializeDate(mockBlogPreview("3")),
+  ],
+};
+
+export const verticalBlogsPreview: BlogsPreviewProps = {
+  title: "Blogs",
+  label: "View all blogs",
+  blogPostCategorySlug: "some-other-slug",
+  backgroundColor: "bg-decorative2-very-subdued",
+  layout: "vertical",
   blogs: [
     serializeDate(mockBlogPreview("1")),
     serializeDate(mockBlogPreview("2")),

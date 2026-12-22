@@ -3,6 +3,7 @@ import { OakBox, OakFlex } from "@oaknational/oak-components";
 import { Fragment } from "react";
 
 import ExploreTheSubjectCurriculum from "@/components/SubjectPage/ExploreTheSubjectCurriculum";
+import { BlogsPreview } from "@/components/GenericPagesComponents/BlogsPreview";
 import { CurriculumPhaseOptions } from "@/node-lib/curriculum-api-2023/queries/curriculumPhaseOptions/curriculumPhaseOptions.query";
 import {
   SubjectPageBlockType,
@@ -51,7 +52,19 @@ const pageComponents: {
   SubjectPageIntroducingOurSubjectCurriculum: DefaultComponent,
   SubjectPageExploreTheSubjectCurriculum: ExploreTheSubjectCurriculum,
   SubjectPageCaseStudies: DefaultComponent,
-  SubjectPageFeaturedBlogs: DefaultComponent,
+  SubjectPageFeaturedBlogs: (block) => {
+    return (
+      <BlogsPreview
+        title="Blogs"
+        label="All blogs"
+        blogs={block.blogPosts ?? []}
+        // to do - not sure what the slug should be or who agrees this/where it's used?
+        blogPostCategorySlug="research-and-insights"
+        backgroundColor="bg-decorative3-very-subdued"
+        layout="vertical"
+      />
+    );
+  },
 };
 
 function renderBlock<K extends SubjectPageBlockType>(

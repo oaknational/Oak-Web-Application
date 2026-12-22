@@ -1,12 +1,7 @@
-
 query subjectPage($isDraftFilter: Sanity_DocumentFilter) {
-  allSubjectPage(
-    where: {
-      _: $isDraftFilter
-    }
-  ) {
+  allSubjectPage(where: { _: $isDraftFilter }) {
     id: _id
-    subjectSlug,
+    subjectSlug
     blocks {
       __typename
       ... on SubjectPageHeader {
@@ -40,6 +35,9 @@ query subjectPage($isDraftFilter: Sanity_DocumentFilter) {
       }
       ... on SubjectPageFeaturedBlogs {
         _key
+        blogPosts {
+          ...BlogPreviewFields
+        }
       }
     }
     seo {

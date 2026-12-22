@@ -1,7 +1,10 @@
 import type { Meta, StoryObj } from "@storybook/react";
 
 import type { BlogsPreviewProps } from "./BlogsPreview";
-import { basic } from "./BlogsPreview.fixtures";
+import {
+  horizontalBlogsPreview,
+  verticalBlogsPreview,
+} from "./BlogsPreview.fixtures";
 
 import { BlogsPreview } from ".";
 
@@ -13,6 +16,10 @@ const meta = {
 
 export default meta;
 
-export const Default: StoryObj<BlogsPreviewProps> = {
-  args: basic,
+export const Horizontal: StoryObj<BlogsPreviewProps> = {
+  args: horizontalBlogsPreview,
+};
+
+export const Vertical: StoryObj<BlogsPreviewProps> = {
+  args: verticalBlogsPreview,
 };
