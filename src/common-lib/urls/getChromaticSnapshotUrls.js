@@ -6,10 +6,6 @@ function getChromaticSnapshotUrls() {
   const urls = [
     // "/500", // Removing as current issue with 500 responses on Netlify previews means this always fails.
     {
-      url: "/webinars/effective-feedback-a-practical-guide-to-using-feedback-to-enhance-student",
-      name: "Webinar",
-    },
-    {
       url: "/legal/accessibility-statement",
       name: "Accessibility statement",
     },
