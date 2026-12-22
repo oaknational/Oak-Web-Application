@@ -46,6 +46,7 @@ export const useSyncHubspotAndLocalStorage = ({
     resources: string[];
     schoolName?: string;
     email?: string;
+    eduRole?: string;
   }>;
 }) => {
   const { isSignedIn, user } = useUser();
@@ -63,10 +64,12 @@ export const useSyncHubspotAndLocalStorage = ({
   const {
     schoolFromLocalStorage,
     emailFromLocalStorage,
+    eduRoleFromLocalStorage,
     termsFromLocalStorage,
     hasDetailsFromLocalStorage,
     setEmailInLocalStorage,
     setSchoolInLocalStorage,
+    setEduRoleInLocalStorage,
     setTermsInLocalStorage,
   } = useLocalStorageForDownloads();
 
@@ -126,6 +129,7 @@ export const useSyncHubspotAndLocalStorage = ({
     userEmail,
     setEmailInLocalStorage,
     setSchoolInLocalStorage,
+    setEduRoleInLocalStorage,
     setTermsInLocalStorage,
     setValue,
   ]);
@@ -134,6 +138,10 @@ export const useSyncHubspotAndLocalStorage = ({
   useEffect(() => {
     if (emailFromLocalStorage) {
       setValue("email", emailFromLocalStorage);
+    }
+
+    if (eduRoleFromLocalStorage) {
+      setValue("eduRole", eduRoleFromLocalStorage);
     }
 
     if (termsFromLocalStorage) {
@@ -151,6 +159,7 @@ export const useSyncHubspotAndLocalStorage = ({
   }, [
     emailFromLocalStorage,
     schoolIdFromLocalStorage,
+    eduRoleFromLocalStorage,
     setValue,
     termsFromLocalStorage,
   ]);
@@ -185,12 +194,14 @@ export const useSyncHubspotAndLocalStorage = ({
     emailFromLocalStorage,
     schoolNameFromLocalStorage,
     schoolIdFromLocalStorage,
+    eduRoleFromLocalStorage,
     hasDetailsFromLocalStorage,
     schoolUrn,
     isLocalStorageLoading,
     hubspotLoaded,
     setEmailInLocalStorage,
     setSchoolInLocalStorage,
+    setEduRoleInLocalStorage,
     setTermsInLocalStorage,
     setSchoolUrn,
   };
