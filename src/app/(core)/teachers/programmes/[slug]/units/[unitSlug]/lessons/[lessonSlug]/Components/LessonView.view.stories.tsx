@@ -10,6 +10,8 @@ import LessonView from "./LessonView";
 import LessonHeader from "./LessonHeader/LessonHeader";
 
 import type { TeachersLessonOverviewPageData } from "@/node-lib/curriculum-api-2023/queries/teachersLessonOverview/teachersLessonOverview.schema";
+import type { AuthState } from "@/utils/complexCopyright/complexCopyright.types";
+import { signedInGeoAuthenticatedAuthState } from "@/__tests__/__helpers__/mockCopyrightRequirements";
 import {
   englishKS3Lesson,
   combinedScienceKS4HigherLesson,
@@ -26,8 +28,13 @@ import {
   type FullPageParameters,
 } from "@/storybook-decorators/FullPageProviders";
 
-/** Mirrors the JSX in ../page.tsx, so the story renders the whole page body. */
-const LessonPage = (data: TeachersLessonOverviewPageData) => (
+const LessonPage = ({
+  props: data,
+  authState,
+}: {
+  props: TeachersLessonOverviewPageData;
+  authState: AuthState;
+}) => (
   <TeacherBrowseAnalyticsStoreProvider
     programmeState={getProgrammeStateForLesson(data)}
     accessLevel="lesson"
@@ -55,11 +62,10 @@ const LessonPage = (data: TeachersLessonOverviewPageData) => (
       georestricted={data.geoRestricted}
       loginRequired={data.loginRequired}
     />
-    <LessonView {...data} />
+    <LessonView props={data} authState={authState} />
   </TeacherBrowseAnalyticsStoreProvider>
 );
 
-/** `nextjs.navigation` for the lesson URL, so usePathname/useParams match. */
 const lessonNavigation = (
   data: TeachersLessonOverviewPageData,
 ): FullPageParameters["nextjs"] => ({
@@ -78,6 +84,7 @@ const meta = {
   component: LessonView,
   title: "Full Pages/Lesson Page",
   decorators: coreLayoutPageDecorators,
+  args: { authState: signedInGeoAuthenticatedAuthState },
   render: (args) => <LessonPage {...args} />,
   parameters: appRouterParameters,
   tags: ["!autodocs"],
@@ -88,35 +95,35 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const EnglishKS3: Story = {
-  args: englishKS3Lesson,
+  args: { props: englishKS3Lesson },
   parameters: {
     nextjs: lessonNavigation(englishKS3Lesson),
   } satisfies FullPageParameters,
 };
 
 export const CombinedScienceKS4Higher: Story = {
-  args: combinedScienceKS4HigherLesson,
+  args: { props: combinedScienceKS4HigherLesson },
   parameters: {
     nextjs: lessonNavigation(combinedScienceKS4HigherLesson),
   } satisfies FullPageParameters,
 };
 
 export const PEPractical: Story = {
-  args: pePracticalLesson,
+  args: { props: pePracticalLesson },
   parameters: {
     nextjs: lessonNavigation(pePracticalLesson),
   } satisfies FullPageParameters,
 };
 
 export const MediaClipsAndAdditionalMaterials: Story = {
-  args: mediaClipsAndAdditionalMaterialsLesson,
+  args: { props: mediaClipsAndAdditionalMaterialsLesson },
   parameters: {
     nextjs: lessonNavigation(mediaClipsAndAdditionalMaterialsLesson),
   } satisfies FullPageParameters,
 };
 
 export const LessonFiles: Story = {
-  args: lessonFilesLesson,
+  args: { props: lessonFilesLesson },
   parameters: {
     nextjs: lessonNavigation(lessonFilesLesson),
   } satisfies FullPageParameters,
