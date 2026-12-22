@@ -6,7 +6,6 @@ import NotificationsDecorator from "./NotificationsDecorator";
 import SaveCountDecorator from "./SaveCountDecorator";
 import SavedUnitsDecorator from "./SavedUnitsDecorator";
 
-import type { BrowseFilters } from "@/context/BrowseFilters/types";
 import type { MockAuthState } from "@/storybook-mocks/clerk";
 
 /**
@@ -28,8 +27,6 @@ export const fullPageDecorators = [
 export type FullPageParameters = Parameters & {
   auth?: Partial<MockAuthState>;
   cookieConsent?: { requiresInteraction?: boolean };
-  saveCount?: { savedUnitsCount?: number };
-  browseFilters?: { filters: BrowseFilters };
   nextjs?: {
     appDirectory?: boolean;
     router?: {
@@ -38,14 +35,16 @@ export type FullPageParameters = Parameters & {
       query?: Record<string, string>;
     };
   };
+  saveCount?: { savedUnitsCount?: number };
+  tags?: string[];
 };
 
 /** Defaults for full-page stories. Spread into meta.parameters, then override. */
 export const fullPageParameters: FullPageParameters = {
-  layout: "fullscreen",
   auth: { isSignedIn: true },
   cookieConsent: { requiresInteraction: false },
-  saveCount: { savedUnitsCount: 0 },
+  layout: "fullscreen",
   memoryRouter: { url: "/" },
   nextjs: { appDirectory: true },
+  saveCount: { savedUnitsCount: 0 },
 };

@@ -31,6 +31,7 @@ const meta = {
       appDirectory: true,
     },
   } satisfies FullPageParameters,
+  tags: ["!autodocs"],
 } satisfies Meta<typeof ProgrammeView>;
 
 export default meta;

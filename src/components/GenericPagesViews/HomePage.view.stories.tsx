@@ -35,6 +35,7 @@ const meta = {
     },
     layout: "fullscreen",
   },
+  tags: ["!autodocs"],
 } satisfies Meta<typeof HomePageView>;
 
 export default meta;

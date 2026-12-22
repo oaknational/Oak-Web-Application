@@ -13,6 +13,7 @@ const meta = {
     },
     layout: "fullscreen",
   },
+  tags: ["!autodocs"],
 } satisfies Meta<typeof ErrorView>;
 
 export default meta;
