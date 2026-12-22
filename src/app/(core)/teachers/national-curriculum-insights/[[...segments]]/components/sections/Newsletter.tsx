@@ -2,9 +2,8 @@
 import {
   OakBox,
   OakCheckBox,
+  OakFieldError,
   OakFlex,
-  OakGrid,
-  OakGridArea,
   OakHeading,
   OakImage,
   OakP,
@@ -23,7 +22,7 @@ import {
 import { NationalCurriculumInsightsPortableText as PortableTextWithDefaults } from "../PortableText";
 
 import {
-  ContextualSectionProps,
+  SectionProps,
   imageUrl,
   imageAlt,
   guidancePortableTextComponents,
@@ -36,11 +35,26 @@ import { OakInputWithLabel } from "@/components/SharedComponents/OakInputWithLab
 import ResourcePageSchoolPicker from "@/components/TeacherComponents/ResourcePageSchoolPicker";
 import useSchoolPicker from "@/components/TeacherComponents/ResourcePageSchoolPicker/useSchoolPicker";
 import useAnalytics from "@/context/Analytics/useAnalytics";
+import { useNationalCurriculumInsightsAnalytics } from "@/context/NationalCurriculumInsightsAnalytics/useNationalCurriculumInsightsAnalytics";
+import { getSchoolSelectionCtaProperties } from "@/context/NationalCurriculumInsightsAnalytics/ctaTracking";
+
+const newsletterBackground = {
+  plain: "bg-primary",
+  highlighted: "bg-decorative1-very-subdued",
+  subjectOverview: "bg-decorative5-very-subdued",
+} as const;
+
+type NewsletterProps =
+  SectionProps<"NationalCurriculumInsightsNewsletterSection"> & {
+    variant: keyof typeof newsletterBackground;
+  };
 
 export const NationalCurriculumInsightsNewsletter = ({
   section,
-  data,
-}: ContextualSectionProps<"NationalCurriculumInsightsNewsletterSection">) => {
+  variant,
+}: NewsletterProps) => {
+  const { trackCtaClicked, section: analyticsSection } =
+    useNationalCurriculumInsightsAnalytics();
   const [name, setName] = useState("");
   const [role, setRole] = useState("");
   const [schoolNotListed, setSchoolNotListed] = useState(false);
@@ -54,7 +68,8 @@ export const NationalCurriculumInsightsNewsletter = ({
     hubspotPortalId: INSIGHTS_NEWSLETTER_PORTAL_ID,
   });
   const { track } = useAnalytics();
-  const isGuidance = data.route.kind === "guidance";
+  const schoolRequired = !schoolNotListed;
+  const schoolFieldError = schoolRequired ? fieldErrors.schoolOrg : undefined;
   const {
     schools,
     schoolPickerInputValue,
@@ -78,15 +93,21 @@ export const NationalCurriculumInsightsNewsletter = ({
       eduRole: role,
     });
 
-    if (!result.success) {
-      setFieldErrors(
-        Object.fromEntries(
-          result.error.issues.map((issue) => [
+    const schoolError =
+      schoolRequired && !schoolPickerInputValue.trim()
+        ? "Enter your school or organisation or tick ‘My school isn’t listed’"
+        : undefined;
+
+    if (!result.success || schoolError) {
+      setFieldErrors({
+        ...Object.fromEntries(
+          (result.error?.issues ?? []).map((issue) => [
             String(issue.path[0] ?? "form"),
             issue.message,
           ]),
         ),
-      );
+        ...(schoolError ? { schoolOrg: schoolError } : {}),
+      });
       return;
     }
 
@@ -96,7 +117,6 @@ export const NationalCurriculumInsightsNewsletter = ({
       await submitNewsletter({
         name,
         email,
-        userRole: "",
         eduRole: insightsNewsletterRoleValue(role),
         schoolName: schoolNotListed ? "notListed" : schoolPickerInputValue,
       });
@@ -114,7 +134,7 @@ export const NationalCurriculumInsightsNewsletter = ({
       $boxSizing="border-box"
       as="section"
       id="sign-up"
-      $background={isGuidance ? "bg-primary" : "bg-decorative5-very-subdued"}
+      $background={newsletterBackground[variant]}
       $ph={["spacing-20", "spacing-40"]}
       $pv={["spacing-48", "spacing-40", "spacing-48"]}
       $borderRadius="border-radius-l"
@@ -125,40 +145,40 @@ export const NationalCurriculumInsightsNewsletter = ({
         $mh="auto"
         $width="100%"
         $maxWidth="spacing-1280"
-        $ph={["spacing-0", "spacing-0", "spacing-100"]}
+        $ph={[
+          "spacing-0",
+          "spacing-0",
+          variant === "plain" ? "spacing-80" : "spacing-40",
+        ]}
       >
-        <OakGrid
-          $gridTemplateColumns={[
-            "minmax(0, 1fr)",
-            "minmax(0, 1fr)",
-            "minmax(0, 8fr) minmax(0, 7fr)",
-          ]}
-          $gridTemplateRows={["auto auto auto", "auto auto auto", "auto 1fr"]}
-          $cg="spacing-40"
-          $rg={["spacing-20", "spacing-16"]}
-          $alignItems="start"
+        <OakFlex
+          $pr={["spacing-0", "spacing-0", "spacing-56"]}
+          $flexDirection={["column", "column", "row"]}
+          $gap="spacing-40"
+          $alignItems="center"
         >
-          <OakGridArea
-            $colSpan={1}
-            $colStart={1}
-            $rowStart={1}
+          <OakFlex
             $width="100%"
             $maxWidth={["100%", "spacing-800", "100%"]}
-            $mh="auto"
+            $minWidth="spacing-0"
             $flexDirection="column"
             $gap="spacing-16"
           >
             <OakFlex $alignItems="center" $gap="spacing-12">
-              <OakImage
-                src={imageUrl(
-                  section.illustration,
-                  insightsAssetUrl("newsletter"),
-                )}
-                alt={imageAlt(section.illustration)}
-                style={{ width: 60, height: 50 }}
-                $objectFit="contain"
-                aria-hidden={section.illustration.isPresentational || undefined}
-              />
+              <OakFlex $flexShrink={0}>
+                <OakImage
+                  src={imageUrl(
+                    section.illustration,
+                    insightsAssetUrl("newsletter"),
+                  )}
+                  alt={imageAlt(section.illustration)}
+                  style={{ width: 60, height: 50 }}
+                  $objectFit="contain"
+                  aria-hidden={
+                    section.illustration.isPresentational || undefined
+                  }
+                />
+              </OakFlex>
               <OakHeading
                 tag="h2"
                 id="national-curriculum-insights-newsletter-heading"
@@ -167,66 +187,49 @@ export const NationalCurriculumInsightsNewsletter = ({
                 {section.heading}
               </OakHeading>
             </OakFlex>
-            <OakP
-              $font={isGuidance ? "body-1-bold" : "heading-7"}
-              $mv="spacing-0"
-            >
-              {section.introduction}
-            </OakP>
-          </OakGridArea>
-          <OakGridArea
-            $colSpan={1}
-            $colStart={1}
-            $rowStart={[3, 2, 2]}
-            $width="100%"
-            $maxWidth={["100%", "spacing-800", "100%"]}
-            $mh="auto"
-            $flexDirection="column"
-            $gap="spacing-16"
-          >
-            <OakP $font={isGuidance ? "body-1" : "body-2"} $mv="spacing-0">
-              {section.benefitsHeading ?? "Sign up now for:"}
-            </OakP>
-            <OakUL
-              $display="flex"
-              $flexDirection="column"
-              $gap="spacing-16"
-              $ma="spacing-0"
-              $pl="spacing-24"
-            >
-              {section.benefits.map((benefit) => (
-                <li key={benefit}>
-                  <OakP
-                    $font={isGuidance ? "body-1" : "body-2"}
-                    $mv="spacing-0"
-                  >
-                    {benefit}
-                  </OakP>
-                </li>
-              ))}
-            </OakUL>
-            <PortableTextWithDefaults
-              value={section.privacyPortableText}
-              components={
-                isGuidance ? guidancePortableTextComponents : undefined
-              }
-            />
-          </OakGridArea>
+            <OakFlex $flexDirection="column" $gap="spacing-24">
+              <OakP
+                $font={variant === "plain" ? "body-1-bold" : "heading-7"}
+                $mv="spacing-0"
+              >
+                {section.introduction}
+              </OakP>
+              <OakP $font="body-1" $mv="spacing-0">
+                {section.benefitsHeading ?? "Sign up now for:"}
+              </OakP>
+              <OakUL
+                $display="flex"
+                $flexDirection="column"
+                $gap="spacing-12"
+                $ma="spacing-0"
+                $pl="spacing-24"
+              >
+                {section.benefits.map((benefit) => (
+                  <li key={benefit}>
+                    <OakP $font="body-1" $mv="spacing-0">
+                      {benefit}
+                    </OakP>
+                  </li>
+                ))}
+              </OakUL>
+              <PortableTextWithDefaults
+                value={section.privacyPortableText}
+                components={guidancePortableTextComponents}
+              />
+            </OakFlex>
+          </OakFlex>
 
-          <OakGridArea
-            $colSpan={1}
-            $colStart={[1, 1, 2]}
-            $rowStart={[2, 3, 1]}
-            $rowSpan={[1, 1, 2]}
+          <OakFlex
             $width="100%"
             $maxWidth={["100%", "spacing-640", "spacing-480"]}
-            $mh="auto"
-            $mt={["spacing-24", "spacing-32", "spacing-0"]}
+            $flexShrink={0}
             as="form"
+            $position="relative"
+            $zIndex={0}
+            noValidate
             onSubmit={onSubmit}
             $gap="spacing-48"
             $flexDirection="column"
-            data-form-id={section.formId ?? undefined}
           >
             <OakInputWithLabel
               label="Name"
@@ -243,32 +246,66 @@ export const NationalCurriculumInsightsNewsletter = ({
               <NationalCurriculumInsightsSelect
                 id="insights-newsletter-role"
                 name="role"
-                label="Role"
-                placeholder="Select your role"
+                label="Role (required)"
+                placeholder={"Select your role"}
                 options={EDU_ROLES.map((option) => ({
                   label: option,
                   value: option,
                 }))}
                 value={role}
-                onChange={setRole}
+                onChange={(value) => {
+                  setRole(value);
+                  trackCtaClicked({
+                    sectionType: "newsletter",
+                    sectionId: analyticsSection?.sectionId ?? "newsletter",
+                    ctaId: "newsletter-role-selection",
+                    ctaText: value,
+                    ctaAction: "select",
+                    componentType: "signup_form",
+                  });
+                }}
                 error={fieldErrors.eduRole}
               />
             </OakBox>
             <OakFlex $flexDirection="column" $gap="spacing-12">
-              <ResourcePageSchoolPicker
-                hasError={false}
-                schools={schools}
-                label="School or organisation"
-                schoolPickerInputValue={schoolPickerInputValue}
-                setSchoolPickerInputValue={(value) => {
-                  setSchoolNotListed(false);
-                  setSchoolPickerInputValue(value);
-                }}
-                setSelectedSchool={setSelectedSchool}
-                required={false}
-                withHomeschool={false}
-                placeholder="Type your school or organisation"
-              />
+              <OakBox>
+                {schoolFieldError && (
+                  <OakBox
+                    id="insights-newsletter-school-error"
+                    role="alert"
+                    aria-live="assertive"
+                    $mb="spacing-20"
+                  >
+                    <OakFieldError>{schoolFieldError}</OakFieldError>
+                  </OakBox>
+                )}
+                <ResourcePageSchoolPicker
+                  hasError={Boolean(schoolFieldError)}
+                  errorId={
+                    schoolFieldError
+                      ? "insights-newsletter-school-error"
+                      : undefined
+                  }
+                  schools={schools}
+                  label="School or organisation"
+                  schoolPickerInputValue={schoolPickerInputValue}
+                  setSchoolPickerInputValue={(value) => {
+                    setSchoolNotListed(false);
+                    setSchoolPickerInputValue(value);
+                  }}
+                  setSelectedSchool={(value) => {
+                    setSelectedSchool(value);
+                    if (value != null) {
+                      trackCtaClicked(
+                        getSchoolSelectionCtaProperties("newsletter"),
+                      );
+                    }
+                  }}
+                  required={schoolRequired}
+                  withHomeschool={false}
+                  placeholder="Type your school or organisation"
+                />
+              </OakBox>
               <OakCheckBox
                 checkboxBorderRadius="border-radius-square"
                 id="insights-newsletter-school-not-listed"
@@ -278,6 +315,14 @@ export const NationalCurriculumInsightsNewsletter = ({
                 checked={schoolNotListed}
                 onChange={(event) => {
                   const isChecked = event.target.checked;
+                  trackCtaClicked({
+                    sectionType: "newsletter",
+                    sectionId: analyticsSection?.sectionId ?? "newsletter",
+                    ctaId: "newsletter-school-not-listed",
+                    ctaText: "My school isn't listed",
+                    ctaAction: isChecked ? "select" : "deselect",
+                    componentType: "signup_form",
+                  });
                   setSchoolNotListed(isChecked);
                   if (isChecked) {
                     setSelectedSchool(undefined);
@@ -298,6 +343,16 @@ export const NationalCurriculumInsightsNewsletter = ({
               autocomplete="email"
             />
             <OakPrimaryButton
+              onClick={() =>
+                trackCtaClicked({
+                  sectionType: "newsletter",
+                  sectionId: analyticsSection?.sectionId ?? "newsletter",
+                  ctaId: "newsletter-submit",
+                  ctaText: section.buttonLabel,
+                  ctaAction: "submit",
+                  componentType: "signup_form",
+                })
+              }
               type="submit"
               iconName="arrow-right"
               isTrailingIcon
@@ -328,8 +383,8 @@ export const NationalCurriculumInsightsNewsletter = ({
                 {successMessage}
               </OakP>
             </OakBox>
-          </OakGridArea>
-        </OakGrid>
+          </OakFlex>
+        </OakFlex>
       </OakBox>
     </OakBox>
   );

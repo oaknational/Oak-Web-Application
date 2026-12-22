@@ -200,6 +200,9 @@ export default async (phase: NextConfig["phase"]): Promise<NextConfig> => {
     },
     outputFileTracingIncludes: {
       "**/*": ["node_modules/@swc/core/**/*", "node_modules/@swc/helpers/**/*"],
+      "/api/national-curriculum-insights/download": [
+        "./src/pages-helpers/national-curriculum-insights/docx/template.docx/**/*",
+      ],
     },
 
     // See <https://github.com/vercel/next.js/issues/40183#issuecomment-3063588870>
@@ -433,6 +436,19 @@ export default async (phase: NextConfig["phase"]): Promise<NextConfig> => {
           source: "/campaigns/curriculum-and-assessment-review",
           destination: "/curriculum-change-explained/guidance",
           permanent: true,
+        },
+        // Keep Insights pages hidden until launch, while allowing draft previews.
+        {
+          source: "/curriculum-change-explained/:path((?!guidance(?:/|$)).*)?",
+          destination: "/curriculum-change-explained/guidance",
+          permanent: false,
+          has: [
+            {
+              type: "host" as const,
+              value: String.raw`www\.thenational\.academy`,
+            },
+          ],
+          missing: [{ type: "cookie" as const, key: "__prerender_bypass" }],
         },
       ];
 

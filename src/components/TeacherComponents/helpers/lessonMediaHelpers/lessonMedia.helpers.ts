@@ -1,3 +1,8 @@
+import {
+  FeaturesCamel,
+  MediaClipsRecordCamel,
+} from "@oaknational/oak-curriculum-schema";
+
 import type {
   MediaClip,
   MediaClipListCamelCase,
@@ -40,6 +45,12 @@ export const getInitialCurrentClip = (
   } else {
     return listOfAllClips[0];
   }
+};
+
+export const getMediaClipsContainMP3 = (clips: MediaClip[]) => {
+  return Object.values(clips).some(
+    (clip) => clip?.mediaObject?.format === "mp3",
+  );
 };
 
 type LearningCycleVideosTitleMap = {
@@ -88,4 +99,74 @@ export const createLearningCycleVideosTitleMap = ({
   });
 
   return learningCycleVideosTitleMap;
+};
+
+type FeaturesWithRestriciton = FeaturesCamel & {
+  agfRestrictedDownload?: boolean;
+};
+export const getMediaClipCylesForDownload = ({
+  features,
+  mediaClips,
+}: {
+  features?: FeaturesWithRestriciton | null;
+  mediaClips: MediaClipsRecordCamel | null;
+}) => {
+  const isRestrictedDownload = features?.agfRestrictedDownload;
+
+  return {
+    hasIntro: Boolean(mediaClips?.["intro"]?.length) && !isRestrictedDownload,
+    hasCycle1: Boolean(mediaClips?.["cycle1"]?.length) && !isRestrictedDownload,
+    hasCycle2: Boolean(mediaClips?.["cycle2"]?.length) && !isRestrictedDownload,
+    hasCycle3: Boolean(mediaClips?.["cycle3"]?.length) && !isRestrictedDownload,
+    hasCycle4: Boolean(mediaClips?.["cycle4"]?.length) && !isRestrictedDownload,
+  };
+};
+
+const mediaClipCycleKeysByDownloadType = {
+  intro: "intro",
+  "cycle-1": "cycle1",
+  "cycle-2": "cycle2",
+  "cycle-3": "cycle3",
+  "cycle-4": "cycle4",
+} as const;
+
+/**
+ * Adds the clip count and total bytes to media clip downloads
+ */
+export const addMediaClipDownloadStats = <T extends { type: string }>(
+  downloads: T[],
+  mediaClips: MediaClipsRecordCamel | null,
+): (T & { size?: number; clipCount?: number })[] =>
+  downloads.map((download) => {
+    const cycleKey =
+      mediaClipCycleKeysByDownloadType[
+        download.type as keyof typeof mediaClipCycleKeysByDownloadType
+      ];
+    const clips = cycleKey ? mediaClips?.[cycleKey] : undefined;
+    if (!clips?.length) {
+      return download;
+    }
+    return {
+      ...download,
+      clipCount: clips.length,
+      size: clips.reduce((total, clip) => total + clip.mediaObject.bytes, 0),
+    };
+  });
+
+const getMp3MediaClips = (mediaClips: MediaClipsRecordCamel) => {
+  return Object.entries(mediaClips).reduce((acc, [cycle, clips]) => {
+    const mp3Clips = clips.filter((clip) => clip.mediaObject.format === "mp3");
+    acc[cycle] = mp3Clips;
+    return acc;
+  }, mediaClips);
+};
+
+export const getValidMediaClips = (
+  mediaClips: MediaClipsRecordCamel,
+  isMFL: boolean,
+) => {
+  const mflMediaClips = isMFL ? (mediaClips ?? {}) : {};
+  const mp3MediaClips = getMp3MediaClips(mflMediaClips);
+
+  return mp3MediaClips;
 };

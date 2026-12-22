@@ -1,4 +1,4 @@
-import { NextPage, GetServerSideProps } from "next";
+import { GetStaticProps, GetStaticPropsResult, NextPage } from "next";
 import {
   OakFlex,
   OakHeading,
@@ -9,7 +9,6 @@ import { getSeoProps } from "@/browser-lib/seo/getSeoProps";
 import curriculumApi2023 from "@/node-lib/curriculum-api-2023";
 import Layout from "@/components/AppComponents/AppLayout";
 import { TopNavProps } from "@/components/AppComponents/TopNav/TopNav";
-import { isFeatureFlagEnabledServer } from "@/utils/featureFlagChecks/server";
 import { TeacherBrowseAnalyticsStoreProvider } from "@/context/TeacherBrowseAnalytics/TeacherBrowseAnalyticsProvider";
 import CMSClient from "@/node-lib/cms";
 import {
@@ -20,9 +19,9 @@ import {
 import { AboutUsLayout } from "@/components/GenericPagesComponents/AboutUsLayout";
 import JoinResearchPanelPageHeader from "@/components/GenericPagesComponents/JoinResearchPanelHeader";
 import JoinResearchPanelPeople from "@/components/GenericPagesComponents/JoinResearchPanelPeople";
-import JoinResearchPanelInfo from "@/components/GenericPagesComponents/JoinResearchPanelInfo";
+import ImageTextSplitSection from "@/components/GenericPagesComponents/ImageTextSplitSection";
 import JoinResearchPanelJourney from "@/components/GenericPagesComponents/JoinResearchPanelJourney";
-import JoinResearchPanelFaqs from "@/components/GenericPagesComponents/JoinResearchPanelFaqs";
+import FaqsSection from "@/components/GenericPagesComponents/FaqsSection";
 import TrackScrolledTo from "@/components/SharedComponents/TrackScrolledTo";
 import JoinResearchPanelCallout from "@/components/GenericPagesComponents/JoinResearchPanelCallout";
 import { SerializedBlogPostPreview } from "@/common-lib/cms-types/blog";
@@ -30,6 +29,7 @@ import { BlogsPreview } from "@/components/GenericPagesComponents/BlogsPreview/B
 import { serializeDate } from "@/utils/serializeDate";
 import { NewGutterMaxWidth } from "@/components/GenericPagesComponents/NewGutterMaxWidth";
 import { getLinkHref } from "@/utils/portableText/resolveInternalHref";
+import getPageProps from "@/node-lib/getPageProps";
 
 const pageComponents: {
   [K in JoinResearchPanelPageBlockType]: (
@@ -39,7 +39,7 @@ const pageComponents: {
 } = {
   JoinResearchPanelPageHeader: JoinResearchPanelPageHeader,
   JoinResearchPanelPageCallout: JoinResearchPanelCallout,
-  JoinResearchPanelPageInfo: JoinResearchPanelInfo,
+  JoinResearchPanelPageInfo: ImageTextSplitSection,
   JoinResearchPanelPageJourney: JoinResearchPanelJourney,
   JoinResearchPanelPagePeople: JoinResearchPanelPeople,
   JoinResearchPanelPageBlogsPreview: (block, blogs) => (
@@ -54,7 +54,7 @@ const pageComponents: {
   JoinResearchPanelPageFaqs: (block) => (
     <>
       <TrackScrolledTo eventKey="join_research_panel_faqs" />
-      <JoinResearchPanelFaqs items={block.items} />
+      <FaqsSection items={block.items} />
     </>
   ),
   JoinResearchPanelPageContactUs: (
@@ -106,52 +106,56 @@ export const AboutUsJoinResearchPanel: NextPage<
         topNavProps={topNav}
       >
         <AboutUsLayout showNewsletter={false}>
-          {pageData.content.blocks.map((block, i) => {
-            return (
-              <div key={`${block.__typename}-${i}`}>
-                {renderBlock(block, pageData.blogs)}
-              </div>
-            );
-          })}
+          <OakFlex
+            $flexDirection="column"
+            $gap={["spacing-56", "spacing-80", "spacing-80"]}
+          >
+            {pageData.content.blocks.map((block, i) => {
+              return (
+                <div key={`${block.__typename}-${i}`}>
+                  {renderBlock(block, pageData.blogs)}
+                </div>
+              );
+            })}
+          </OakFlex>
         </AboutUsLayout>
       </Layout>
     </TeacherBrowseAnalyticsStoreProvider>
   );
 };
 
-export const getServerSideProps: GetServerSideProps<
+export const getStaticProps: GetStaticProps<
   AboutUsJoinResearchPanelPageProps
 > = async (context) => {
-  const isEnabled = await isFeatureFlagEnabledServer(
-    context.req.cookies,
-    "join-research-panel",
-  );
-  if (!isEnabled) {
-    return { notFound: true };
-  }
+  return getPageProps({
+    page: "about-join-research-panel::getStaticProps",
+    context,
+    getProps: async () => {
+      const isPreviewMode = context.preview === true;
 
-  const isPreviewMode = context.preview === true;
+      const pageData = await CMSClient.joinResearchPanelPage({
+        previewMode: isPreviewMode,
+        blogCategorySlug: "research-and-insights",
+      });
 
-  const pageData = await CMSClient.joinResearchPanelPage({
-    previewMode: isPreviewMode,
-    blogCategorySlug: "research-and-insights",
-  });
+      if (!pageData) {
+        return { notFound: true };
+      }
 
-  if (!pageData) {
-    return { notFound: true };
-  }
+      const topNav = await curriculumApi2023.topNav();
 
-  const topNav = await curriculumApi2023.topNav();
-
-  return {
-    props: {
-      pageData: {
-        ...pageData,
-        blogs: pageData.blogs.map((blog) => serializeDate(blog)),
-      },
-      topNav,
+      const results: GetStaticPropsResult<AboutUsJoinResearchPanelPageProps> = {
+        props: {
+          pageData: {
+            ...pageData,
+            blogs: pageData.blogs.map((blog) => serializeDate(blog)),
+          },
+          topNav,
+        },
+      };
+      return results;
     },
-  };
+  });
 };
 
 export default AboutUsJoinResearchPanel;

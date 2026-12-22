@@ -1,7 +1,8 @@
 import { z } from "zod";
 
 import sdk from "./sdk";
-import lessonOverviewQuery from "./queries/lessonOverview/lessonOverview.query";
+import canonicalLessonOverviewQuery from "./queries/canonicalLessonOverview/canonicalLessonOverview.query";
+import canonicalLessonMediaQuery from "./queries/canonicalLessonMedia/canonicalLessonMedia.query";
 import teachersLessonOverviewQuery from "./queries/teachersLessonOverview/teachersLessonOverview.query";
 import lessonListingQuery from "./queries/lessonListing/lessonListing.query";
 import subjectListingQuery from "./queries/subjectListing/subjectListing.query";
@@ -22,9 +23,6 @@ import { pupilSubjectListingQuery } from "./queries/pupilSubjectListing/pupilSub
 import teachersSitemap from "./queries/teachersSitemap/teacherSitemap.query";
 import pupilsSitemap from "./queries/pupilsSitemap/pupilsSitemap.query";
 import refreshedMVTimeQuery from "./queries/refreshedMVTime/refreshedMvTime.query";
-import teacherPreviewLessonQuery from "./queries/teacherPreviewLesson/teacherPreviewLesson.query";
-import teachersPreviewUnitListingQuery from "./queries/teacherPreviewUnitListing/teacherPreviewUnitListing.query";
-import teachersPreviewLessonListingQuery from "./queries/teacherPreviewLessonListing/teacherPreviewLessonListing.query";
 import curriculumSequenceQuery from "./queries/curriculumSequence/curriculumSequence.query";
 import curriculumSequenceSlugsQuery from "./queries/curriculumSequenceSlugs/curriculumSequenceSlugs.query";
 import { lessonMediaClipsQuery } from "./queries/lessonMediaClips/lessonMediaClips.query";
@@ -42,6 +40,9 @@ import topNavQuery from "./queries/topNav/topNav.query";
 import eyfsPageQuery from "./queries/eyfs/eyfsPage.query";
 import teachersUnitOverviewQuery from "./queries/teachersUnitOverview/teachersUnitOverview.query";
 import teachersUnitProgrammeQuery from "./queries/teachersUnitOverview/teachersUnitProgramme.query";
+import searchPageResponseSchema, {
+  genericFilteringGroup,
+} from "./queries/searchPage/searchPage.schema";
 
 export const keyStageSchema = z.object({
   slug: z.string(),
@@ -54,25 +55,6 @@ const keyStagesData = z.object({
   keyStages: z.array(keyStageSchema),
 });
 
-const genericFilteringGroup = z.object({
-  title: z.string(),
-  slug: z.string(),
-  displayOrder: z.number().optional(),
-});
-
-const contentTypesSchema = z.object({
-  slug: z.union([z.literal("unit"), z.literal("lesson")]),
-  title: z.union([z.literal("Units"), z.literal("Lessons")]),
-});
-
-export const searchPageSchema = z.object({
-  keyStages: z.array(keyStageSchema),
-  subjects: z.array(genericFilteringGroup),
-  contentTypes: z.array(contentTypesSchema),
-  examBoards: z.array(genericFilteringGroup),
-  yearGroups: z.array(genericFilteringGroup),
-});
-
 export type Phase = z.infer<typeof genericFilteringGroup>;
 export type Subject = z.infer<typeof genericFilteringGroup>;
 export type KS4Option = z.infer<typeof genericFilteringGroup>;
@@ -82,7 +64,7 @@ export type CurriculumPhaseOptions = z.infer<
 export type CurriculumPhaseOption = CurriculumPhaseOptions[number];
 export type KeyStagesData = z.infer<typeof keyStagesData>;
 export type CurriculumOverviewMVData = z.infer<typeof curriculumOverviewSchema>;
-export type SearchPageData = z.infer<typeof searchPageSchema>;
+export type SearchPageData = z.infer<typeof searchPageResponseSchema>;
 
 export type CurriculumDownloadsTabData = { urls: string[] };
 
@@ -119,8 +101,9 @@ const curriculumApi2023 = {
   lessonListing: lessonListingQuery(sdk),
   lessonDownloads: lessonDownloadsQuery(sdk),
   lessonMediaClips: lessonMediaClipsQuery(sdk),
+  canonicalLessonMedia: canonicalLessonMediaQuery(sdk),
   lessonShare: lessonShareQuery(sdk),
-  lessonOverview: lessonOverviewQuery(sdk),
+  canonicalLessonOverview: canonicalLessonOverviewQuery(sdk),
   teachersLessonOverview: teachersLessonOverviewQuery(sdk),
   pupilLessonQuery: pupilLessonQuery(sdk),
   pupilCanonicalLessonRedirectQuery: pupilCanonicalLessonRedirectQuery(sdk),
@@ -148,12 +131,8 @@ const curriculumApi2023 = {
     });
     return keyStagesData.parse(keyStages);
   },
-  teacherPreviewLesson: teacherPreviewLessonQuery(sdk),
-  teachersPreviewUnitListing: teachersPreviewUnitListingQuery(sdk),
-  teacherPreviewLessonListing: teachersPreviewLessonListingQuery(sdk),
   betaLessonMediaClipsQuery: betaLessonMediaClipsQuery(sdk),
   teachersSitemap: teachersSitemap(sdk),
-
   topNav: topNavQuery(sdk),
   eyfsPage: eyfsPageQuery(sdk),
   teachersUnitOverview: teachersUnitOverviewQuery(sdk),

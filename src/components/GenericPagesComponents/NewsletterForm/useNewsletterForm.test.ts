@@ -39,7 +39,7 @@ describe("useNewsletterForm", () => {
         hubspotPortalId: "campaign-portal",
       }),
     );
-    result.current.onSubmit({ email: "test", name: "", userRole: "" });
+    result.current.onSubmit({ email: "test", name: "", eduRole: "" });
     expect(hubspotSubmitForm).toHaveBeenCalledWith({
       hubspotFormId: "campaign-form",
       hubspotPortalId: "campaign-portal",
@@ -52,7 +52,7 @@ describe("useNewsletterForm", () => {
     const data: NewsletterHubspotFormData = {
       email: "test",
       name: "sdfo9dfj",
-      userRole: "Teacher",
+      eduRole: "Teacher",
     };
     result.current.onSubmit(data);
     const newsletterPayload = getHubspotNewsletterPayload({
@@ -66,7 +66,7 @@ describe("useNewsletterForm", () => {
   });
   test("should call analytics.identify() with email", () => {
     const { result } = renderHook(() => useNewsletterForm());
-    result.current.onSubmit({ email: "test", name: "", userRole: "" });
+    result.current.onSubmit({ email: "test", name: "", eduRole: "" });
 
     expect(identify).toHaveBeenCalledWith(
       testPosthogDistinctId,
@@ -82,7 +82,7 @@ describe("useNewsletterForm", () => {
      * but we still want to create a contact.
      */
     const { result } = renderHook(() => useNewsletterForm());
-    result.current.onSubmit({ emailTextOnly: "test", name: "", userRole: "" });
+    result.current.onSubmit({ emailTextOnly: "test", name: "", eduRole: "" });
 
     expect(identify).toHaveBeenCalledWith(
       testPosthogDistinctId,

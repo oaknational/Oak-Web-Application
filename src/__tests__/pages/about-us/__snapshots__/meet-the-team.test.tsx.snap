@@ -708,6 +708,42 @@ exports[`pages/about/meet-the-team.tsx renders 1`] = `
   white-space: nowrap;
 }
 
+.c21 {
+  object-fit: contain;
+}
+
+.c36 {
+  filter: invert(10%) sepia(1%) saturate(236%) hue-rotate(314deg) brightness(95%) contrast(91%);
+  object-fit: contain;
+}
+
+.c54 {
+  filter: invert(98%) sepia(98%) saturate(0%) hue-rotate(328deg) brightness(102%) contrast(102%);
+  object-fit: contain;
+}
+
+.c198 {
+  filter: brightness(0) saturate(100%) invert(85%) sepia(7%) saturate(1206%) hue-rotate(70deg) brightness(110%) contrast(90%);
+  object-fit: fill;
+}
+
+.c27 {
+  background-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9Im5vbmUiIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHBhdGggZmlsbD0iIzIyMiIgZD0iTTI4Ljc3OSAxOS4xNzZhMjcuMTkxIDI3LjE5MSAwIDAgMC0zLjggMS42IDE2LjcgMTYuNyAwIDAgMC03LjEgOC40YzAgLjEtLjEuMi0uMS4zLS43IDIuNC0uNiAyIDEuMyAyLjMgMS45LjMgMSAuNSAxIDEuMy0uMSA4LjggNC4xIDE1LjEgMTEuNCAxOS42YTEuNSAxLjUgMCAwIDAgMS43LjJjNS43LTIuNiA5LjMtNyAxMC4zLTEzLjJhMSAxIDAgMCAxIDEtMWwzLS4yYy44IDAgMS4zLjIgMS4yIDEuMmExNy45IDE3LjkgMCAwIDEtMy4yIDkuMiAyMy43IDIzLjcgMCAwIDEtMTAuOSA5LjEgNS40MDEgNS40MDEgMCAwIDEtNC41LS4yIDI2LjI5OCAyNi4yOTggMCAwIDEtOC41LTYuNiAyNS45IDI1LjkgMCAwIDEtNi40LTE0LjRjMC0uNi0uMi0uNy0uOC0uOC0yLjUtLjQtMi41LS4xLTIuMy0yLjlhMTkuMyAxOS4zIDAgMCAxIDEwLjgtMTYuNiAzOC45OTkgMzguOTk5IDAgMCAxIDUuNy0yLjEgMi4xIDIuMSAwIDAgMCAuOS0xLjMgMTQuMSAxNC4xIDAgMCAxIDMuNS02LjNsLjMtLjNjMS45LTIgMi42LTIgNC4zLjJsLjQuNWMxLjEgMS4xIDEgMS41LS4xIDIuNmExMS45IDExLjkgMCAwIDAtMy4yIDQuNCAxNi45IDE2LjkgMCAwIDEgNy41IDIuM2M1LjcgMy41IDkuMiA4LjMgOS45IDE1IC4wMTYuOTAxLS4wMTcgMS44MDItLjEgMi43IDAgLjgtLjYgMS0xLjIgMS4yYTE2LjEgMTYuMSAwIDAgMS0xMS0uNyAxNy45MDEgMTcuOTAxIDAgMCAxLTEwLjktMTMuNiA5Ljc5NiA5Ljc5NiAwIDAgMS0uMS0xLjlabTE4LjEgMTIuMmMuNC01LjUtNi45LTEyLjYtMTMtMTIuMS41IDYuNSA3LjYgMTIuOCAxMyAxMi4xWiIgb3BhY2l0eT0iLjEiLz48L3N2Zz4=);
+  background-color: #e7f6f5;
+  background-size: 4rem;
+  background-position: center;
+  background-repeat: no-repeat;
+  object-fit: contain;
+}
+
+.c165 {
+  position: absolute;
+  top: 0rem;
+  left: 0rem;
+  font-family: --var(google-font),Lexend,sans-serif;
+  transition: all 0.3s ease;
+}
+
 .c1 {
   display: flex;
   flex-direction: column;
@@ -1026,14 +1062,6 @@ exports[`pages/about/meet-the-team.tsx renders 1`] = `
   letter-spacing: -0.005rem;
 }
 
-.c165 {
-  position: absolute;
-  top: 0rem;
-  left: 0rem;
-  font-family: --var(google-font),Lexend,sans-serif;
-  transition: all 0.3s ease;
-}
-
 .c7 {
   background: none;
   color: inherit;
@@ -1276,34 +1304,6 @@ exports[`pages/about/meet-the-team.tsx renders 1`] = `
 .c160:disabled {
   pointer-events: none;
   cursor: default;
-}
-
-.c21 {
-  object-fit: contain;
-}
-
-.c36 {
-  filter: invert(10%) sepia(1%) saturate(236%) hue-rotate(314deg) brightness(95%) contrast(91%);
-  object-fit: contain;
-}
-
-.c54 {
-  filter: invert(98%) sepia(98%) saturate(0%) hue-rotate(328deg) brightness(102%) contrast(102%);
-  object-fit: contain;
-}
-
-.c198 {
-  filter: brightness(0) saturate(100%) invert(85%) sepia(7%) saturate(1206%) hue-rotate(70deg) brightness(110%) contrast(90%);
-  object-fit: fill;
-}
-
-.c27 {
-  background-image: url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIGZpbGw9Im5vbmUiIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHBhdGggZmlsbD0iIzIyMiIgZD0iTTI4Ljc3OSAxOS4xNzZhMjcuMTkxIDI3LjE5MSAwIDAgMC0zLjggMS42IDE2LjcgMTYuNyAwIDAgMC03LjEgOC40YzAgLjEtLjEuMi0uMS4zLS43IDIuNC0uNiAyIDEuMyAyLjMgMS45LjMgMSAuNSAxIDEuMy0uMSA4LjggNC4xIDE1LjEgMTEuNCAxOS42YTEuNSAxLjUgMCAwIDAgMS43LjJjNS43LTIuNiA5LjMtNyAxMC4zLTEzLjJhMSAxIDAgMCAxIDEtMWwzLS4yYy44IDAgMS4zLjIgMS4yIDEuMmExNy45IDE3LjkgMCAwIDEtMy4yIDkuMiAyMy43IDIzLjcgMCAwIDEtMTAuOSA5LjEgNS40MDEgNS40MDEgMCAwIDEtNC41LS4yIDI2LjI5OCAyNi4yOTggMCAwIDEtOC41LTYuNiAyNS45IDI1LjkgMCAwIDEtNi40LTE0LjRjMC0uNi0uMi0uNy0uOC0uOC0yLjUtLjQtMi41LS4xLTIuMy0yLjlhMTkuMyAxOS4zIDAgMCAxIDEwLjgtMTYuNiAzOC45OTkgMzguOTk5IDAgMCAxIDUuNy0yLjEgMi4xIDIuMSAwIDAgMCAuOS0xLjMgMTQuMSAxNC4xIDAgMCAxIDMuNS02LjNsLjMtLjNjMS45LTIgMi42LTIgNC4zLjJsLjQuNWMxLjEgMS4xIDEgMS41LS4xIDIuNmExMS45IDExLjkgMCAwIDAtMy4yIDQuNCAxNi45IDE2LjkgMCAwIDEgNy41IDIuM2M1LjcgMy41IDkuMiA4LjMgOS45IDE1IC4wMTYuOTAxLS4wMTcgMS44MDItLjEgMi43IDAgLjgtLjYgMS0xLjIgMS4yYTE2LjEgMTYuMSAwIDAgMS0xMS0uNyAxNy45MDEgMTcuOTAxIDAgMCAxLTEwLjktMTMuNiA5Ljc5NiA5Ljc5NiAwIDAgMS0uMS0xLjlabTE4LjEgMTIuMmMuNC01LjUtNi45LTEyLjYtMTMtMTIuMS41IDYuNSA3LjYgMTIuOCAxMyAxMi4xWiIgb3BhY2l0eT0iLjEiLz48L3N2Zz4=);
-  background-color: #e7f6f5;
-  background-size: 4rem;
-  background-position: center;
-  background-repeat: no-repeat;
-  object-fit: contain;
 }
 
 .c177 {
@@ -2027,7 +2027,7 @@ exports[`pages/about/meet-the-team.tsx renders 1`] = `
   background: #ffffff;
 }
 
-.c149:focus {
+.c149:focus-visible {
   box-shadow: 0 0 0 0.125rem rgba(255, 229, 85, 100%),0 0 0 0.3rem rgba(87, 87, 87, 100%);
 }
 
@@ -2036,7 +2036,8 @@ exports[`pages/about/meet-the-team.tsx renders 1`] = `
   appearance: base-select;
   border-bottom-left-radius: 0.25rem;
   border-bottom-right-radius: 0.25rem;
-  overflow: visible;
+  max-height: 220px;
+  overflow-y: auto;
   border: 0.125rem solid;
   border-color: #222222;
   border-radius: 0.25rem;
@@ -2095,15 +2096,20 @@ exports[`pages/about/meet-the-team.tsx renders 1`] = `
   outline: none;
   font: 1rem;
   font-weight: 300;
-  border-radius: 0.125rem;
+  border-radius: 0.25rem;
   padding-left: 1rem;
   padding-right: 1rem;
   padding-top: 0.5rem;
   padding-bottom: 0.5rem;
 }
 
-.c150:focus {
-  box-shadow: 0 0 0 0.125rem rgba(255, 229, 85, 100%),0 0 0 0.3rem rgba(87, 87, 87, 100%);
+.c150:checked:not(:disabled) {
+  background: #222222;
+  color: #ffffff;
+}
+
+.c150:focus-visible {
+  box-shadow: inset 0 0 0 0.125rem #575757,inset 0 0 0 0.3rem #ffe555;
 }
 
 .c150:disabled {
@@ -2112,7 +2118,7 @@ exports[`pages/about/meet-the-team.tsx renders 1`] = `
   cursor: not-allowed;
 }
 
-.c150:active:not(:disabled) {
+.c150:active:not(:disabled):not(:checked) {
   background: initial;
 }
 
@@ -2127,15 +2133,20 @@ exports[`pages/about/meet-the-team.tsx renders 1`] = `
   outline: none;
   font: 1rem;
   font-weight: 500;
-  border-radius: 0.125rem;
+  border-radius: 0.25rem;
   padding-left: 1rem;
   padding-right: 1rem;
   padding-top: 0.5rem;
   padding-bottom: 0.5rem;
 }
 
-.c151:focus {
-  box-shadow: 0 0 0 0.125rem rgba(255, 229, 85, 100%),0 0 0 0.3rem rgba(87, 87, 87, 100%);
+.c151:checked:not(:disabled) {
+  background: #222222;
+  color: #ffffff;
+}
+
+.c151:focus-visible {
+  box-shadow: inset 0 0 0 0.125rem #575757,inset 0 0 0 0.3rem #ffe555;
 }
 
 .c151:disabled {
@@ -2144,7 +2155,7 @@ exports[`pages/about/meet-the-team.tsx renders 1`] = `
   cursor: not-allowed;
 }
 
-.c151:active:not(:disabled) {
+.c151:active:not(:disabled):not(:checked) {
   background: initial;
 }
 
@@ -4858,6 +4869,7 @@ exports[`pages/about/meet-the-team.tsx renders 1`] = `
                     >
                       <form
                         aria-describedby="react-use-id-test-result-newsletter-form-description"
+                        aria-label="Newsletter signup"
                         class="c68 c137"
                         novalidate=""
                       >
@@ -4944,7 +4956,7 @@ exports[`pages/about/meet-the-team.tsx renders 1`] = `
                         >
                           <label
                             class="c145"
-                            for="react-use-id-test-result-newsletter-signup-userrole"
+                            for="react-use-id-test-result-newsletter-signup-edu-role"
                             id="react-use-id-test-result-role-label"
                             style="top: -1.25rem;"
                           >
@@ -4955,8 +4967,8 @@ exports[`pages/about/meet-the-team.tsx renders 1`] = `
                           >
                             <select
                               class="c149"
-                              id="react-use-id-test-result-newsletter-signup-userrole"
-                              name="userRole"
+                              id="react-use-id-test-result-newsletter-signup-edu-role"
+                              name="eduRole"
                             >
                               <option
                                 class="c150"
@@ -4967,21 +4979,63 @@ exports[`pages/about/meet-the-team.tsx renders 1`] = `
                               </option>
                               <option
                                 class="c151"
-                                value="Teacher"
+                                value="Classroom teacher"
                               >
-                                Teacher
+                                Classroom teacher
+                              </option>
+                              <option
+                                class="c151"
+                                value="Subject lead or head of department"
+                              >
+                                Subject lead or head of department
+                              </option>
+                              <option
+                                class="c151"
+                                value="Senior leader"
+                              >
+                                Senior leader
+                              </option>
+                              <option
+                                class="c151"
+                                value="Headteacher or principal"
+                              >
+                                Headteacher or principal
+                              </option>
+                              <option
+                                class="c151"
+                                value="Trust leader"
+                              >
+                                Trust leader
+                              </option>
+                              <option
+                                class="c151"
+                                value="Teaching assistant or support staff"
+                              >
+                                Teaching assistant or support staff
+                              </option>
+                              <option
+                                class="c151"
+                                value="Trainee Teacher"
+                              >
+                                Trainee teacher
+                              </option>
+                              <option
+                                class="c151"
+                                value="Not in a school"
+                              >
+                                Not in a school
+                              </option>
+                              <option
+                                class="c151"
+                                value="Pupil"
+                              >
+                                Pupil
                               </option>
                               <option
                                 class="c151"
                                 value="Parent"
                               >
                                 Parent
-                              </option>
-                              <option
-                                class="c151"
-                                value="Student"
-                              >
-                                Pupil
                               </option>
                               <option
                                 class="c151"

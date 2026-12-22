@@ -1,14 +1,13 @@
 import { within } from "@testing-library/dom";
 import userEvent from "@testing-library/user-event";
 import { keysToCamelCase } from "zod-to-camel-case";
+import { useFeatureFlagEnabled } from "posthog-js/react";
 
 import { LessonMedia } from "./LessonMedia.view";
 
 import { resolveOakHref } from "@/common-lib/urls";
 import renderWithProviders from "@/__tests__/__helpers__/renderWithProviders";
-import lessonMediaClipsFixtures, {
-  lessonMediaClipsCanonicalFixture,
-} from "@/node-lib/curriculum-api-2023/fixtures/lessonMediaClips.fixture";
+import lessonMediaClipsFixtures from "@/node-lib/curriculum-api-2023/fixtures/lessonMediaClips.fixture";
 import { VideoPlayerProps } from "@/components/SharedComponents/VideoPlayer/VideoPlayer";
 import { MediaClipListCamelCase } from "@/node-lib/curriculum-api-2023/queries/lessonMediaClips/lessonMediaClips.schema";
 import { setUseUserReturn } from "@/__tests__/__helpers__/mockClerk";
@@ -16,8 +15,13 @@ import {
   mockLoggedOut,
   mockGeorestrictedUser,
 } from "@/__tests__/__helpers__/mockUser";
+import { signedOutLoginRequired } from "@/__tests__/__helpers__/mockCopyrightRequirements";
 
 const render = renderWithProviders();
+
+jest.mock("posthog-js/react", () => ({
+  useFeatureFlagEnabled: jest.fn(),
+}));
 
 const lesson = {
   ...lessonMediaClipsFixtures(),
@@ -90,6 +94,8 @@ describe("LessonMedia view", () => {
   beforeEach(() => {
     jest.clearAllMocks();
     jest.resetAllMocks();
+
+    (useFeatureFlagEnabled as jest.Mock).mockReturnValue(true);
   });
 
   jest.mock(
@@ -102,23 +108,8 @@ describe("LessonMedia view", () => {
     }),
   );
 
-  it("does not render breadcrumbs on the canonical page", () => {
-    const { queryByRole } = render(
-      <LessonMedia
-        lesson={lessonMediaClipsCanonicalFixture()}
-        isCanonical={true}
-      />,
-    );
-
-    expect(
-      queryByRole("navigation", { name: "Breadcrumb" }),
-    ).not.toBeInTheDocument();
-  });
-
   it("renders 'Back to lesson' button with correct link", () => {
-    const { getByTestId } = render(
-      <LessonMedia lesson={lesson} isCanonical={false} />,
-    );
+    const { getByTestId } = render(<LessonMedia lesson={lesson} />);
     const backToLessonButton = getByTestId("back-to-lesson-button");
 
     expect(backToLessonButton).toHaveTextContent("Back to lesson");
@@ -134,9 +125,7 @@ describe("LessonMedia view", () => {
   });
 
   it("renders media clip player with correct amount of items", async () => {
-    const { getByTestId } = render(
-      <LessonMedia lesson={lesson} isCanonical={false} />,
-    );
+    const { getByTestId } = render(<LessonMedia lesson={lesson} />);
 
     const mediaClipWrapper = getByTestId("media-clip-wrapper");
     const mediaClipList = getMediaClipList(mediaClipWrapper);
@@ -147,9 +136,7 @@ describe("LessonMedia view", () => {
   });
 
   it("calls window.history.replaceState with correct parameters when video is clicked", async () => {
-    const { getByTestId } = render(
-      <LessonMedia lesson={lesson} isCanonical={false} />,
-    );
+    const { getByTestId } = render(<LessonMedia lesson={lesson} />);
 
     const mediaClipWrapper = getByTestId("media-clip-wrapper");
     const mediaClipList = getMediaClipList(mediaClipWrapper)!;
@@ -170,9 +157,7 @@ describe("LessonMedia view", () => {
   });
 
   it("calls window.history.replaceState with correct parameters when audio is clicked", async () => {
-    const { getByTestId } = render(
-      <LessonMedia lesson={lesson} isCanonical={false} />,
-    );
+    const { getByTestId } = render(<LessonMedia lesson={lesson} />);
 
     const mediaClipWrapper = getByTestId("media-clip-wrapper");
     const mediaClipList = getMediaClipList(mediaClipWrapper)!;
@@ -224,7 +209,7 @@ describe("LessonMedia view", () => {
       lessonOutline: [{ lessonOutline: "Sample outline" }],
     };
     const { getByTestId } = render(
-      <LessonMedia lesson={lessonWithUndefinedDuration} isCanonical={false} />,
+      <LessonMedia lesson={lessonWithUndefinedDuration} />,
     );
     const mediaClipWrapper = getByTestId("media-clip-wrapper");
     const mediaClipList = getMediaClipList(mediaClipWrapper)!;
@@ -245,9 +230,7 @@ describe("LessonMedia view", () => {
   });
 
   it("it updates correctly when 'Play' is pressed on the video end video is ended", async () => {
-    const { getByTestId } = render(
-      <LessonMedia lesson={lesson} isCanonical={false} />,
-    );
+    const { getByTestId } = render(<LessonMedia lesson={lesson} />);
 
     const videoPlayerWrapper = getByTestId("video-player-wrapper");
     expect(videoPlayerWrapper).toBeInTheDocument();
@@ -264,9 +247,7 @@ describe("LessonMedia view", () => {
   });
 
   it("renders link to the help article", () => {
-    const { getAllByTestId } = render(
-      <LessonMedia lesson={lesson} isCanonical={false} />,
-    );
+    const { getAllByTestId } = render(<LessonMedia lesson={lesson} />);
 
     const helpArticleLink = getAllByTestId("help-article-link");
     expect(helpArticleLink[0]).toHaveAttribute(
@@ -284,7 +265,6 @@ describe("LessonMedia view", () => {
     const { queryByTestId, getByText } = render(
       <LessonMedia
         lesson={{ ...lesson, geoRestricted: true, loginRequired: true }}
-        isCanonical={false}
       />,
     );
     const restrictedContentPrompt = getByText("Sign in to continue");
@@ -293,12 +273,22 @@ describe("LessonMedia view", () => {
     expect(restrictedContentPrompt).toBeInTheDocument();
   });
 
+  it("uses the server-supplied copyright state over the client user state", () => {
+    setUseUserReturn(mockLoggedOut);
+    const { getByText } = render(
+      <LessonMedia
+        lesson={{ ...lesson, geoRestricted: false, loginRequired: false }}
+        copyrightState={signedOutLoginRequired}
+      />,
+    );
+    expect(getByText("Sign in to continue")).toBeInTheDocument();
+  });
+
   it("does not render 'RestrictedContentPrompt' when geoRestricted or loginRequired is false", () => {
     setUseUserReturn(mockLoggedOut);
     const { queryByText } = render(
       <LessonMedia
         lesson={{ ...lesson, geoRestricted: false, loginRequired: false }}
-        isCanonical={false}
       />,
     );
     const restrictedContentPrompt = queryByText("Sign in to continue");
@@ -310,7 +300,6 @@ describe("LessonMedia view", () => {
     render(
       <LessonMedia
         lesson={{ ...lesson, geoRestricted: true, loginRequired: true }}
-        isCanonical={false}
       />,
     );
 
@@ -330,6 +319,43 @@ describe("LessonMedia view", () => {
       contentType: "lesson",
       accessBlockType: "Geo-restriction",
       accessBlockDetails: {},
+    });
+  });
+
+  describe("MediaClipDownloadCard feature flag", () => {
+    it("renders MediaClipDownloadCard when feature flag is enabled and lesson is MFL", () => {
+      const MFLLesson = { ...lesson, actions: { displayVocabButton: true } };
+      setUseUserReturn(mockLoggedOut);
+      (useFeatureFlagEnabled as jest.Mock).mockReturnValue(true);
+
+      const { getAllByTestId } = render(<LessonMedia lesson={MFLLesson} />);
+
+      const mediaClipDownloadCards = getAllByTestId("media-clip-download-card");
+      expect(mediaClipDownloadCards.length).toBeGreaterThan(0);
+    });
+
+    it("does not render MediaClipDownloadCard when feature flag is disabled", () => {
+      setUseUserReturn(mockLoggedOut);
+      (useFeatureFlagEnabled as jest.Mock).mockReturnValue(false);
+
+      const { queryAllByTestId } = render(<LessonMedia lesson={lesson} />);
+
+      const mediaClipDownloadCards = queryAllByTestId(
+        "media-clip-download-card",
+      );
+      expect(mediaClipDownloadCards).toHaveLength(0);
+    });
+
+    it("does not render MediaClipDownloadCard when lesson is not MFL", () => {
+      setUseUserReturn(mockLoggedOut);
+      (useFeatureFlagEnabled as jest.Mock).mockReturnValue(true);
+
+      const { queryAllByTestId } = render(<LessonMedia lesson={lesson} />);
+
+      const mediaClipDownloadCards = queryAllByTestId(
+        "media-clip-download-card",
+      );
+      expect(mediaClipDownloadCards).toHaveLength(0);
     });
   });
 });

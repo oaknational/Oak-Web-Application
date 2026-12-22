@@ -1,3 +1,586 @@
+## [1.1306.2](https://github.com/oaknational/Oak-Web-Application/compare/v1.1306.1...v1.1306.2) (2026-12-17)
+
+
+### Bug Fixes
+
+* revert to using avo main branch ([afab360](https://github.com/oaknational/Oak-Web-Application/commit/afab36098f078d55460badc809b034b2879fb226))
+
+## [1.1306.1](https://github.com/oaknational/Oak-Web-Application/compare/v1.1306.0...v1.1306.1) (2026-12-17)
+
+
+### Bug Fixes
+
+* use assets generated from produciton dataset ([a0091dd](https://github.com/oaknational/Oak-Web-Application/commit/a0091dd52592ca54019d4c835af3244402cc3a1d))
+
+# [1.1306.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1305.1...v1.1306.0) (2026-12-15)
+
+
+### Bug Fixes
+
+* removed debug logging ([543772e](https://github.com/oaknational/Oak-Web-Application/commit/543772eab1c65abb2dc9c1ca3882a56cd67f1174))
+* reverted page key from cache busted version ([c14e66e](https://github.com/oaknational/Oak-Web-Application/commit/c14e66e263df6a501cfbcfa3d85c52d90a8b9144))
+* type fix StubComponentProps as Readonly<...> ([7a85a11](https://github.com/oaknational/Oak-Web-Application/commit/7a85a1169f43e0265c28d5600de904449997ca50))
+
+
+### Features
+
+* added stub subject page data into page ([6bbb3d9](https://github.com/oaknational/Oak-Web-Application/commit/6bbb3d91431883fd21082608960f7c94d39b4471))
+
+## [1.1305.1](https://github.com/oaknational/Oak-Web-Application/compare/v1.1305.0...v1.1305.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* change dead links from sanity to /404 instead of crashing page ([add030b](https://github.com/oaknational/Oak-Web-Application/commit/add030bdb0afbd154cd77b11a806aff4fd918d32))
+
+# [1.1305.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1304.0...v1.1305.0) (2026-12-15)
+
+
+### Bug Fixes
+
+* change colour on roles and add roles field to story ([cbfc50c](https://github.com/oaknational/Oak-Web-Application/commit/cbfc50c6ec92d8020f168628aa6e81a74b2ebb6c))
+
+
+### Features
+
+* empty ([6ff8678](https://github.com/oaknational/Oak-Web-Application/commit/6ff8678816e0f1fca257398866bb4ed51d4658fc))
+
+# [1.1304.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1303.0...v1.1304.0) (2026-12-15)
+
+
+### Bug Fixes
+
+* adjust hubspot form tests ([53864b7](https://github.com/oaknational/Oak-Web-Application/commit/53864b7b1c9a71e7b7143d80aa63174e8c71b091))
+* snaps ([bf2c8bb](https://github.com/oaknational/Oak-Web-Application/commit/bf2c8bbf88d7cc8494731ecadbc64ac48356b1fc))
+* snaps ([428c65a](https://github.com/oaknational/Oak-Web-Application/commit/428c65a188c9f530d3857621c1e7aa368bed5998))
+* switch capitals on hubspot vs mapper ([5fc4de3](https://github.com/oaknational/Oak-Web-Application/commit/5fc4de3673e4550554ea5c9c87dbeecf0d318e0a))
+* tests ([c76c383](https://github.com/oaknational/Oak-Web-Application/commit/c76c3836420a685aa5a1af8e7bc3025d93738ac6))
+* tests ([a5e2c89](https://github.com/oaknational/Oak-Web-Application/commit/a5e2c89212f6d2de647f5ea2a2dc74f4b6f2ab1a))
+* type checks ([48ebe87](https://github.com/oaknational/Oak-Web-Application/commit/48ebe87ac35bd661d44d2f344fd2928fa3391ee5))
+* update newsletter form tests to account for trainee teacher ([99d3860](https://github.com/oaknational/Oak-Web-Application/commit/99d386031dc8145f9dc7993b06b35b5b4272ddc3))
+* update userRole to eduRole across the board ([7e0c25c](https://github.com/oaknational/Oak-Web-Application/commit/7e0c25cc9ffa07b3a7ce6244136b1667922458bb))
+
+
+### Features
+
+* add new roles to homepage/about us newsletter only ([b7937b2](https://github.com/oaknational/Oak-Web-Application/commit/b7937b2c1c6df15b33b6730b18d46e945ad14519))
+* bump oc ([06b08f8](https://github.com/oaknational/Oak-Web-Application/commit/06b08f8648c608db926d7303f593f6761af7cfe4))
+* empty ([e27ff95](https://github.com/oaknational/Oak-Web-Application/commit/e27ff9533364dd412de5dfb655dcb4918654d0d5))
+
+# [1.1303.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1302.1...v1.1303.0) (2026-12-15)
+
+
+### Bug Fixes
+
+* address Insights content and download feedback ([0804069](https://github.com/oaknational/Oak-Web-Application/commit/0804069a7c24e38db5979c7daf0f7b9ef665688c))
+* align guidance signup and conversation cards ([c020dc3](https://github.com/oaknational/Oak-Web-Application/commit/c020dc3e41853eb52cd903736451f3991849602c))
+* align Insights FAQs with the page content ([a407082](https://github.com/oaknational/Oak-Web-Application/commit/a40708276c1e7fdce5eed5b00bd504cd28c9d48c))
+* align Insights FAQs with the page content ([bff6323](https://github.com/oaknational/Oak-Web-Application/commit/bff6323de14d7559a2962f5526d145846ab5a721))
+* background and font ([24e1896](https://github.com/oaknational/Oak-Web-Application/commit/24e1896ecc3f4a6e91fe5b7bca90f75ffc9ec570))
+* cover download filename fallbacks ([6e735ca](https://github.com/oaknational/Oak-Web-Application/commit/6e735ca0261bd391669c0bcb0f275e8c9cd99cdb))
+* cover preparation sections and downloads ([a209f49](https://github.com/oaknational/Oak-Web-Application/commit/a209f4903b4926010621689b7e677cf52a2826ee))
+* cover video content in Insights downloads ([bafc2f4](https://github.com/oaknational/Oak-Web-Application/commit/bafc2f419aaf6c317730812eb376e828ff9e92ec))
+* keep insights pages hidden and unblock previews ([9be3854](https://github.com/oaknational/Oak-Web-Application/commit/9be38544e013e3b1e6655d47678fda86f23a3538))
+* keep the mobile download controls clear of feedback ([f96c7e0](https://github.com/oaknational/Oak-Web-Application/commit/f96c7e0d6ac673113df836aa18cb1e000ba3ed06))
+* let the XML writer escape document links ([a1d2cfd](https://github.com/oaknational/Oak-Web-Application/commit/a1d2cfdfee8d30bc4ae7e44f25fff316353d7c68))
+* load the standard 404 client boundary for Insights ([6f774f8](https://github.com/oaknational/Oak-Web-Application/commit/6f774f8d203c8709f6458a49e46712b970536d41))
+* merge main ([2e498ed](https://github.com/oaknational/Oak-Web-Application/commit/2e498ed3dde0f86f4c01783ffd0380daf282fe9e))
+* merge main ([77ea6fd](https://github.com/oaknational/Oak-Web-Application/commit/77ea6fdb7ffaa16c5e622442319e65e2a6f8ac1a))
+* return to subject selection after downloading ([62affca](https://github.com/oaknational/Oak-Web-Application/commit/62affca1262cf81dc4d39b1bc020f8290a902f52))
+* return to subject selection after downloading ([91f5493](https://github.com/oaknational/Oak-Web-Application/commit/91f54937c9e9d61aaa41fc79b2f9f0895d0bd95d))
+* serve checklist artwork from Cloudinary ([28f88e9](https://github.com/oaknational/Oak-Web-Application/commit/28f88e96dd0d37e28a2c5cc11a3d3481f590bd07))
+* serve confidence confetti artwork from Cloudinary ([28f4f6c](https://github.com/oaknational/Oak-Web-Application/commit/28f4f6c9edf5866a0a8d0a97c63f89a6d924a0a2))
+* serve download confirmation artwork from Cloudinary ([c3f22e0](https://github.com/oaknational/Oak-Web-Application/commit/c3f22e0b4db8300e1bdea7ca3957afbbd57d18f0))
+* serve key-stage card artwork from Cloudinary ([c411b77](https://github.com/oaknational/Oak-Web-Application/commit/c411b77805f18cf37dada443dd388d846d12b6e4))
+* serve key-stage header artwork from Cloudinary ([83aa8f3](https://github.com/oaknational/Oak-Web-Application/commit/83aa8f338dda526a7a54d7c4b9311dbb29f02db9))
+* serve secondary curriculum illustration from Cloudinary ([f51b32a](https://github.com/oaknational/Oak-Web-Application/commit/f51b32afa1ac973d1b3f746cc5fd71e3cfe16ec7))
+* serve secondary phase card artwork from Cloudinary ([289b2a9](https://github.com/oaknational/Oak-Web-Application/commit/289b2a92d540c4a9e7a2873a10a454941827de2e))
+* simplify checklist document rendering ([7cd94e9](https://github.com/oaknational/Oak-Web-Application/commit/7cd94e9177ff54cbe02a89dc8b6201f471cc0e19))
+* simplify curriculum change document rendering ([a1511f4](https://github.com/oaknational/Oak-Web-Application/commit/a1511f4ba51ff560dc794f21abd2fcb0709449da))
+* simplify download focus lookup ([5e87066](https://github.com/oaknational/Oak-Web-Application/commit/5e87066aff19cb735732370af081fb96631181dc))
+* simplify Insights article rendering ([fe3bfa2](https://github.com/oaknational/Oak-Web-Application/commit/fe3bfa24e18a9ff7947f0e444bcb934d1fdd9dd5))
+* snap ([dea50d8](https://github.com/oaknational/Oak-Web-Application/commit/dea50d8440b725c353cc76aad55be9719e535551))
+* style regrssion fix ([88e0fc6](https://github.com/oaknational/Oak-Web-Application/commit/88e0fc64d5be7cf31676386646aebc98bfefc943))
+* subject page updates ([67a391e](https://github.com/oaknational/Oak-Web-Application/commit/67a391e903e1ec3e55dd92fd6122dd0f09304b65))
+* tidy Insights document generation ([53726e3](https://github.com/oaknational/Oak-Web-Application/commit/53726e395935ed234f08ebf04074878ad05f98eb))
+* tidy Insights navigation and confirmation icons ([e3a2783](https://github.com/oaknational/Oak-Web-Application/commit/e3a27836acd9c730e1b7d1c82b5e5f146f2880eb))
+* track the Oak links embedded in downloads ([401fa1e](https://github.com/oaknational/Oak-Web-Application/commit/401fa1e125d1e64b044b806ddf38c0cffe0f77b2))
+* update the mobile Insights download bar ([282ce57](https://github.com/oaknational/Oak-Web-Application/commit/282ce57428fbcc3728d121165631349a5de67079))
+* use sentence case in Insights document labels ([3174800](https://github.com/oaknational/Oak-Web-Application/commit/31748002c2f63df5cf692d17a16c09e3c87ce8f3))
+* use the shared confidence CTA in Word downloads ([ad84448](https://github.com/oaknational/Oak-Web-Application/commit/ad84448152e38a09dc1a166fa3dfbd59532abfaa))
+
+
+### Features
+
+* add curriculum change explained routes ([8ec8c93](https://github.com/oaknational/Oak-Web-Application/commit/8ec8c9358f20a58aa85f87d3a2efa2acd4848e0e))
+* add ks details to download chip ([eb79664](https://github.com/oaknational/Oak-Web-Application/commit/eb7966452dae7d23e633b539fa60d631dafdbbde))
+* add ks label to mobile ([7365b8a](https://github.com/oaknational/Oak-Web-Application/commit/7365b8aba6a48e01af2a614ab6dd22d0afd4d318))
+* add school urn to download event ([848bb09](https://github.com/oaknational/Oak-Web-Application/commit/848bb09b3df7ab0d882c7f0b7233f04a7e0b465a))
+* add tracking to insights ([333eb46](https://github.com/oaknational/Oak-Web-Application/commit/333eb46768db6f95b695745e9387a12558a8a938))
+* fix sonar cloud ([0205612](https://github.com/oaknational/Oak-Web-Application/commit/020561206c5f09fd222a6e64403d20bcd7057fe1))
+* merge main ([00f3137](https://github.com/oaknational/Oak-Web-Application/commit/00f3137423baafff0ccb41ef6522cc11e0c80ebf))
+* merge main ([5b4f830](https://github.com/oaknational/Oak-Web-Application/commit/5b4f830748567c9b079fa6345b847877f4b3a6c4))
+* move milestone scroll marker ([8098034](https://github.com/oaknational/Oak-Web-Application/commit/8098034edf44deb679a6893ecf60336f26f2fdd9))
+* preserve Insights download choices ([0ff1cee](https://github.com/oaknational/Oak-Web-Application/commit/0ff1ceed432f974e06b036adc032ff0bc907df6d))
+* pull seo details down from sanity ([d60a585](https://github.com/oaknational/Oak-Web-Application/commit/d60a58558d1de6727ca5c90831f90956a842b0ec))
+* shecdule survey ([55f1014](https://github.com/oaknational/Oak-Web-Application/commit/55f1014095b0e4532a29dd986ebea0e4509caddc))
+* shecdule survey ([35e0751](https://github.com/oaknational/Oak-Web-Application/commit/35e07519564b44ccd48f3dfd99686888b97eb75b))
+
+## [1.1302.1](https://github.com/oaknational/Oak-Web-Application/compare/v1.1302.0...v1.1302.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* use get page props helper ([925a6a3](https://github.com/oaknational/Oak-Web-Application/commit/925a6a3ce5d7136a7b9e1972680b5cbd7f0c4b3f))
+
+# [1.1302.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1301.0...v1.1302.0) (2026-12-15)
+
+
+### Bug Fixes
+
+* update filesize to subheading ([335e6e9](https://github.com/oaknational/Oak-Web-Application/commit/335e6e976bbde438ecfdec2f54a20745de31f187))
+
+
+### Features
+
+* create subject experts component ([478c3d9](https://github.com/oaknational/Oak-Web-Application/commit/478c3d97f7543c35e423b685b5223627f1b1c160))
+
+# [1.1301.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1300.0...v1.1301.0) (2026-12-15)
+
+
+### Features
+
+* add caching to search page query ([8ca15dd](https://github.com/oaknational/Oak-Web-Application/commit/8ca15ddb223c065cfded4050a74b5c039583db5e))
+* create search page schema to avoid circular dependencies ([3628aa2](https://github.com/oaknational/Oak-Web-Application/commit/3628aa2affd242244cc081fc8a9a576043d2eafe))
+* update sdk with search page query ([7f15bb1](https://github.com/oaknational/Oak-Web-Application/commit/7f15bb1b5f89f916ae605384bd13777ce185d73e))
+* update search page query to include same subjects as top nav ([cfcd922](https://github.com/oaknational/Oak-Web-Application/commit/cfcd922285c3cc0c7da17f6b9e9f319a73a2e8cc))
+* update search page query to include sorted subjects ([84f55eb](https://github.com/oaknational/Oak-Web-Application/commit/84f55ebdaf802613ba69e34e19c5fb5e844f27c4))
+
+# [1.1300.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1299.0...v1.1300.0) (2026-12-15)
+
+
+### Bug Fixes
+
+* only make keystage filters sentence case ([b663484](https://github.com/oaknational/Oak-Web-Application/commit/b66348477ca48f906e32af1b348808f53a6b5b31))
+* reinstate fieldsets for filter groups ([092b22a](https://github.com/oaknational/Oak-Web-Application/commit/092b22aa206102aba1f6b25d640b3577e2d1dd11))
+* sentence casing ([275d2b1](https://github.com/oaknational/Oak-Web-Application/commit/275d2b15c69cda3fc91ff0d86344fda503a2b181))
+
+
+### Features
+
+* add filters heading in mobile view ([be5edd8](https://github.com/oaknational/Oak-Web-Application/commit/be5edd88f721e3e63c7419cd9b4d3cdd9ba10002))
+* don't hide filters when no results ([a024967](https://github.com/oaknational/Oak-Web-Application/commit/a0249677e60b14e44e8fc6ad98728bff6eab1f3f))
+* make accordion ids unique for mobile ([4f58f1d](https://github.com/oaknational/Oak-Web-Application/commit/4f58f1d7884df3ce9b5f71d1335eeeea13b999f9))
+* update search filters to use accordions ([ce19c3c](https://github.com/oaknational/Oak-Web-Application/commit/ce19c3c31d0120118a58e9e9091df4cca73df661))
+
+# [1.1299.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1298.0...v1.1299.0) (2026-12-09)
+
+
+### Bug Fixes
+
+* read totalFileSize from downloads API check-files response ([4516830](https://github.com/oaknational/Oak-Web-Application/commit/45168302ebe99363a444aea0644c898f149747d2))
+
+
+### Features
+
+* show file sizes and clip counts on lesson download cards ([292ec1b](https://github.com/oaknational/Oak-Web-Application/commit/292ec1b3c52fde67d6a82cd4f49f0747c3498905))
+
+# [1.1298.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1297.0...v1.1298.0) (2026-12-09)
+
+
+### Bug Fixes
+
+* use generateBioTitle(...) and support multiline quotes ([574a4ed](https://github.com/oaknational/Oak-Web-Application/commit/574a4ed0d009791ee5023723f6b3cda9d64e5920))
+
+
+### Features
+
+* added quotes to nc-alignment landing page ([bb9988e](https://github.com/oaknational/Oak-Web-Application/commit/bb9988e41dcdec2a3cf0a6615cccb8585fa95689))
+* bump oak-components to v3.32.1 ([3558122](https://github.com/oaknational/Oak-Web-Application/commit/3558122c935335b7ce2308b6ae29e91410d7d402))
+
+# [1.1297.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1296.0...v1.1297.0) (2026-12-08)
+
+
+### Bug Fixes
+
+* open help link in new tab on download card ([43265a1](https://github.com/oaknational/Oak-Web-Application/commit/43265a17f92c5bcc3a075311a34fa7a37429b712))
+
+
+### Features
+
+* remove feature flag gates for audio download ([d69b3e7](https://github.com/oaknational/Oak-Web-Application/commit/d69b3e773b3a86e600baafb3c43f6dc5c435f24c))
+
+# [1.1296.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1295.0...v1.1296.0) (2026-12-07)
+
+
+### Features
+
+* only include media clips with mp3 format in downloads arr ([ec0cae8](https://github.com/oaknational/Oak-Web-Application/commit/ec0cae8222e4fcd1b25362a385df73a94e76c7c1))
+
+# [1.1295.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1294.0...v1.1295.0) (2026-12-07)
+
+
+### Bug Fixes
+
+* extract helper fn to own file ([797ab27](https://github.com/oaknational/Oak-Web-Application/commit/797ab270699ff5b946c3ac5c0e7d78c9d0526e63))
+* only render banner when feature flag enabled ([e4e10f1](https://github.com/oaknational/Oak-Web-Application/commit/e4e10f1fca7bb9a551e4f1e4f29e0f97c69ea109))
+* remove extra try catch wrapper ([c53d91a](https://github.com/oaknational/Oak-Web-Application/commit/c53d91a1d9d58432a3e9659742d426775cd5f1c4))
+
+
+### Features
+
+* add banner to success page when prop is set ([2b37d0b](https://github.com/oaknational/Oak-Web-Application/commit/2b37d0bc5b35df7564f4bc63fe0f34e1591a3e83))
+* fetch download data on success page to toggle media help banner ([0afa0f0](https://github.com/oaknational/Oak-Web-Application/commit/0afa0f06c4ce59633a186047003f521be763ba67))
+* update urls with media clip help pag elink ([86d94fc](https://github.com/oaknational/Oak-Web-Application/commit/86d94fcf70c490c49afd8519718a0dedc4d9e324))
+
+# [1.1294.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1293.1...v1.1294.0) (2026-12-07)
+
+
+### Bug Fixes
+
+* add mfl check to mobile view ([835b3b8](https://github.com/oaknational/Oak-Web-Application/commit/835b3b8f4f85165a32b4ce17d09e2eca88526039))
+
+
+### Features
+
+* add media clip download card ([1dc0ec5](https://github.com/oaknational/Oak-Web-Application/commit/1dc0ec5ce36da5ab2c4196879ef09ff5590bcd7f))
+* add media clip download card to lesson page ([8fbee6e](https://github.com/oaknational/Oak-Web-Application/commit/8fbee6e372c6ce7ada1da32ab4a892ad85839f32))
+* add media clip download card to media clips page ([1aff67f](https://github.com/oaknational/Oak-Web-Application/commit/1aff67fe5707ed115b4837602a965193ce1baa32))
+* add missing mfl check ([f0ca9d2](https://github.com/oaknational/Oak-Web-Application/commit/f0ca9d24d633d17236db4dce81314c6515026057))
+* add props to story ([654b539](https://github.com/oaknational/Oak-Web-Application/commit/654b5399fa458f0f2a4749c47afee90abbc14650))
+* add screen reader accessibility text ([b614172](https://github.com/oaknational/Oak-Web-Application/commit/b614172121908b85b6a0fe7c8b121c214cc5d12c))
+
+## [1.1293.1](https://github.com/oaknational/Oak-Web-Application/compare/v1.1293.0...v1.1293.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* remove union type ([0d9e9ef](https://github.com/oaknational/Oak-Web-Application/commit/0d9e9ef4409a7b79d3046a91291f375535da3ec2))
+* use keystage when generating urls for ks4 options ([8e62824](https://github.com/oaknational/Oak-Web-Application/commit/8e6282426570cd25789c0262cad3da05c61116fe))
+* use source to determine whether to use phase or keystage level href ([6c65972](https://github.com/oaknational/Oak-Web-Application/commit/6c659725269c0b56e85cb38bb3e373cfe809971f))
+
+# [1.1293.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1292.1...v1.1293.0) (2026-12-01)
+
+
+### Bug Fixes
+
+* missing <OakSecondaryLink/> to <OakLink/> fix ([6672e6e](https://github.com/oaknational/Oak-Web-Application/commit/6672e6e7f788ce3427365d5c6c8a4ac8f23dcd09))
+* snaps ([fc8ab0f](https://github.com/oaknational/Oak-Web-Application/commit/fc8ab0f638ea832aaaf3218f9fb2a01992c17a99))
+* styled oak link needs secondary variant passing ([dd4abf9](https://github.com/oaknational/Oak-Web-Application/commit/dd4abf93c6cc491f989592e5fe9d0a2b9efa61ba))
+
+
+### Features
+
+* bump oak-components to 3.22.0 ([3a0dbbc](https://github.com/oaknational/Oak-Web-Application/commit/3a0dbbc0ea7489d33d0b2f8fe68b43a9ba86eb3c))
+
+## [1.1292.1](https://github.com/oaknational/Oak-Web-Application/compare/v1.1292.0...v1.1292.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* heading bug ([7ca1e6a](https://github.com/oaknational/Oak-Web-Application/commit/7ca1e6adc26816e1f6586930331d27dae30b79c3))
+* heading bug ([b32ffb6](https://github.com/oaknational/Oak-Web-Application/commit/b32ffb6af7bde69e0320dd40b3b89135fe9dc357))
+* heading bug ([c57ffd6](https://github.com/oaknational/Oak-Web-Application/commit/c57ffd67287999eefd0e18b354554b4ffb5d4876))
+
+# [1.1292.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1291.0...v1.1292.0) (2026-12-01)
+
+
+### Bug Fixes
+
+* mark SubjectPageProps as Readonly<...> ([f591309](https://github.com/oaknational/Oak-Web-Application/commit/f591309b462aeb62f262b62f83d49d5dde08d4c4))
+
+
+### Features
+
+* added schools & subject pages behind feature flag ([60729e8](https://github.com/oaknational/Oak-Web-Application/commit/60729e8b68dcabbb0a1915b02fec2923f6e90f45))
+
+# [1.1291.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1290.0...v1.1291.0) (2026-11-30)
+
+
+### Bug Fixes
+
+* check length to discard empty media clip arrays ([df2119b](https://github.com/oaknational/Oak-Web-Application/commit/df2119b1139e0882a9fcc9728b67b0fd02a8bbea))
+* incorrect casing for cycle 4 ([a8547de](https://github.com/oaknational/Oak-Web-Application/commit/a8547dece58a106588591274ca9760af4768a091))
+* only return MFL audio clips on lesson overview page ([e43514f](https://github.com/oaknational/Oak-Web-Application/commit/e43514f19878c60aa1ecfd988df5da856bb4f41b))
+* update initial resources when they change due to feature flag ([1df9823](https://github.com/oaknational/Oak-Web-Application/commit/1df982393adca0b46af80ae5b7cf99cdfc49cfa0))
+* use correct key for cycle title map ([762411d](https://github.com/oaknational/Oak-Web-Application/commit/762411d5ae08a74b8454500fcf896423aba1c22b))
+* use names that the downloads api expects for cycles ([1768793](https://github.com/oaknational/Oak-Web-Application/commit/1768793a3950a1d52cd38038dc6d6ed1789e5652))
+
+
+### Features
+
+* add cycles to preselected download types ([1478c71](https://github.com/oaknational/Oak-Web-Application/commit/1478c713fe72b4e7d684b5e2937c39f39d11e179))
+* add cycles with titles from lesson outline data ([0cb3fc5](https://github.com/oaknational/Oak-Web-Application/commit/0cb3fc50e91e1e5e3a2412f4fd4f9e3625666baf))
+* add media clip intro cycle to downloads data ([a7f9e7a](https://github.com/oaknational/Oak-Web-Application/commit/a7f9e7a57a34b6437f601a2f67f118afbce96c7b))
+* add new tag to audio clips section ([be93a1e](https://github.com/oaknational/Oak-Web-Application/commit/be93a1e1a6ef913b457c015fc6a3c33a8bdb1598))
+* exclude media clips with restricted download feature ([7ef5f86](https://github.com/oaknational/Oak-Web-Application/commit/7ef5f86e754846edbcabb1ccaab151c8d22b0f63))
+* put audio clips rendering behind a feature flag ([fe5354d](https://github.com/oaknational/Oak-Web-Application/commit/fe5354d65b62ba23f7a0e58669237130e8510e30))
+* use media clips icon on cards ([37f5d24](https://github.com/oaknational/Oak-Web-Application/commit/37f5d24fb2db7d6e588d496c56b709905ecf10b3))
+
+# [1.1290.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1289.1...v1.1290.0) (2026-11-30)
+
+
+### Features
+
+* changes to guidance page ([5ceab7f](https://github.com/oaknational/Oak-Web-Application/commit/5ceab7ff8793d1a140df6bc46eec73c97c2fd8e6))
+* changes to guidance page ([2aa72c7](https://github.com/oaknational/Oak-Web-Application/commit/2aa72c798d90c2ec99f97551b794b44929c0041b))
+* fix test ([eed2974](https://github.com/oaknational/Oak-Web-Application/commit/eed2974a4dd5b1e1633ab1d0232cb6657e098218))
+
+## [1.1289.1](https://github.com/oaknational/Oak-Web-Application/compare/v1.1289.0...v1.1289.1) (2026-11-27)
+
+
+### Bug Fixes
+
+* redirect the Insights hub to guidance before launch ([d043540](https://github.com/oaknational/Oak-Web-Application/commit/d0435403ef2b06965b00b5115444c07be7e7a8c1))
+
+# [1.1289.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1288.0...v1.1289.0) (2026-11-26)
+
+
+### Bug Fixes
+
+* remove additional padding on alert region ([b88ccc9](https://github.com/oaknational/Oak-Web-Application/commit/b88ccc959d0bb7f0b9d3b0c4d050ee44d57331c5))
+
+
+### Features
+
+* add aria described by to radio groups when in error state ([d89a030](https://github.com/oaknational/Oak-Web-Application/commit/d89a0300d9c9a6b06032bab1c6cc40b9ae28cd52))
+* render form on landing page ([5ffe9c6](https://github.com/oaknational/Oak-Web-Application/commit/5ffe9c68c85c6d3a8439e7e57ce20f8b0fdb62e9))
+* shows year groups not key stages for Maths ([aa1107d](https://github.com/oaknational/Oak-Web-Application/commit/aa1107d7f565910a31d608983e79b75bcba0a746))
+* subject picker callout component ([c96cac6](https://github.com/oaknational/Oak-Web-Application/commit/c96cac667a4844869b73e268b7f6891a350fe879))
+* subject picker form component ([d4a273b](https://github.com/oaknational/Oak-Web-Application/commit/d4a273ba03bcbc3fb0be8265c887f604a3c0d7fa))
+
+# [1.1288.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1287.0...v1.1288.0) (2026-11-25)
+
+
+### Bug Fixes
+
+* column-gap on mobile causing overflow ([1365a89](https://github.com/oaknational/Oak-Web-Application/commit/1365a89a4a96c57c9c79fc723fdc7ecf6d8fff43))
+* fix ([4e81a57](https://github.com/oaknational/Oak-Web-Application/commit/4e81a57af4564b8f37c1f8032f6423b346ed76dc))
+* snaps ([3064aa1](https://github.com/oaknational/Oak-Web-Application/commit/3064aa1647542c9d4dd29641cf3964fedeb76d25))
+* snaps ([de38b35](https://github.com/oaknational/Oak-Web-Application/commit/de38b35583799de7e6b5d9dec228fbe8c6083647))
+
+
+### Features
+
+* support more than 2 people in the <JoinResearchPanelPeople/> component ([fa00ab5](https://github.com/oaknational/Oak-Web-Application/commit/fa00ab503bde1cabeae218c3753c4d7bc42667b1))
+
+# [1.1287.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1286.0...v1.1287.0) (2026-11-25)
+
+
+### Bug Fixes
+
+* faqs section width ([6c8ca03](https://github.com/oaknational/Oak-Web-Application/commit/6c8ca03680256ecaf125a6fd368dcf22c05277aa))
+
+
+### Features
+
+* allow spacing props for Faqs Section ([f2b3208](https://github.com/oaknational/Oak-Web-Application/commit/f2b32089df92fdce0d4cb421c4f2fafeb237d768))
+* increased question font size ([4087537](https://github.com/oaknational/Oak-Web-Application/commit/408753733eeac841e3212acc831438797c9e5079))
+* remove vertical padding from faqs section ([2d5db10](https://github.com/oaknational/Oak-Web-Application/commit/2d5db10b6849b227562024158d4aca2e083f6116))
+* render faqs on landing page ([91dca70](https://github.com/oaknational/Oak-Web-Application/commit/91dca70b8f3cfd8f12f10fae059734c543301ad8))
+
+# [1.1286.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1285.0...v1.1286.0) (2026-11-25)
+
+
+### Bug Fixes
+
+* add target to oakLink ([8402906](https://github.com/oaknational/Oak-Web-Application/commit/8402906fcc26eca2b29e7cf455e329a3e69d8ad9))
+* col spans and positions ([319dfa1](https://github.com/oaknational/Oak-Web-Application/commit/319dfa1ce5eb298aab821636fd662d03cfb995a1))
+* gap spacing array ([e7e03e9](https://github.com/oaknational/Oak-Web-Application/commit/e7e03e93e36db6785395a3ac6f80dca26416feef))
+* gap spacing array ([4453add](https://github.com/oaknational/Oak-Web-Application/commit/4453add8063928562966116f2a89a00fa5a0b415))
+* lint ([b97a521](https://github.com/oaknational/Oak-Web-Application/commit/b97a521451aafe5140566cad516d01b5263442d3))
+* ol spacing ([7a92b38](https://github.com/oaknational/Oak-Web-Application/commit/7a92b38c7134f6b3ef6d7e3c3a8ad38a730859f2))
+* remove padding from individual blocks andinstead use gap in nc and join research ([9ed3e2c](https://github.com/oaknational/Oak-Web-Application/commit/9ed3e2c06f2cecd8b027e02395264ea61df5d071))
+* remove unnecessary row span ([cfa0a1d](https://github.com/oaknational/Oak-Web-Application/commit/cfa0a1d6b3e647e1a9b305d767751f07aaf11727))
+* snaps ([0150480](https://github.com/oaknational/Oak-Web-Application/commit/015048059c86a9b11db6c845e157fdbf1c5bebb9))
+* snaps ([df6ca12](https://github.com/oaknational/Oak-Web-Application/commit/df6ca12d143deaec1df1bf8df5e3c6d16382c846))
+* spacing for OL ([b0a1c90](https://github.com/oaknational/Oak-Web-Application/commit/b0a1c906366a377aa29ec9f76dfeb6ec9105002a))
+* support link styles ([5dcc7c7](https://github.com/oaknational/Oak-Web-Application/commit/5dcc7c7fd4f68d7eebee2763001af0a8434d4568))
+
+
+### Features
+
+* add fixtures ([155b6f1](https://github.com/oaknational/Oak-Web-Application/commit/155b6f195f713bd2ae56c3244dd7d60d198cc99f))
+* add imagePosition to fixture ([bc06e94](https://github.com/oaknational/Oak-Web-Application/commit/bc06e94c7d232b1529dfae95aa1fe79b80d2c5f6))
+* add imagePosition to storybook ([7c1fdc6](https://github.com/oaknational/Oak-Web-Application/commit/7c1fdc6c61ccd0747ad5e39141c7c32e43832f42))
+* add tests to cover grid logic ([386af5e](https://github.com/oaknational/Oak-Web-Application/commit/386af5efd4e05a4da07b75efeaa0816251378d57))
+* add tests with fixtures ([cb21b2d](https://github.com/oaknational/Oak-Web-Application/commit/cb21b2d616756b5e220eae6e8ab2d5be06aa6a9b))
+* rename and move out to independent component ([60d2596](https://github.com/oaknational/Oak-Web-Application/commit/60d259653619941c4505c511834b6722c8fd23c1))
+* use fixtures in storybook ([becb80a](https://github.com/oaknational/Oak-Web-Application/commit/becb80a11bbb5d5077b0bddb18c565f87cb1b476))
+* use imagePosition to conditionally render img position in block ([1818b1c](https://github.com/oaknational/Oak-Web-Application/commit/1818b1c1676ecec1ae5fae9879ae6836fb321d53))
+* use join research panel text and media in nc alignment checker ([2f9201a](https://github.com/oaknational/Oak-Web-Application/commit/2f9201a75fc5aaeed653b3036434960ee79b2f14))
+
+# [1.1285.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1284.0...v1.1285.0) (2026-11-25)
+
+
+### Features
+
+* retain last radio value when changing exam board ([67f916a](https://github.com/oaknational/Oak-Web-Application/commit/67f916a8b2a28c56ca5d234a3068b497dc8f0a1a))
+
+# [1.1284.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1283.0...v1.1284.0) (2026-11-25)
+
+
+### Features
+
+* use resuable fragment and zod schema for faqs ([08ec65e](https://github.com/oaknational/Oak-Web-Application/commit/08ec65ef522760ebc7239b74fba97bea059b4ec9))
+
+# [1.1283.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1282.0...v1.1283.0) (2026-11-24)
+
+
+### Features
+
+* enable sentry ([#4680](https://github.com/oaknational/Oak-Web-Application/issues/4680)) ([0b852e2](https://github.com/oaknational/Oak-Web-Application/commit/0b852e24aabff976dbd60dc204dd1e84d50f4e86))
+
+# [1.1282.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1281.3...v1.1282.0) (2026-11-20)
+
+
+### Features
+
+* add portable text style override ([8634495](https://github.com/oaknational/Oak-Web-Application/commit/8634495f928072d8766ea32e76516191fa783a7a))
+* correct spacing for mobile ([584819f](https://github.com/oaknational/Oak-Web-Application/commit/584819f2daa4a8310b030a8721faa11955e1c5e5))
+* nc checker landing page header ([3143799](https://github.com/oaknational/Oak-Web-Application/commit/31437993a01054b9602122803b2885e02c9fa8f5))
+* remove _key from header props ([fe406b0](https://github.com/oaknational/Oak-Web-Application/commit/fe406b0b859b6f9bac18c19749f1556a24c8a739))
+* render header on landing page ([6200a15](https://github.com/oaknational/Oak-Web-Application/commit/6200a15321bb52f888bd946c8114b219d094e277))
+
+## [1.1281.3](https://github.com/oaknational/Oak-Web-Application/compare/v1.1281.2...v1.1281.3) (2026-11-19)
+
+
+### Bug Fixes
+
+* added QuoteWithImage into ncAlignmentCheckerLandingPage query ([7e9f680](https://github.com/oaknational/Oak-Web-Application/commit/7e9f680f7183e2d0f269f08f33eb028ff2e28d2b))
+
+## [1.1281.2](https://github.com/oaknational/Oak-Web-Application/compare/v1.1281.1...v1.1281.2) (2026-11-19)
+
+
+### Bug Fixes
+
+* swap router refresh for window location assign to prevent client side sign up interruptions ([334f7a4](https://github.com/oaknational/Oak-Web-Application/commit/334f7a41d6cc4878e80b1e83ce8cbb62a2171ff0))
+
+## [1.1281.1](https://github.com/oaknational/Oak-Web-Application/compare/v1.1281.0...v1.1281.1) (2026-11-19)
+
+
+### Bug Fixes
+
+* bump oak-components to v3.30.1 which includes ([d99dcdc](https://github.com/oaknational/Oak-Web-Application/commit/d99dcdc56576eac933fde6f7c3ce13650b8bbb95))
+
+# [1.1281.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1280.1...v1.1281.0) (2026-11-19)
+
+
+### Bug Fixes
+
+* async fn with no await in curriculumApi2023Mock ([510f8e1](https://github.com/oaknational/Oak-Web-Application/commit/510f8e1ad9b24184a3cec16ffaf315ce487da8d3))
+* redirects to a unit do not append /media to url ([c2bfe81](https://github.com/oaknational/Oak-Web-Application/commit/c2bfe81936cb8174f61f6639673ff2055e4bf81b))
+
+
+### Features
+
+* canonical lesson media pages ([c17dc0d](https://github.com/oaknational/Oak-Web-Application/commit/c17dc0d6ba172517cf8cf5067981180097d73fb0))
+* canonical lesson media query ([a3f56c9](https://github.com/oaknational/Oak-Web-Application/commit/a3f56c9628a757d0e9e21159573f5d7f73580e4f))
+
+## [1.1280.1](https://github.com/oaknational/Oak-Web-Application/compare/v1.1280.0...v1.1280.1) (2026-11-18)
+
+
+### Bug Fixes
+
+* add _key for react key lookup ([705bd60](https://github.com/oaknational/Oak-Web-Application/commit/705bd60bcb9029292f4093d033a257f4d367c356))
+* added cookiesToObject(...) to fix feature flag issue ([f11e97c](https://github.com/oaknational/Oak-Web-Application/commit/f11e97cc1f42232dd56b008ff007b9786a224442))
+* added in _id for key usage in react ([123e1be](https://github.com/oaknational/Oak-Web-Application/commit/123e1be4fcca25be4c06fa5f26aa6c6d7335ca2f))
+* added revalidate=300 for now and reverted cache key ([3379d0b](https://github.com/oaknational/Oak-Web-Application/commit/3379d0b7b1c5861a0ae185029c2b6b374ac44e94))
+* changed component name from `Error` to `ErrorPane` ([44c17e8](https://github.com/oaknational/Oak-Web-Application/commit/44c17e87998e17e16c486cf6c59a9de245de3e86))
+* missing NotFoundPane reference ([dccc67b](https://github.com/oaknational/Oak-Web-Application/commit/dccc67beb8b22abc22a3d55f5c30395828aea946))
+* moved src/app/(core)/not-found.tsx to src/app/ ([2a53676](https://github.com/oaknational/Oak-Web-Application/commit/2a536767980ff8c308808235e5dc4cf3c6f89dd6))
+* no need for nullish coalescing ([40d408c](https://github.com/oaknational/Oak-Web-Application/commit/40d408c597b4ede2c4dc21cd00e596e7715709b7))
+* nullish coalescing ([0002fce](https://github.com/oaknational/Oak-Web-Application/commit/0002fcee116fc120e7b29ae2e69ec27caf4dbf6f))
+* rename `ErrorPane` -> `NotFoundPane` ([f60060c](https://github.com/oaknational/Oak-Web-Application/commit/f60060ca22d1704d958b50c401f36a2a06d590bc))
+* replaced metadata with generateMetadata for dynamic metadata on page ([86d3f48](https://github.com/oaknational/Oak-Web-Application/commit/86d3f48172a6a466124738b0b24d44e5bd6f1acf))
+* use extracted out <Error/> component from <ErrorView/> ([453fca3](https://github.com/oaknational/Oak-Web-Application/commit/453fca3fc349e99c904f753e8a5618f0de0af78e))
+
+# [1.1280.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1279.1...v1.1280.0) (2026-11-17)
+
+
+### Bug Fixes
+
+* async function lint error ([8a2b740](https://github.com/oaknational/Oak-Web-Application/commit/8a2b740c87ac2dffbd80c72c48421f7c527160da))
+
+
+### Features
+
+* add canonical lesson hub page in app router ([a98d5fb](https://github.com/oaknational/Oak-Web-Application/commit/a98d5fb55077de3af94d98ab6f711c2018d69428))
+* add CanonicalLessonHub component ([446fb03](https://github.com/oaknational/Oak-Web-Application/commit/446fb03534e1e59bc75efc76678bb338e1f2a701))
+* add cards for programmes ([c6a160b](https://github.com/oaknational/Oak-Web-Application/commit/c6a160bd10af90a02fdbedc4c066ca29fed9d914))
+* add metadata to canonical hub page ([02a3296](https://github.com/oaknational/Oak-Web-Application/commit/02a3296245587f294eede248b1ca2105ff064072))
+* add optional heading tag field to card listing ([acd03da](https://github.com/oaknational/Oak-Web-Application/commit/acd03da881911a88cd21865997cdf264bc268795))
+* add pathway tag to cards ([ed9f72f](https://github.com/oaknational/Oak-Web-Application/commit/ed9f72fc771595f5e53f6c619037ef336fc29d1a))
+* handle redirects on canonical lesson page ([6d718a1](https://github.com/oaknational/Oak-Web-Application/commit/6d718a1a6a52eaa9eedc58464dcec95cb2150c91))
+* redirect when lesson is in a single programme ([3c66fc3](https://github.com/oaknational/Oak-Web-Application/commit/3c66fc33f3613ff9e130871e09204fb634fcb61d))
+* sort cards by subject, year, examboard, tier then pathway ([caa4895](https://github.com/oaknational/Oak-Web-Application/commit/caa4895a5f575ea8c193462a1a39c28cc317fbce))
+
+## [1.1279.1](https://github.com/oaknational/Oak-Web-Application/compare/v1.1279.0...v1.1279.1) (2026-11-17)
+
+
+### Bug Fixes
+
+* wrap text on emab board links in search item dropdown ([f9f9298](https://github.com/oaknational/Oak-Web-Application/commit/f9f92988dbf56a757aee82e137c96526d8c49c55))
+
+# [1.1279.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1278.0...v1.1279.0) (2026-11-17)
+
+
+### Bug Fixes
+
+* 'pnpx' to 'pnpm exec' so it uses the locally installed version rather than fetching latest ([7d04995](https://github.com/oaknational/Oak-Web-Application/commit/7d0499535bfc7a251ad8c99a0aa6cc558e567563))
+* clerk mock ([46c3fab](https://github.com/oaknational/Oak-Web-Application/commit/46c3fab0f0eb5eb4895003ad0cb8bc50877a761c))
+* force refresh after onboarding ([9cf6ede](https://github.com/oaknational/Oak-Web-Application/commit/9cf6edeb270f6e00ccce05c7be78b7b6c9f71276))
+* imports ([b0e7cf8](https://github.com/oaknational/Oak-Web-Application/commit/b0e7cf8ba566cb9daa0a96a2f7e368c57e57e1d6))
+* use isLoaded param in getComplexCopyrightState ([e40675f](https://github.com/oaknational/Oak-Web-Application/commit/e40675fc5e532cc7a92d9851a6a7838903fab0fd))
+
+
+### Features
+
+* add copyright function ([da06acc](https://github.com/oaknational/Oak-Web-Application/commit/da06acceca490aa0a67d4d1064c06e68a0a05659))
+* add function to filter restricted lesson data ([554d022](https://github.com/oaknational/Oak-Web-Application/commit/554d0224fbe0509ba2b0911d903aa9ee7cbf9df0))
+* add lesson page to middleware ([f053c86](https://github.com/oaknational/Oak-Web-Application/commit/f053c865f28e7c771be8ff154435234d55b130e6))
+* add nc checker landing page query and schemas ([617c42f](https://github.com/oaknational/Oak-Web-Application/commit/617c42f2d02a0b83873465e47926256b19bffa93))
+* cache handleTranscript function ([9b11b1f](https://github.com/oaknational/Oak-Web-Application/commit/9b11b1f682dc279918739d2b5e643c284d42c21c))
+* check auth state server side on lesson page ([eab2642](https://github.com/oaknational/Oak-Web-Application/commit/eab2642cd5b294e7e27f3fcda162674d6e9e0e31))
+* check complex copyright banner server side and tidy up deprecated links and code smells ([9454b9c](https://github.com/oaknational/Oak-Web-Application/commit/9454b9c5ef8ad9c61530bb70532a8ecfc7e6c63a))
+* check complex copyright banner server side and tidy up deprecated links and code smells ([23bb099](https://github.com/oaknational/Oak-Web-Application/commit/23bb09929c2376400b64033aecc2fe106ed95e85))
+* check copyright state in lesson view ([cac756d](https://github.com/oaknational/Oak-Web-Application/commit/cac756d7036661ea3cf6c2f33bf4487589bb284b))
+* create shared helper to get auth state consistently ([837b393](https://github.com/oaknational/Oak-Web-Application/commit/837b393d83f3342052a86c40586fe7388ed258f4))
+* filter lesson media server-side when restricted ([c27ab01](https://github.com/oaknational/Oak-Web-Application/commit/c27ab011408bb5c261051ce5c7293097c47acfb3))
+* reenable people in subject experts schema ([f4e0b3b](https://github.com/oaknational/Oak-Web-Application/commit/f4e0b3b64afc19b4e4281eb63973aab139311cc2))
+* remove quizzes and additional materials from lesson ([e40bc9c](https://github.com/oaknational/Oak-Web-Application/commit/e40bc9cfcf25c3aeecbd0b1a9ce8a6c6c4762f1e))
+* render page data on nc checker landing page ([d274742](https://github.com/oaknational/Oak-Web-Application/commit/d27474277cf7e8974353bd274b625ff973faf657))
+* use auth instead of currentUser to save an extra trip ([b01246f](https://github.com/oaknational/Oak-Web-Application/commit/b01246f1ccd736109815a3f11ed8d63100fd0863))
+
+# [1.1278.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1277.3...v1.1278.0) (2026-11-12)
+
+
+### Features
+
+* remove research panel feat flag logic ([6a892f5](https://github.com/oaknational/Oak-Web-Application/commit/6a892f51c32b6fc948044a21e5a498299b45821e))
+
+## [1.1277.3](https://github.com/oaknational/Oak-Web-Application/compare/v1.1277.2...v1.1277.3) (2026-11-12)
+
+
+### Bug Fixes
+
+* bump @sentry/nextjs (security) ([c0d0f80](https://github.com/oaknational/Oak-Web-Application/commit/c0d0f80379272ebef065202a0a544958cfa9235b))
+* bump next version (security) ([f4a66e6](https://github.com/oaknational/Oak-Web-Application/commit/f4a66e6e592e51ed69a8947a4d275123aa8466ad))
+
+## [1.1277.2](https://github.com/oaknational/Oak-Web-Application/compare/v1.1277.1...v1.1277.2) (2026-11-12)
+
+
+### Bug Fixes
+
+* exclude foundational learning from search page subjects ([64bf6a8](https://github.com/oaknational/Oak-Web-Application/commit/64bf6a81621438f8675d36622da089a8c7b2ea1a))
+
+## [1.1277.1](https://github.com/oaknational/Oak-Web-Application/compare/v1.1277.0...v1.1277.1) (2026-11-12)
+
+
+### Bug Fixes
+
+* added aria-label to newsletter form ([08b6623](https://github.com/oaknational/Oak-Web-Application/commit/08b66233fecd27b2077190ce8eef0f9c6de8300f))
+
 # [1.1277.0](https://github.com/oaknational/Oak-Web-Application/compare/v1.1276.0...v1.1277.0) (2026-11-12)
 
 

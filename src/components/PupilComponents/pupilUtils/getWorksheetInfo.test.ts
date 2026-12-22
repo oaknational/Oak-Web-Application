@@ -30,9 +30,12 @@ describe("getWorksheetInfo", () => {
     // Mock the response from getLessonDownloadResourcesExistence
     const mockResourceData = {
       resources: [
-        ["resource1", { exists: true, fileSize: "1MB", ext: "pdf" }],
-        ["resource2", { exists: false, fileSize: undefined, ext: undefined }],
-        ["resource3", { exists: true, fileSize: "2MB", ext: "pdf" }],
+        ["resource1", { exists: true, totalFileSize: "1MB", ext: "pdf" }],
+        [
+          "resource2",
+          { exists: false, totalFileSize: undefined, ext: undefined },
+        ],
+        ["resource3", { exists: true, totalFileSize: "2MB", ext: "pdf" }],
       ],
     };
 
@@ -77,8 +80,14 @@ describe("getWorksheetInfo", () => {
   it("should handle case where all resources do not exist", async () => {
     const mockNonExistentResourceData = {
       resources: [
-        ["resource1", { exists: false, fileSize: undefined, ext: undefined }],
-        ["resource2", { exists: false, fileSize: undefined, ext: undefined }],
+        [
+          "resource1",
+          { exists: false, totalFileSize: undefined, ext: undefined },
+        ],
+        [
+          "resource2",
+          { exists: false, totalFileSize: undefined, ext: undefined },
+        ],
       ],
     };
 

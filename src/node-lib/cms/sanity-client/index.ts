@@ -26,6 +26,8 @@ import {
   nationalCurriculumInsightsSubjectLookupParamsSchema,
   implementationGuidesSchema,
   joinResearchPanelPageSchema,
+  ncAlignmentCheckerLandingPageSchema,
+  subjectPageSchema,
 } from "../../../common-lib/cms-types";
 import { webinarsListingPageSchema } from "../../../common-lib/cms-types/webinarsListingPage";
 import getProxiedSanityAssetUrl from "../../../common-lib/urls/getProxiedSanityAssetUrl";
@@ -111,6 +113,16 @@ const getSanityClient = () => ({
       content: result?.content?.[0],
       blogs: result?.blogs,
     }),
+  ),
+  ncAlignmentCheckerLandingPage: getSingleton(
+    sanityGraphqlApi.ncAlignmentCheckerLandingPage,
+    ncAlignmentCheckerLandingPageSchema,
+    (result) => result?.allNcAlignmentCheckerLandingPage?.[0],
+  ),
+  subjectPage: getSingleton(
+    sanityGraphqlApi.subjectPage,
+    subjectPageSchema,
+    (result) => result?.allSubjectPage?.[0],
   ),
   contactPage: getSingleton(
     sanityGraphqlApi.contactCorePage,

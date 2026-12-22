@@ -1,4 +1,5 @@
 import {
+  EDU_ROLES,
   getHubspotCurriculumDownloadsFormPayload,
   getHubspotDownloadsFormPayload,
   getHubspotNewsletterPayload,
@@ -13,7 +14,7 @@ describe("getHubspotNewsletterFormPayload()", () => {
         data: {
           email: "email value",
           name: "full_name value",
-          userRole: "Student",
+          eduRole: "Pupil",
           oakUserId: "oak_user_id value",
           utm_campaign: "a campaign",
           utm_content: "some content",
@@ -24,6 +25,7 @@ describe("getHubspotNewsletterFormPayload()", () => {
       }),
     ).toEqual({
       fields: [
+        { name: "edu_user_role_type", value: "Pupil" },
         { name: "email", value: "email value" },
         { name: "full_name", value: "full_name value" },
         { name: "latest_utm_campaign", value: "a campaign" },
@@ -32,7 +34,6 @@ describe("getHubspotNewsletterFormPayload()", () => {
         { name: "latest_utm_source", value: "a source" },
         { name: "latest_utm_term", value: "term" },
         { name: "oak_user_id", value: "oak_user_id value" },
-        { name: "user_type", value: "Student" },
       ],
       context: {
         hutk: "hubspotutk value 123",
@@ -48,16 +49,16 @@ describe("getHubspotNewsletterFormPayload()", () => {
         data: {
           emailTextOnly: "email value",
           name: "full_name value",
-          userRole: "Parent",
+          eduRole: "Pupil",
           oakUserId: "oak_user_id value",
         },
       }),
     ).toEqual({
       fields: [
+        { name: "edu_user_role_type", value: "Pupil" },
         { name: "email_text_only", value: "email value" },
         { name: "full_name", value: "full_name value" },
         { name: "oak_user_id", value: "oak_user_id value" },
-        { name: "user_type", value: "Parent" },
       ],
       context: {
         hutk: "hubspotutk value 456",
@@ -73,7 +74,7 @@ describe("getHubspotNewsletterFormPayload()", () => {
         data: {
           emailTextOnly: "email value",
           name: "full_name value",
-          userRole: "",
+          eduRole: "",
           oakUserId: "oak_user_id value",
         },
       }),
@@ -88,6 +89,16 @@ describe("getHubspotNewsletterFormPayload()", () => {
         pageUri: "http://localhost/",
         pageName: "",
       },
+    });
+  });
+
+  test.each(EDU_ROLES)("sends %s as the HubSpot value", (eduRole) => {
+    const payload = getHubspotNewsletterPayload({
+      data: { eduRole },
+    });
+    expect(payload.fields).toContainEqual({
+      name: "edu_user_role_type",
+      value: eduRole,
     });
   });
 });

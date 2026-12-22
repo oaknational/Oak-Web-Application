@@ -3,9 +3,10 @@ import { Control, Controller } from "react-hook-form";
 import {
   OakBox,
   OakFieldset,
+  OakFlex,
   OakGrid,
-  OakHandDrawnHR,
   OakHeading,
+  OakPromoTag,
 } from "@oaknational/oak-components";
 
 import type { ResourceFormValues } from "@/components/TeacherComponents/types/downloadAndShare.types";
@@ -13,14 +14,30 @@ import ResourceCard from "@/components/TeacherComponents/ResourceCard";
 import { LessonDownloadsPageData } from "@/node-lib/curriculum-api-2023/queries/lessonDownloads/lessonDownloads.schema";
 import { formatBytes } from "@/utils/formatBytes";
 import { groupDownloadResources } from "@/components/TeacherComponents/helpers/downloadAndShareHelpers/groupResources";
+import type { LessonDownloadFileSizes } from "@/components/TeacherComponents/hooks/downloadAndShareHooks/useLessonDownloadExistenceCheck";
 
 type Download = LessonDownloadsPageData["downloads"][number];
 type AdditionalFile = LessonDownloadsPageData["additionalFiles"][number];
+
+export const getDownloadCardSubheading = (
+  download: Download | AdditionalFile,
+  fallbackFileSize?: string,
+): string | undefined => {
+  const fileSize = download.size
+    ? formatBytes(download.size)
+    : fallbackFileSize;
+  const clipCount = "clipCount" in download ? download.clipCount : undefined;
+  const clipLabel = clipCount === 1 ? "clip" : "clips";
+  const clips = clipCount ? `${clipCount} ${clipLabel}` : undefined;
+
+  return [clips, fileSize].filter(Boolean).join(", ") || undefined;
+};
 
 type DownloadCardProps = {
   control: Control<ResourceFormValues>;
   download: Download | AdditionalFile;
   downloadType: string;
+  fileSize?: string;
   triggerForm: () => void;
   hasError: boolean;
 };
@@ -28,6 +45,7 @@ const DownloadCard: FC<DownloadCardProps> = ({
   control,
   download,
   downloadType,
+  fileSize,
   triggerForm,
   hasError,
 }) => {
@@ -47,10 +65,7 @@ const DownloadCard: FC<DownloadCardProps> = ({
           triggerForm();
         };
 
-        const formattedSize = download.size
-          ? `${formatBytes(download.size)} `
-          : "";
-        const subtitle = `${formattedSize}(${download.ext.toUpperCase()})`;
+        const description = download.ext.toUpperCase();
         const isEditable = ["docx", "pptx", "ppt", "doc"].includes(
           download.ext.toLowerCase(),
         );
@@ -59,7 +74,8 @@ const DownloadCard: FC<DownloadCardProps> = ({
             id={downloadType}
             name={name}
             label={download.label}
-            subtitle={subtitle}
+            description={description}
+            subheading={getDownloadCardSubheading(download, fileSize)}
             resourceType={download.type}
             onChange={onChangeHandler}
             checked={fieldValue.includes(downloadType)}
@@ -78,6 +94,7 @@ const DownloadCard: FC<DownloadCardProps> = ({
 export type DownloadCardGroupProps = {
   downloads?: LessonDownloadsPageData["downloads"];
   additionalFiles?: LessonDownloadsPageData["additionalFiles"];
+  fileSizes?: LessonDownloadFileSizes;
   control: Control<ResourceFormValues>;
   hasError?: boolean;
   triggerForm: () => void;
@@ -85,6 +102,7 @@ export type DownloadCardGroupProps = {
 const DownloadCardGroup: FC<DownloadCardGroupProps> = ({
   downloads,
   additionalFiles,
+  fileSizes,
   control,
   hasError = false,
   triggerForm,
@@ -95,8 +113,9 @@ const DownloadCardGroup: FC<DownloadCardGroupProps> = ({
     const filteredItems = groupItems.filter(
       (item) => item.exists && !item.forbidden,
     );
+
     return (
-      <OakBox key={groupTitle}>
+      <OakBox key={groupTitle} $mb={"spacing-24"}>
         <OakFieldset>
           <OakHeading
             as={"legend"}
@@ -105,7 +124,9 @@ const DownloadCardGroup: FC<DownloadCardGroupProps> = ({
             $mb={"spacing-16"}
             $mt={"spacing-12"}
           >
-            {groupTitle}
+            <OakFlex $gap={"spacing-12"}>
+              {groupTitle} {groupTitle === "Audio clips" && <OakPromoTag />}
+            </OakFlex>
           </OakHeading>
           <OakBox>
             <OakGrid
@@ -126,6 +147,7 @@ const DownloadCardGroup: FC<DownloadCardGroupProps> = ({
                     control={control}
                     download={download}
                     downloadType={downloadType}
+                    fileSize={fileSizes?.[download.type]}
                     triggerForm={triggerForm}
                     hasError={hasError}
                   />
@@ -133,10 +155,6 @@ const DownloadCardGroup: FC<DownloadCardGroupProps> = ({
               })}
             </OakGrid>
           </OakBox>
-          <OakHandDrawnHR
-            hrColor="bg-interactive-element2"
-            $mt={"spacing-16"}
-          />
         </OakFieldset>
       </OakBox>
     );
