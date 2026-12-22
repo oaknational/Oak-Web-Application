@@ -368,6 +368,9 @@ importers:
       '@chromatic-com/playwright':
         specifier: ^0.14.11
         version: 0.14.11(@playwright/test@1.61.1)(@testing-library/dom@10.2.0)(prettier@3.3.3)(react@18.3.1)
+      '@chromatic-com/storybook':
+        specifier: ^5.6.1
+        version: 5.6.1(@chromatic-com/playwright@0.14.11(@playwright/test@1.61.1)(@testing-library/dom@10.2.0)(prettier@3.3.3)(react@18.3.1))(storybook@10.6.5(@types/react@18.2.79)(prettier@3.3.3)(react@18.3.1))
       '@clerk/testing':
         specifier: ^2.2.55
         version: 2.2.55(@playwright/test@1.61.1)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -17352,6 +17355,18 @@ snapshots:
       - react
       - utf-8-validate
 
+  '@chromatic-com/storybook@5.6.1(@chromatic-com/playwright@0.14.11(@playwright/test@1.61.1)(@testing-library/dom@10.2.0)(prettier@3.3.3)(react@18.3.1))(storybook@10.6.5(@types/react@18.2.79)(prettier@3.3.3)(react@18.3.1))':
+    dependencies:
+      '@neoconfetti/react': 1.0.0
+      chromatic: 18.18.1(@chromatic-com/playwright@0.14.11(@playwright/test@1.61.1)(@testing-library/dom@10.2.0)(prettier@3.3.3)(react@18.3.1))
+      jsonfile: 6.1.0
+      storybook: 10.6.5(@types/react@18.2.79)(prettier@3.3.3)(react@18.3.1)
+      strip-ansi: 7.2.0
+    transitivePeerDependencies:
+      - '@chromatic-com/cypress'
+      - '@chromatic-com/playwright'
+      - '@chromatic-com/vitest'
+
   '@chromaui/rrweb-snapshot@2.0.0-alpha.19-noAbsolute':
     dependencies:
       postcss: 8.5.28
@@ -22047,7 +22062,7 @@ snapshots:
       react-docgen: 8.0.3
       react-dom: 18.3.1(react@18.3.1)
       resolve: 1.22.12
-      semver: 7.8.5
+      semver: 7.7.4
       storybook: 10.6.5(@types/react@18.2.79)(prettier@3.3.3)(react@18.3.1)
       tsconfig-paths: 4.2.0
       webpack: 5.105.1(@swc/core@1.15.18(@swc/helpers@0.5.19))(esbuild@0.28.2)
@@ -24687,7 +24702,7 @@ snapshots:
 
   create-storybook@10.6.5(@types/react@18.2.79)(prettier@3.3.3)(react@18.3.1):
     dependencies:
-      semver: 7.8.5
+      semver: 7.7.4
       storybook: 10.6.5(@types/react@18.2.79)(prettier@3.3.3)(react@18.3.1)
     transitivePeerDependencies:
       - '@types/react'
