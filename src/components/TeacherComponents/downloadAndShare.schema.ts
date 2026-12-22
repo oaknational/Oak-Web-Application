@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+import { EDU_ROLES } from "@/browser-lib/hubspot/forms/getHubspotFormPayloads";
+
 export const preselectedResourceBaseType = z.union([
   z.literal("exit quiz"),
   z.literal("starter quiz"),
@@ -43,6 +45,7 @@ export const resourceFormValuesSchema = z.object({
       "Select school, type ‘homeschool’ or tick ‘My school isn’t listed’",
     ),
   schoolName: z.string().optional(),
+  eduRole: z.enum(EDU_ROLES).or(z.literal("")).optional(),
   email: z
     .email({
       error: "Please enter a valid email address",
