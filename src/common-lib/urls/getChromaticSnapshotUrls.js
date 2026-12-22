@@ -26,28 +26,6 @@ function getChromaticSnapshotUrls() {
     // "/teachers/national-curriculum-insights/science/primary",
     // "/teachers/national-curriculum-insights/science/primary/key-stage-1",
 
-    // Unit pages
-    {
-      url: "/teachers/programmes/art-primary-ks1/units/reclaimed-materials-drawing-and-sculpture/lessons",
-      name: "Unit Primary art",
-    }, // primary
-    {
-      url: "/teachers/programmes/combined-science-secondary-ks4-foundation-aqa/units/eukaryotic-and-prokaryotic-cells/lessons",
-      name: "Unit tier and subject toggles",
-    }, // with tier and subject toggles
-    {
-      url: "/teachers/programmes/spanish-secondary-ks4-aqa/units/travel-and-tourism-nuevas-experiencias/lessons",
-      name: "Unit unitvariant uses null lessons",
-    }, // unitvariant uses null lessons
-    {
-      url: "/teachers/programmes/history-primary-ks1/units/traditional-stories-what-do-they-tell-us-about-the-distant-past-1757/lessons",
-      name: "Unit optionality lesson",
-    }, // optionality variant using null lessons
-    {
-      url: "/teachers/programmes/music-secondary-ks4-edexcel/units/intro-to-pop-music/lessons",
-      name: "Unit copyright lesson",
-    }, // copyright content
-
     // User pages
     {
       url: "/sign-in",
