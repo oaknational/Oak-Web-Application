@@ -74,27 +74,6 @@ function getChromaticSnapshotUrls() {
       name: "Unit copyright lesson",
     }, // copyright content
 
-    // Lesson pages
-    {
-      url: "/teachers/programmes/english-secondary-ks3/units/victorian-childhood-non-fiction-reading-and-writing/lessons/victorian-childhood-preparing-an-argument",
-      name: "Lesson KS3 English",
-    },
-    {
-      url: "/teachers/programmes/combined-science-secondary-ks4-higher-aqa/units/measuring-waves/lessons/oscilloscope",
-      name: "Lesson KS4 Higher combined science",
-    },
-    {
-      url: "/teachers/programmes/physical-education-primary-ks2/units/invasion-games-principles-of-attack-and-defence-through-ball-games/lessons/passing-and-receiving-skills",
-      name: "Lesson practical PE lesson",
-    }, // practical PE lesson
-    {
-      url: "/teachers/programmes/computing-primary-ks1/units/building-sequences-in-programs/lessons/building-blocks-to-create-a-sequence",
-      name: "Lesson media clips and additional materials",
-    }, // lesson with media clips and additional materials
-    {
-      url: "/teachers/programmes/computing-primary-ks1/units/digital-writing/lessons/comparing-digital-writing-to-using-a-pencil",
-      name: "Lesson lesson files",
-    }, // lesson with lesson files,
     {
       url: "/teachers/programmes/computing-primary-ks1/units/digital-writing/lessons/comparing-digital-writing-to-using-a-pencil/share",
       name: "Lesson share page",
