@@ -15,7 +15,6 @@ function getChromaticSnapshotUrls() {
       url: "/teachers/search?term=equate&keyStages=ks4",
       name: "Teacher search results",
     }, // results with tier and examboard drop downs
-    { url: "/ai-plugin", name: "MCP landing page" },
 
     // Programme pages
     {
